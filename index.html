@@ -2739,32 +2739,70 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       showToast('Logged in as ' + activeHandle);
     }
 
-    function submitAuthLogin(e) {
+    function toAuthEmail(rawInput) {
+      const s = (rawInput || '').trim().toLowerCase();
+      if (s.includes('@') && s.includes('.') && !s.startsWith('@')) return s;
+      const clean = s.replace(/^@+/, '').replace(/[^a-z0-9._-]/g, '_') || 'user';
+      return clean + '@avyra.app';
+    }
+
+    async function submitAuthLogin(e) {
       if (e) e.preventDefault();
       const userEl = document.getElementById('auth-username');
       const passEl = document.getElementById('auth-password');
       const remChk = document.getElementById('auth-remember-chk');
-      const rawUser = (userEl && userEl.value || '').trim().replace(/^@+/, '');
+      const rawUser = (userEl && userEl.value || '').trim();
       const rawPass = (passEl && passEl.value || '').trim();
       if (!rawUser) {
-        showToast('Enter your handle, email, or company ID.');
+        showToast('Enter your email, handle, or company ID.');
         return;
       }
       if (!rawPass) {
         showToast('Enter your password to log in.');
         return;
       }
-      const normalized = '@' + rawUser.toLowerCase().replace(/\s+/g, '_');
+
+      const isRealEmail = rawUser.includes('@') && rawUser.includes('.') && !rawUser.startsWith('@');
+      const cleanHandle = '@' + rawUser.replace(/^@+/, '').split('@')[0].toLowerCase().replace(/\s+/g, '_');
+      const remember = remChk ? remChk.checked : true;
+
+      if (supabaseClient) {
+        try {
+          const { data, error } = await supabaseClient.auth.signInWithPassword({
+            email: toAuthEmail(rawUser),
+            password: rawPass
+          });
+          if (data && data.user) {
+            const meta = data.user.user_metadata || {};
+            const loaded = await loadCloudProfile(data.user.id);
+            const finalHandle = meta.handle || (avyraDB.account && avyraDB.account.activeHandle) || cleanHandle;
+            const targetMode = (meta.profileType === 'company' || (avyraDB.account && avyraDB.account.currentAccountMode === 'company')) ? 'company' : 'personal';
+            if (passEl) passEl.value = '';
+            quickSignIn(finalHandle, targetMode, remember, true);
+            if (loaded) {
+              applyProfileIdentityUI();
+              applyPrivacyUI();
+            }
+            showToast('Signed in to cloud as ' + finalHandle);
+            return;
+          }
+          if (error && isRealEmail) {
+            if (passEl) passEl.value = '';
+            showToast(error.message || 'Invalid email or password.');
+            return;
+          }
+        } catch (err) {}
+      }
+
       const creds = (avyraDB.account && avyraDB.account.credentials) || {};
-      if (creds[normalized] && creds[normalized] !== hashPasswordSync(rawPass)) {
+      if (creds[cleanHandle] && creds[cleanHandle] !== hashPasswordSync(rawPass)) {
         if (passEl) passEl.value = '';
-        showToast('Incorrect password for ' + normalized + '. Access denied.');
+        showToast('Incorrect password for ' + cleanHandle + '. Access denied.');
         return;
       }
-      const isComp = normalized !== '@ananthu' && /hr|coop|eng|log|labs|corp|inc|ltd/i.test(normalized);
-      const remember = remChk ? remChk.checked : true;
+      const isComp = cleanHandle !== '@ananthu' && /hr|coop|eng|log|labs|corp|inc|ltd/i.test(cleanHandle);
       if (passEl) passEl.value = '';
-      quickSignIn(normalized, isComp ? 'company' : 'personal', remember, true);
+      quickSignIn(cleanHandle, isComp ? 'company' : 'personal', remember, true);
     }
 
     function updateAuthUI() {
@@ -2781,9 +2819,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (modalTitle) modalTitle.textContent = isLoggedIn ? 'Account & Profiles' : 'Sign In to AVYRA';
     }
 
-    function signOut() {
+    async function signOut() {
+      if (supabaseClient) {
+        try { await supabaseClient.auth.signOut(); } catch (e) {}
+      }
       isLoggedIn = false;
-      avyraDB.account = { currentAccountMode, isCompanyOnlyLogin: false, activeHandle, isLoggedIn: false };
+      avyraDB.account = Object.assign({}, avyraDB.account || {}, {
+        currentAccountMode,
+        isCompanyOnlyLogin: false,
+        activeHandle,
+        isLoggedIn: false
+      });
       saveDB();
       const passEl = document.getElementById('auth-password');
       if (passEl) passEl.value = '';
@@ -4672,7 +4718,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     }
 
-    function submitProfileSetup() {
+    async function submitProfileSetup() {
       const name = (document.getElementById('setup-display-name').value || '').trim() || 'Ananthu';
       const rawHandle = (document.getElementById('setup-handle').value || '').trim().replace(/^@+/, '');
       const handle = '@' + (rawHandle ? rawHandle.toLowerCase().replace(/\s+/g, '_') : 'ananthu');
@@ -4681,15 +4727,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const bio = (document.getElementById('setup-bio').value || '').trim() || 'Verified through real work, live outcomes, and peer appreciation.';
       const skillsRaw = (document.getElementById('setup-skills').value || '').trim();
       const visibility = document.getElementById('setup-visibility').value;
+      const emailEl = document.getElementById('setup-email');
+      const rawEmail = (emailEl && emailEl.value || '').trim();
       const pwEl = document.getElementById('setup-password');
       const rawPw = (pwEl && pwEl.value || '').trim();
       const creds = Object.assign({}, (avyraDB.account && avyraDB.account.credentials) || {});
-      if (rawPw && rawPw.length < 4) {
-        showToast('Password must be at least 4 characters.');
+      if (rawPw && rawPw.length < 6) {
+        showToast('Password must be at least 6 characters.');
         return;
       }
       if (!creds[handle] && !rawPw) {
-        showToast('Please set an Account Password to lock your profile.');
+        showToast('Please set an Account Password (min 6 chars) to lock your profile.');
         return;
       }
       if (rawPw) {
@@ -4700,7 +4748,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       isLoggedIn = true;
       activeHandle = handle;
       isCompanyOnlyLogin = false;
-      avyraDB.profile.identity = { profileType: setupProfileType, name, handle, sector, headline, bio };
+      avyraDB.profile.identity = { profileType: setupProfileType, name, handle, sector, headline, bio, email: rawEmail || toAuthEmail(handle) };
       avyraDB.profile.isPublic = (visibility !== 'private');
       avyraDB.profile.visibility = visibility;
 
@@ -4724,6 +4772,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
       saveDB();
 
+      let cloudNote = '';
+      if (supabaseClient && rawPw) {
+        try {
+          const authEmail = rawEmail || toAuthEmail(handle);
+          const { data, error } = await supabaseClient.auth.signUp({
+            email: authEmail,
+            password: rawPw,
+            options: { data: { handle, name, profileType: setupProfileType, sector, headline } }
+          });
+          if (!error && data && data.user) {
+            await syncCloudProfile();
+            cloudNote = ' (Cloud synced)';
+          }
+        } catch (err) {}
+      }
+
       applyProfileIdentityUI();
       applyPrivacyUI();
       syncAuthGate();
@@ -4731,14 +4795,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       setAccountMode(targetMode, true);
       document.getElementById('profile-setup-modal').hidden = true;
       switchView(targetMode === 'company' ? 'company' : 'profile');
-      showToast(`Profile ready for ${name} (${handle})!`);
+      showToast(`Profile ready for ${name} (${handle})${cloudNote}!`);
     }
 
-    // Hydrate saved state from localStorage database on load
-    (function hydrateFromDB() {
+    // Hydrate saved state from localStorage & Supabase session on load
+    (async function hydrateFromDB() {
       syncAuthGate();
       updateAuthUI();
       applyThemeUI();
+      if (supabaseClient) {
+        try {
+          const { data } = await supabaseClient.auth.getSession();
+          const session = data && data.session;
+          if (session && session.user) {
+            isLoggedIn = true;
+            await loadCloudProfile(session.user.id);
+            const meta = session.user.user_metadata || {};
+            if (meta.handle) activeHandle = meta.handle;
+            avyraDB.account = Object.assign({}, avyraDB.account || {}, { activeHandle, isLoggedIn: true });
+            syncAuthGate();
+            updateAuthUI();
+          }
+        } catch (err) {}
+      }
       setMarketCurrency(avyraDB.marketCurrency || 'INR', true);
       renderWorldWorksDirectory();
       applyPrivacyUI();
