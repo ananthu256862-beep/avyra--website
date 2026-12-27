@@ -181,36 +181,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <!-- Mobile Top Header with Personal / Company Account Switcher -->
-  <header class="lg:hidden sticky top-0 z-20 bg-light-surface-bright border-b border-light-outline-variant px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs">
-    <div class="flex items-center justify-between gap-gutter-sm">
-      <button type="button" onclick="switchView(currentAccountMode === &#39;company&#39; ? &#39;company&#39; : &#39;home&#39;)" class="flex items-center gap-gutter-sm min-w-0 flex-1 overflow-hidden">
-        <div class="w-9 h-9 rounded bg-gradient-to-br from-navy to-light-primary-container text-on-navy flex items-center justify-center font-headline shrink-0">
-          <span data-design-text-token="label-lg" class="text-label-lg">AV</span>
-        </div>
-        <div class="flex flex-col text-left min-w-0 overflow-hidden">
-          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface leading-tight">AVYRA</span>
-          <span id="mob-account-id" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant truncate">@ananthu · Personal</span>
-        </div>
-      </button>
-
-      <div class="flex items-center gap-gutter-xs shrink-0">
-        <button id="mob-theme-btn" type="button" onclick="toggleDarkMode()" aria-label="Toggle dark mode" class="p-gutter-xs rounded-full bg-light-surface-container text-light-primary">
-          <span id="mob-theme-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
-        </button>
-        <button id="mob-auth-btn" type="button" onclick="openAccountModal()" aria-label="Account settings and sign out" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">
-          <span class="material-symbols-outlined text-body-md" aria-hidden="true">account_circle</span>
-          <span id="mob-auth-label">Account</span>
-        </button>
+  <header class="lg:hidden sticky top-0 z-20 bg-light-surface-bright border-b border-light-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-xs">
+    <button type="button" onclick="switchView(currentAccountMode === &#39;company&#39; ? &#39;company&#39; : &#39;home&#39;)" class="flex items-center gap-gutter-xs min-w-0 flex-1 overflow-hidden">
+      <div class="w-9 h-9 rounded bg-gradient-to-br from-navy to-light-primary-container text-on-navy flex items-center justify-center font-headline shrink-0">
+        <span data-design-text-token="label-lg" class="text-label-lg">AV</span>
       </div>
-    </div>
+      <div class="flex flex-col text-left min-w-0 overflow-hidden">
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface leading-tight">AVYRA</span>
+        <span id="mob-account-id" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant truncate">@ananthu · Personal</span>
+      </div>
+    </button>
 
-    <!-- Single-ID Switcher: Personal vs Company -->
-    <div id="mob-mode-switcher" role="group" aria-label="Switch account mode" class="grid grid-cols-2 p-gutter-xs rounded-full bg-light-surface-dim border border-light-outline-variant w-full">
-      <button id="mob-mode-personal" type="button" onclick="setAccountMode(&#39;personal&#39;)" class="w-full px-gutter-sm py-gutter-xs rounded-full bg-light-surface-bright text-light-primary shadow-sm text-center">
-        <span data-design-text-token="label-sm" class="text-label-sm">Personal</span>
+    <div class="flex items-center gap-gutter-xs shrink-0">
+      <button id="mob-mode-switch-btn" type="button" onclick="toggleAccountMode()" aria-label="Switch between Personal and Company profile" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">swap_horiz</span>
+        <span id="mob-mode-switch-label" data-design-text-token="label-sm" class="text-label-sm">Company</span>
       </button>
-      <button id="mob-mode-company" type="button" onclick="setAccountMode(&#39;company&#39;)" class="w-full px-gutter-sm py-gutter-xs rounded-full bg-transparent text-light-on-surface-variant text-center">
-        <span data-design-text-token="label-sm" class="text-label-sm">Company</span>
+      <button id="mob-theme-btn" type="button" onclick="toggleDarkMode()" aria-label="Toggle dark mode" class="p-gutter-xs rounded-full bg-light-surface-container text-light-primary">
+        <span id="mob-theme-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+      </button>
+      <button id="mob-auth-btn" type="button" onclick="openAccountModal()" aria-label="Account settings and sign out" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">account_circle</span>
+        <span id="mob-auth-label">Account</span>
       </button>
     </div>
   </header>
@@ -230,20 +222,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </button>
 
-        <!-- Single-ID Switcher: Personal vs Company (Hidden in Company-Only login) -->
+        <!-- Single-ID Switcher: Personal vs Company -->
         <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-sm flex flex-col gap-gutter-xs">
           <div class="flex items-center justify-between px-gutter-xs">
             <span id="desk-account-id" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">ID: @ananthu</span>
             <span id="desk-mode-badge" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">Personal</span>
           </div>
-          <div id="desk-mode-switcher" role="group" aria-label="Switch account mode" class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded bg-light-surface-dim">
-            <button id="desk-mode-personal" type="button" onclick="setAccountMode(&#39;personal&#39;)" class="py-gutter-xs rounded-sm bg-light-surface-bright text-light-primary shadow-sm">
-              <span data-design-text-token="label-sm" class="text-label-sm">Personal</span>
-            </button>
-            <button id="desk-mode-company" type="button" onclick="setAccountMode(&#39;company&#39;)" class="py-gutter-xs rounded-sm bg-transparent text-light-on-surface-variant">
-              <span data-design-text-token="label-sm" class="text-label-sm">Company</span>
-            </button>
-          </div>
+          <button id="desk-mode-switch-btn" type="button" onclick="toggleAccountMode()" class="w-full inline-flex items-center justify-center gap-gutter-xs py-gutter-xs px-gutter-sm rounded bg-light-primary-container text-light-on-primary-container text-label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">swap_horiz</span>
+            <span id="desk-mode-switch-label" data-design-text-token="label-sm" class="text-label-sm">Switch to Company</span>
+          </button>
           <div class="grid grid-cols-2 gap-gutter-xs">
             <button id="desk-auth-btn" type="button" onclick="openAccountModal()" class="py-gutter-xs rounded bg-light-surface-bright border border-light-outline-variant text-light-primary text-label-sm">
               Account
@@ -326,6 +314,49 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </button>
           </div>
         </header>
+
+        <!-- Instagram-style Follow Suggestions Strip -->
+        <section aria-label="Suggested people to follow" class="bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface">Suggested for you</span>
+            <button type="button" onclick="setAccountMode(&#39;company&#39;)" class="text-label-sm text-light-primary">See all</button>
+          </div>
+          <div class="grid grid-flow-col auto-cols-[128px] md:grid-flow-row md:grid-cols-5 gap-gutter-sm overflow-x-auto pb-gutter-xs">
+            <div class="p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center text-center gap-gutter-xs">
+              <div class="w-10 h-10 rounded-full bg-light-secondary text-light-on-primary-container flex items-center justify-center font-headline overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAtpbwYOiI20Ks2ZysnZ-Qndp4aVxeiDXRCVQKN0qpuLnznWM9qgT2hoAqcf_ahfDltdfqGC3LMzYTdnIYBf7vJVycsOCGPmXC5NAsEYLs8FIAUGIro_HFfhzraDLZWlQpxdTiGKM_5Eci7gloa02enItyeFC64FOlQf5sldoQ_GbtU8t60JId7Y1zFSdKWqyfvTw7ChIrWXrYgHQFTRKkYlk_eRYCUTUHlO_FBvqj_iG7Ypo0" alt="Maya R." onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;;" class="w-full h-full object-cover">
+                <span style="display:none;" class="text-label-sm w-full h-full items-center justify-center">MR</span>
+              </div>
+              <span class="text-label-sm text-light-on-surface truncate w-full">Maya R.</span>
+              <span class="text-label-sm text-light-on-surface-variant truncate w-full">UX · 96%</span>
+              <button type="button" onclick="toggleFollowPerson(this, &#39;Maya R.&#39;)" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm">Follow</button>
+            </div>
+            <div class="min-w-[136px] shrink-0 p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center text-center gap-gutter-xs">
+              <div class="w-10 h-10 rounded-full bg-navy text-on-navy flex items-center justify-center font-headline text-label-sm">RV</div>
+              <span class="text-label-sm text-light-on-surface truncate w-full">Rajesh V.</span>
+              <span class="text-label-sm text-light-on-surface-variant truncate w-full">Plumber · 95%</span>
+              <button type="button" onclick="toggleFollowPerson(this, &#39;Rajesh V.&#39;)" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm">Follow</button>
+            </div>
+            <div class="min-w-[136px] shrink-0 p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center text-center gap-gutter-xs">
+              <div class="w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-headline text-label-sm">TH</div>
+              <span class="text-label-sm text-light-on-surface truncate w-full">Tariq H.</span>
+              <span class="text-label-sm text-light-on-surface-variant truncate w-full">Fleet · 94%</span>
+              <button type="button" onclick="toggleFollowPerson(this, &#39;Tariq H.&#39;)" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm">Follow</button>
+            </div>
+            <div class="min-w-[136px] shrink-0 p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center text-center gap-gutter-xs">
+              <div class="w-10 h-10 rounded-full bg-success text-on-navy flex items-center justify-center font-headline text-label-sm">PN</div>
+              <span class="text-label-sm text-light-on-surface truncate w-full">Dr. Priya N.</span>
+              <span class="text-label-sm text-light-on-surface-variant truncate w-full">ICU · 97%</span>
+              <button type="button" onclick="toggleFollowPerson(this, &#39;Dr. Priya N.&#39;)" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm">Follow</button>
+            </div>
+            <div class="min-w-[136px] shrink-0 p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center text-center gap-gutter-xs">
+              <div class="w-10 h-10 rounded-full bg-gold text-on-gold flex items-center justify-center font-headline text-label-sm">DK</div>
+              <span class="text-label-sm text-light-on-surface truncate w-full">Daniel K.</span>
+              <span class="text-label-sm text-light-on-surface-variant truncate w-full">Dev · 92%</span>
+              <button type="button" onclick="toggleFollowPerson(this, &#39;Daniel K.&#39;)" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm">Follow</button>
+            </div>
+          </div>
+        </section>
 
         <!-- Talent & Works Feed (Instagram-style) -->
         <section id="home-feed-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
@@ -1016,6 +1047,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="flex flex-wrap items-center gap-gutter-xs">
               <button type="button" onclick="selectComparePreset(5)" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">Compare Top 5</button>
               <button type="button" onclick="selectComparePreset(8)" class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm">Compare All (8)</button>
+              <button type="button" onclick="saveCurrentShortlist()" class="px-gutter-sm py-gutter-xs rounded-full bg-gold text-on-gold text-label-sm">Save Shortlist</button>
+              <button type="button" onclick="copyCurrentShortlist()" class="px-gutter-sm py-gutter-xs rounded-full bg-navy text-on-navy text-label-sm">Copy Shortlist</button>
               <button type="button" onclick="clearCompareSelection()" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant text-label-sm">Clear</button>
               <button type="button" onclick="toggleComparePanel(false)" aria-label="Close comparison" class="p-gutter-xs rounded text-light-on-surface-variant">
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
@@ -1028,6 +1061,34 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div id="compare-group-avg-badge" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm tabular-nums">Group Avg: --%</div>
           </div>
 
+          <div class="p-gutter-md rounded-xl bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface">Custom Scoring Weights</span>
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <button type="button" onclick="setWeightPreset(33,33,34)" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-on-surface text-label-sm">Balanced</button>
+                <button type="button" onclick="setWeightPreset(50,30,20)" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-primary text-label-sm">Skill-First (50/30/20)</button>
+                <button type="button" onclick="setWeightPreset(25,50,25)" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-primary text-label-sm">Outcome-First (25/50/25)</button>
+                <button type="button" onclick="setWeightPreset(25,25,50)" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-primary text-label-sm">Peer-Trusted (25/25/50)</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs text-label-sm text-light-on-surface-variant">
+                <span class="flex items-center justify-between"><span>Skill Weight</span><span id="weight-skill-pct" class="tabular-nums text-light-primary">33%</span></span>
+                <input id="weight-skill" type="range" min="0" max="100" value="33" oninput="onWeightInput()" class="w-full accent-light-primary">
+              </label>
+              <label class="flex flex-col gap-gutter-xs text-label-sm text-light-on-surface-variant">
+                <span class="flex items-center justify-between"><span>Outcome Weight</span><span id="weight-outcome-pct" class="tabular-nums text-light-primary">33%</span></span>
+                <input id="weight-outcome" type="range" min="0" max="100" value="33" oninput="onWeightInput()" class="w-full accent-light-primary">
+              </label>
+              <label class="flex flex-col gap-gutter-xs text-label-sm text-light-on-surface-variant">
+                <span class="flex items-center justify-between"><span>Peer Weight</span><span id="weight-peer-pct" class="tabular-nums text-light-primary">34%</span></span>
+                <input id="weight-peer" type="range" min="0" max="100" value="34" oninput="onWeightInput()" class="w-full accent-light-primary">
+              </label>
+            </div>
+          </div>
+
+          <div id="saved-shortlists-bar" hidden class="flex flex-wrap items-center gap-gutter-xs"></div>
+
           <div id="compare-winner-card" class="p-gutter-md rounded-xl bg-gradient-to-r from-navy to-light-primary-container text-on-navy flex flex-wrap items-center justify-between gap-gutter-md"></div>
 
           <div class="overflow-x-auto">
@@ -1039,7 +1100,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <th class="py-gutter-sm pr-gutter-md tabular-nums">Skill</th>
                   <th class="py-gutter-sm pr-gutter-md tabular-nums">Outcome</th>
                   <th class="py-gutter-sm pr-gutter-md tabular-nums">Peer</th>
-                  <th class="py-gutter-sm pr-gutter-md tabular-nums">Avg Score</th>
+                  <th class="py-gutter-sm pr-gutter-md tabular-nums">Weighted Avg</th>
                   <th class="py-gutter-sm text-right">Action</th>
                 </tr>
               </thead>
@@ -1073,7 +1134,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </section>
 
         <section id="talent-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
-          <article data-area="driver" data-exp="5+" data-search="tariq commercial fleet driver logistics uae" class="talent-card bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+          <article data-id="tariq" data-name="Tariq H." data-role="Commercial Fleet Driver · 5+ yrs" data-skills="Heavy Logistics, Cold-Chain, Defensive Driving" data-skill-score="94" data-outcome-score="96" data-peer-score="92" data-thread-id="1" data-area="driver" data-exp="5+" data-search="tariq commercial fleet driver logistics uae" class="talent-card bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
             <div class="flex items-start justify-between gap-gutter-md">
               <div class="flex items-center gap-gutter-md">
                 <div class="w-12 h-12 rounded-lg bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-headline">TH</div>
@@ -1082,11 +1143,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Commercial Fleet Driver · 5+ yrs</span>
                 </div>
               </div>
-              <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">94% match</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">94% avg</span>
             </div>
             <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">100% zero-incident safety record across heavy-vehicle logistics and cold-chain routes.</p>
-            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant gap-gutter-xs">
-              <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Verified license · Full-time</span>
+            <div class="flex flex-wrap items-center justify-between pt-gutter-sm border-t border-light-outline-variant gap-gutter-xs">
+              <button type="button" data-compare-id="tariq" onclick="toggleCompareCandidate(&#39;tariq&#39;)" class="compare-toggle-btn px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-primary text-label-sm">+ Compare</button>
               <div class="flex items-center gap-gutter-xs">
                 <button type="button" onclick="openAppreciationModal(&#39;Tariq H. · Commercial Fleet Driver&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-gold text-on-gold text-label-sm">Appreciate</button>
                 <button type="button" onclick="openTalentChat(1)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Hire talent</button>
@@ -1094,7 +1155,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </article>
 
-          <article data-area="tech" data-exp="0-1" data-search="daniel software developer react typescript python uk" class="talent-card bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+          <article data-id="daniel" data-name="Daniel K." data-role="Software Developer · 0–1 yr" data-skills="React, TypeScript, Python APIs" data-skill-score="92" data-outcome-score="94" data-peer-score="90" data-thread-id="1" data-area="tech" data-exp="0-1" data-search="daniel software developer react typescript python uk" class="talent-card bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
             <div class="flex items-start justify-between gap-gutter-md">
               <div class="flex items-center gap-gutter-md">
                 <div class="w-12 h-12 rounded-lg bg-navy text-on-navy flex items-center justify-center font-headline">DK</div>
@@ -1103,11 +1164,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Software Developer · 0–1 yr</span>
                 </div>
               </div>
-              <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">92% match</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">92% avg</span>
             </div>
             <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">12 production apps shipped with React, TypeScript, and Python APIs. Self-taught builder.</p>
-            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant gap-gutter-xs">
-              <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">12 projects · Remote</span>
+            <div class="flex flex-wrap items-center justify-between pt-gutter-sm border-t border-light-outline-variant gap-gutter-xs">
+              <button type="button" data-compare-id="daniel" onclick="toggleCompareCandidate(&#39;daniel&#39;)" class="compare-toggle-btn px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-primary text-label-sm">+ Compare</button>
               <div class="flex items-center gap-gutter-xs">
                 <button type="button" onclick="openAppreciationModal(&#39;Daniel K. · Software Developer&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-gold text-on-gold text-label-sm">Appreciate</button>
                 <button type="button" onclick="openTalentChat(1)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Message</button>
@@ -1115,7 +1176,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </article>
 
-          <article data-area="plumber" data-exp="5+" data-search="rajesh master plumber pipefitter solar water" class="talent-card bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+          <article data-id="rajesh" data-name="Rajesh V." data-role="Master Plumber · 5+ yrs" data-skills="Copper Manifold, Solar Water, Pipefitting" data-skill-score="95" data-outcome-score="97" data-peer-score="94" data-thread-id="2" data-area="plumber" data-exp="5+" data-search="rajesh master plumber pipefitter solar water" class="talent-card bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
             <div class="flex items-start justify-between gap-gutter-md">
               <div class="flex items-center gap-gutter-md">
                 <div class="w-12 h-12 rounded-lg bg-navy text-on-navy flex items-center justify-center font-headline">RV</div>
@@ -1124,11 +1185,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Master Plumber · 5+ yrs</span>
                 </div>
               </div>
-              <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">95% match</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">95% avg</span>
             </div>
             <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">34 commercial solar water &amp; copper manifold installs with zero-leak certification.</p>
-            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant gap-gutter-xs">
-              <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">On-site / Contract</span>
+            <div class="flex flex-wrap items-center justify-between pt-gutter-sm border-t border-light-outline-variant gap-gutter-xs">
+              <button type="button" data-compare-id="rajesh" onclick="toggleCompareCandidate(&#39;rajesh&#39;)" class="compare-toggle-btn px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-primary text-label-sm">+ Compare</button>
               <div class="flex items-center gap-gutter-xs">
                 <button type="button" onclick="openAppreciationModal(&#39;Rajesh V. · Master Plumber&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-gold text-on-gold text-label-sm">Appreciate</button>
                 <button type="button" onclick="openTalentChat(2)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Hire talent</button>
@@ -1136,7 +1197,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </article>
 
-          <article data-area="farming" data-exp="2-4" data-search="kaveri organic farm lead agri irrigation rice" class="talent-card bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+          <article data-id="suresh" data-name="Suresh R." data-role="Agronomy &amp; Farm Lead · 2–4 yrs" data-skills="Drip Irrigation, Soil Testing, Organic Rice" data-skill-score="91" data-outcome-score="92" data-peer-score="90" data-thread-id="1" data-area="farming" data-exp="2-4" data-search="suresh kaveri organic farm lead agri irrigation rice" class="talent-card bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
             <div class="flex items-start justify-between gap-gutter-md">
               <div class="flex items-center gap-gutter-md">
                 <div class="w-12 h-12 rounded-lg bg-success text-on-navy flex items-center justify-center font-headline">SR</div>
@@ -1145,11 +1206,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Agronomy &amp; Farm Lead · 2–4 yrs</span>
                 </div>
               </div>
-              <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">91% match</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">91% avg</span>
             </div>
             <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Drip irrigation, soil testing, and high-yield organic rice cultivation specialist.</p>
-            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant gap-gutter-xs">
-              <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">On-site · Agri</span>
+            <div class="flex flex-wrap items-center justify-between pt-gutter-sm border-t border-light-outline-variant gap-gutter-xs">
+              <button type="button" data-compare-id="suresh" onclick="toggleCompareCandidate(&#39;suresh&#39;)" class="compare-toggle-btn px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-primary text-label-sm">+ Compare</button>
               <div class="flex items-center gap-gutter-xs">
                 <button type="button" onclick="openAppreciationModal(&#39;Suresh R. · Agronomy &amp; Farm Lead&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-gold text-on-gold text-label-sm">Appreciate</button>
                 <button type="button" onclick="openTalentChat(1)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Hire talent</button>
@@ -1157,7 +1218,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </article>
 
-          <article data-area="tech" data-exp="2-4" data-search="maya ux ui designer figma mobile checkout" class="talent-card bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+          <article data-id="maya" data-name="Maya R." data-role="UX Designer · 2–4 yrs" data-skills="Figma, Mobile Checkout, Design Systems" data-skill-score="96" data-outcome-score="97" data-peer-score="95" data-thread-id="3" data-area="tech" data-exp="2-4" data-search="maya ux ui designer figma mobile checkout" class="talent-card bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
             <div class="flex items-start justify-between gap-gutter-md">
               <div class="flex items-center gap-gutter-md">
                 <div class="w-12 h-12 rounded-lg bg-light-secondary text-light-on-primary-container flex items-center justify-center font-headline">MR</div>
@@ -1166,13 +1227,76 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">UX Designer · 2–4 yrs</span>
                 </div>
               </div>
-              <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">96% match</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">96% avg</span>
             </div>
             <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Redesigned mobile checkout flow reducing drop-off by 31% across 40k daily transactions.</p>
-            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant gap-gutter-xs">
-              <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Remote / Hybrid</span>
+            <div class="flex flex-wrap items-center justify-between pt-gutter-sm border-t border-light-outline-variant gap-gutter-xs">
+              <button type="button" data-compare-id="maya" onclick="toggleCompareCandidate(&#39;maya&#39;)" class="compare-toggle-btn px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-primary text-label-sm">+ Compare</button>
               <div class="flex items-center gap-gutter-xs">
                 <button type="button" onclick="openAppreciationModal(&#39;Maya R. · UX Designer&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-gold text-on-gold text-label-sm">Appreciate</button>
+                <button type="button" onclick="openTalentChat(3)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Hire talent</button>
+              </div>
+            </div>
+          </article>
+
+          <article data-id="priya" data-name="Dr. Priya N." data-role="Clinical ICU Nurse · 5+ yrs" data-skills="ICU Triage, Patient Care, Telemetry" data-skill-score="97" data-outcome-score="98" data-peer-score="96" data-thread-id="1" data-area="healthcare" data-exp="5+" data-search="priya healthcare icu nurse clinical triage medical" class="talent-card bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-12 h-12 rounded-lg bg-light-primary text-on-navy flex items-center justify-center font-headline">PN</div>
+                <div>
+                  <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">Dr. Priya N.</h3>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Clinical ICU Nurse · 5+ yrs</span>
+                </div>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">97% avg</span>
+            </div>
+            <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Led 24-bed ICU triage protocols with 99.4% compliance and rapid emergency response.</p>
+            <div class="flex flex-wrap items-center justify-between pt-gutter-sm border-t border-light-outline-variant gap-gutter-xs">
+              <button type="button" data-compare-id="priya" onclick="toggleCompareCandidate(&#39;priya&#39;)" class="compare-toggle-btn px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-primary text-label-sm">+ Compare</button>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" onclick="openAppreciationModal(&#39;Dr. Priya N. · Clinical ICU Nurse&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-gold text-on-gold text-label-sm">Appreciate</button>
+                <button type="button" onclick="openTalentChat(1)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Hire talent</button>
+              </div>
+            </div>
+          </article>
+
+          <article data-id="arjun" data-name="Chef Arjun M." data-role="Executive Pastry &amp; Culinary · 2–4 yrs" data-skills="Artisan Baking, Menu Costing, HACCP" data-skill-score="90" data-outcome-score="92" data-peer-score="91" data-thread-id="2" data-area="hospitality" data-exp="2-4" data-search="arjun chef culinary pastry hospitality kitchen" class="talent-card bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-12 h-12 rounded-lg bg-gold text-on-gold flex items-center justify-center font-headline">AM</div>
+                <div>
+                  <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">Chef Arjun M.</h3>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Culinary Lead · 2–4 yrs</span>
+                </div>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">91% avg</span>
+            </div>
+            <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Cut kitchen prep waste by 28% while scaling 400+ daily covers with zero hygiene flags.</p>
+            <div class="flex flex-wrap items-center justify-between pt-gutter-sm border-t border-light-outline-variant gap-gutter-xs">
+              <button type="button" data-compare-id="arjun" onclick="toggleCompareCandidate(&#39;arjun&#39;)" class="compare-toggle-btn px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-primary text-label-sm">+ Compare</button>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" onclick="openAppreciationModal(&#39;Chef Arjun M. · Culinary Lead&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-gold text-on-gold text-label-sm">Appreciate</button>
+                <button type="button" onclick="openTalentChat(2)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Hire talent</button>
+              </div>
+            </div>
+          </article>
+
+          <article data-id="elena" data-name="Elena G." data-role="CNC &amp; Robotics Tech · 2–4 yrs" data-skills="5-Axis CNC, CAD/CAM, Quality QA" data-skill-score="93" data-outcome-score="94" data-peer-score="92" data-thread-id="3" data-area="manufacturing" data-exp="2-4" data-search="elena cnc machinist robotics manufacturing engineering" class="talent-card bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-12 h-12 rounded-lg bg-aqua text-on-aqua flex items-center justify-center font-headline">EG</div>
+                <div>
+                  <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">Elena G.</h3>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">CNC &amp; Robotics Tech · 2–4 yrs</span>
+                </div>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">93% avg</span>
+            </div>
+            <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Maintained 0.01mm tolerance across 1,400 aerospace components with zero scrap.</p>
+            <div class="flex flex-wrap items-center justify-between pt-gutter-sm border-t border-light-outline-variant gap-gutter-xs">
+              <button type="button" data-compare-id="elena" onclick="toggleCompareCandidate(&#39;elena&#39;)" class="compare-toggle-btn px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-primary text-label-sm">+ Compare</button>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" onclick="openAppreciationModal(&#39;Elena G. · CNC &amp; Robotics Tech&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-gold text-on-gold text-label-sm">Appreciate</button>
                 <button type="button" onclick="openTalentChat(3)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Hire talent</button>
               </div>
             </div>
@@ -2393,16 +2517,56 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       return (bytes / 1048576).toFixed(1) + ' MB';
     }
 
+    function compressImageDataUrl(rawUrl, maxSide, quality) {
+      return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            let w = img.naturalWidth || img.width;
+            let h = img.naturalHeight || img.height;
+            if (!w || !h) { resolve(rawUrl); return; }
+            if (w > maxSide || h > maxSide) {
+              if (w >= h) { h = Math.round((h * maxSide) / w); w = maxSide; }
+              else { w = Math.round((w * maxSide) / h); h = maxSide; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality || 0.78));
+          } catch (e) {
+            resolve(rawUrl);
+          }
+        };
+        img.onerror = () => resolve(rawUrl);
+        img.src = rawUrl;
+      });
+    }
+
     function readFilesForDB(fileList) {
       const files = Array.from(fileList || []);
       return Promise.all(files.map(file => new Promise(resolve => {
+        const isImg = (file.type && file.type.startsWith('image/')) || /\.(jpe?g|png|webp|gif|bmp|heic)$/i.test(file.name || '');
         const meta = {
           name: file.name || 'attachment',
           size: file.size || 0,
-          type: file.type || 'application/octet-stream',
+          type: isImg ? (file.type || 'image/jpeg') : (file.type || 'application/octet-stream'),
           dataUrl: null
         };
-        if (file.size <= 1500000) {
+        if (isImg) {
+          const reader = new FileReader();
+          reader.onload = async () => {
+            const raw = typeof reader.result === 'string' ? reader.result : null;
+            meta.dataUrl = raw ? await compressImageDataUrl(raw, 960, 0.78) : null;
+            resolve(meta);
+          };
+          reader.onerror = () => {
+            try { meta.dataUrl = URL.createObjectURL(file); } catch (e) {}
+            resolve(meta);
+          };
+          reader.readAsDataURL(file);
+        } else if (file.size <= 1500000) {
           const reader = new FileReader();
           reader.onload = () => {
             meta.dataUrl = typeof reader.result === 'string' ? reader.result : null;
@@ -2414,6 +2578,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           resolve(meta);
         }
       })));
+    }
+
+    function toggleFollowPerson(btn, name) {
+      if (!btn) return;
+      const following = btn.dataset.following === '1';
+      btn.dataset.following = following ? '0' : '1';
+      btn.textContent = following ? 'Follow' : 'Following';
+      btn.className = following
+        ? 'px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm'
+        : 'px-gutter-md py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant text-light-primary text-label-sm';
+      showToast(following ? `Unfollowed ${name}` : `Following ${name}`);
+    }
+
+    function toggleAccountMode() {
+      setAccountMode(currentAccountMode === 'company' ? 'personal' : 'company');
     }
 
     function loginAs(type) {
@@ -2440,19 +2619,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       currentAccountMode = mode;
       const isCompany = (mode === 'company');
 
-      const activePill = 'py-gutter-xs rounded-sm bg-light-surface-bright text-light-primary shadow-sm';
-      const inactivePill = 'py-gutter-xs rounded-sm bg-transparent text-light-on-surface-variant';
-      document.getElementById('desk-mode-personal').className = isCompany ? inactivePill : activePill;
-      document.getElementById('desk-mode-company').className = isCompany ? activePill : inactivePill;
+      const mobBtn = document.getElementById('mob-mode-switch-btn');
+      const mobLbl = document.getElementById('mob-mode-switch-label');
+      if (mobLbl) mobLbl.textContent = isCompany ? 'Personal' : 'Company';
+      if (mobBtn) {
+        mobBtn.className = isCompany
+          ? 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-gold text-on-gold text-label-sm'
+          : 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm';
+      }
 
-      const mobActive = 'w-full px-gutter-sm py-gutter-xs rounded-full bg-light-surface-bright text-light-primary shadow-sm text-center';
-      const mobInactive = 'w-full px-gutter-sm py-gutter-xs rounded-full bg-transparent text-light-on-surface-variant text-center';
-      document.getElementById('mob-mode-personal').className = isCompany ? mobInactive : mobActive;
-      document.getElementById('mob-mode-company').className = isCompany ? mobActive : mobInactive;
+      const deskBtn = document.getElementById('desk-mode-switch-btn');
+      const deskLbl = document.getElementById('desk-mode-switch-label');
+      if (deskLbl) deskLbl.textContent = isCompany ? 'Switch to Personal' : 'Switch to Company';
+      if (deskBtn) {
+        deskBtn.className = isCompany
+          ? 'w-full inline-flex items-center justify-center gap-gutter-xs py-gutter-xs px-gutter-sm rounded bg-gold text-on-gold text-label-sm'
+          : 'w-full inline-flex items-center justify-center gap-gutter-xs py-gutter-xs px-gutter-sm rounded bg-light-primary-container text-light-on-primary-container text-label-sm';
+      }
 
-      document.getElementById('desk-mode-switcher').hidden = false;
-      document.getElementById('mob-mode-switcher').hidden = false;
-      document.getElementById('rail-back-personal').hidden = false;
+      const railBack = document.getElementById('rail-back-personal');
+      if (railBack) railBack.hidden = false;
 
       document.getElementById('desk-account-id').textContent = 'ID: ' + activeHandle;
       document.getElementById('desk-account-sub').textContent = isCompany ? 'COMPANY WORKSPACE' : 'PERSONAL ACCOUNT';
@@ -3131,7 +3317,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (!homeGrid) return;
 
       const list = Array.isArray(files) ? files : [];
-      const firstImg = list.find(f => f.type && f.type.startsWith('image/') && f.dataUrl);
+      const isImgFile = f => f && f.dataUrl && ((f.type && f.type.startsWith('image/')) || f.dataUrl.startsWith('data:image/') || f.dataUrl.startsWith('blob:') || /\.(jpe?g|png|webp|gif|bmp|heic)$/i.test(f.name || ''));
+      const firstImg = list.find(isImgFile);
       const id = avyraDB.profile.identity || {};
       const authorName = id.name || 'Ananthu';
       const authorHeadline = id.headline || 'People Operations & CX Specialist';
@@ -3141,7 +3328,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       card.className = 'bg-light-surface-bright border border-light-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col justify-between';
 
       const media = document.createElement('div');
-      media.className = 'w-full h-48 bg-light-surface-container relative overflow-hidden flex items-center justify-center';
+      media.className = 'w-full h-56 bg-light-surface-container relative overflow-hidden flex items-center justify-center';
       if (firstImg) {
         const img = document.createElement('img');
         img.src = firstImg.dataUrl;
@@ -3209,10 +3396,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       descEl.textContent = desc;
       topBlock.appendChild(descEl);
 
-      if (list.length > 0) {
+      const nonImgFiles = list.filter(f => !isImgFile(f));
+      if (nonImgFiles.length > 0) {
         const filesWrap = document.createElement('div');
         filesWrap.className = 'flex flex-wrap gap-gutter-xs';
-        list.forEach(f => {
+        nonImgFiles.forEach(f => {
           const chip = document.createElement('span');
           chip.className = 'px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface truncate max-w-full';
           chip.textContent = '📎 ' + f.name;
@@ -3259,7 +3447,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       art.className = 'rounded-lg border border-light-outline-variant overflow-hidden bg-light-surface-container-low flex flex-col';
 
       const list = Array.isArray(files) ? files : [];
-      const firstImg = list.find(f => f.type && f.type.startsWith('image/') && f.dataUrl);
+      const isImgFile = f => f && f.dataUrl && ((f.type && f.type.startsWith('image/')) || f.dataUrl.startsWith('data:image/') || f.dataUrl.startsWith('blob:') || /\.(jpe?g|png|webp|gif|bmp|heic)$/i.test(f.name || ''));
+      const firstImg = list.find(isImgFile);
       if (firstImg) {
         const imgWrap = document.createElement('div');
         imgWrap.className = 'h-36 bg-light-surface-container overflow-hidden';
@@ -3541,6 +3730,395 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (!silent) showToast('Marketplace prices shown in ' + code);
     }
 
+    // Company Talent Comparison (5–10 Individuals, Custom Weights, Average Score & Shortlists)
+    let selectedCompareIds = ['tariq', 'daniel', 'rajesh', 'suresh', 'maya'];
+
+    function getNormalizedWeights() {
+      const ws = parseFloat(document.getElementById('weight-skill')?.value ?? 33) || 0;
+      const wo = parseFloat(document.getElementById('weight-outcome')?.value ?? 33) || 0;
+      const wp = parseFloat(document.getElementById('weight-peer')?.value ?? 34) || 0;
+      const sum = ws + wo + wp;
+      if (sum <= 0) return { s: 1 / 3, o: 1 / 3, p: 1 / 3, sPct: 33, oPct: 33, pPct: 34 };
+      const sPct = Math.round((ws / sum) * 100);
+      const oPct = Math.round((wo / sum) * 100);
+      const pPct = Math.max(0, 100 - sPct - oPct);
+      return { s: ws / sum, o: wo / sum, p: wp / sum, sPct, oPct, pPct };
+    }
+
+    function setWeightPreset(s, o, p) {
+      const elS = document.getElementById('weight-skill');
+      const elO = document.getElementById('weight-outcome');
+      const elP = document.getElementById('weight-peer');
+      if (elS) elS.value = s;
+      if (elO) elO.value = o;
+      if (elP) elP.value = p;
+      onWeightInput();
+    }
+
+    function onWeightInput() {
+      const w = getNormalizedWeights();
+      const sLbl = document.getElementById('weight-skill-pct');
+      const oLbl = document.getElementById('weight-outcome-pct');
+      const pLbl = document.getElementById('weight-peer-pct');
+      if (sLbl) sLbl.textContent = w.sPct + '%';
+      if (oLbl) oLbl.textContent = w.oPct + '%';
+      if (pLbl) pLbl.textContent = w.pPct + '%';
+      avyraDB.compareWeights = { s: w.sPct, o: w.oPct, p: w.pPct };
+      saveDB();
+      renderComparePanel();
+    }
+
+    function getAllTalentData() {
+      const w = getNormalizedWeights();
+      const list = [];
+      document.querySelectorAll('#talent-grid .talent-card').forEach(card => {
+        const id = card.dataset.id;
+        if (!id) return;
+        const skill = parseFloat(card.dataset.skillScore) || 0;
+        const outcome = parseFloat(card.dataset.outcomeScore) || 0;
+        const peer = parseFloat(card.dataset.peerScore) || 0;
+        const avg = Math.round((skill * w.s + outcome * w.o + peer * w.p) * 10) / 10;
+        list.push({
+          id,
+          name: card.dataset.name || 'Candidate',
+          role: card.dataset.role || '',
+          skills: card.dataset.skills || '',
+          skillScore: skill,
+          outcomeScore: outcome,
+          peerScore: peer,
+          avgScore: avg,
+          threadId: parseInt(card.dataset.threadId, 10) || 1,
+          search: (card.dataset.search || '') + ' ' + (card.dataset.skills || '').toLowerCase() + ' ' + (card.dataset.role || '').toLowerCase()
+        });
+      });
+      return list;
+    }
+
+    function getFilteredComparedList() {
+      const all = getAllTalentData();
+      const filterEl = document.getElementById('compare-skill-filter');
+      const filterQ = filterEl ? filterEl.value.trim().toLowerCase() : '';
+      let selected = all.filter(c => selectedCompareIds.includes(c.id));
+      if (filterQ) {
+        selected = selected.filter(c =>
+          c.skills.toLowerCase().includes(filterQ) ||
+          c.role.toLowerCase().includes(filterQ) ||
+          c.name.toLowerCase().includes(filterQ) ||
+          c.search.includes(filterQ)
+        );
+      }
+      selected.sort((a, b) => (b.avgScore - a.avgScore) || (b.skillScore - a.skillScore));
+      return selected;
+    }
+
+    function saveCurrentShortlist() {
+      const selected = getFilteredComparedList();
+      if (!selected.length) {
+        showToast('Select at least 1 candidate to save a shortlist.');
+        return;
+      }
+      const w = getNormalizedWeights();
+      const filterQ = (document.getElementById('compare-skill-filter')?.value || '').trim();
+      const label = filterQ
+        ? `${filterQ} (${selected.length}) · Best: ${selected[0].name}`
+        : `Top ${selected.length} (${w.sPct}/${w.oPct}/${w.pPct}) · Best: ${selected[0].name}`;
+      if (!Array.isArray(avyraDB.companyShortlists)) avyraDB.companyShortlists = [];
+      avyraDB.companyShortlists.unshift({
+        label,
+        ids: selected.map(c => c.id),
+        weights: { s: w.sPct, o: w.oPct, p: w.pPct },
+        filter: filterQ
+      });
+      avyraDB.companyShortlists = avyraDB.companyShortlists.slice(0, 6);
+      saveDB();
+      renderSavedShortlists();
+      showToast('Shortlist saved!');
+    }
+
+    function loadShortlist(idx) {
+      const list = Array.isArray(avyraDB.companyShortlists) ? avyraDB.companyShortlists[idx] : null;
+      if (!list) return;
+      selectedCompareIds = (list.ids || []).slice(0, 10);
+      const filterEl = document.getElementById('compare-skill-filter');
+      if (filterEl) filterEl.value = list.filter || '';
+      if (list.weights) {
+        const elS = document.getElementById('weight-skill');
+        const elO = document.getElementById('weight-outcome');
+        const elP = document.getElementById('weight-peer');
+        if (elS) elS.value = list.weights.s;
+        if (elO) elO.value = list.weights.o;
+        if (elP) elP.value = list.weights.p;
+      }
+      renderComparePanel();
+      showToast('Loaded saved shortlist');
+    }
+
+    function deleteShortlist(idx) {
+      if (!Array.isArray(avyraDB.companyShortlists)) return;
+      avyraDB.companyShortlists.splice(idx, 1);
+      saveDB();
+      renderSavedShortlists();
+    }
+
+    function renderSavedShortlists() {
+      const bar = document.getElementById('saved-shortlists-bar');
+      if (!bar) return;
+      const lists = Array.isArray(avyraDB.companyShortlists) ? avyraDB.companyShortlists : [];
+      if (!lists.length) {
+        bar.hidden = true;
+        bar.innerHTML = '';
+        return;
+      }
+      bar.hidden = false;
+      bar.innerHTML = '';
+      const lbl = document.createElement('span');
+      lbl.className = 'text-label-sm text-light-on-surface-variant mr-gutter-xs';
+      lbl.textContent = 'Saved Shortlists:';
+      bar.appendChild(lbl);
+      lists.forEach((item, idx) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm';
+        const loadBtn = document.createElement('button');
+        loadBtn.type = 'button';
+        loadBtn.textContent = item.label;
+        loadBtn.onclick = () => loadShortlist(idx);
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.setAttribute('aria-label', 'Remove saved shortlist');
+        delBtn.className = 'text-light-on-surface-variant hover:text-light-on-surface';
+        delBtn.textContent = '×';
+        delBtn.onclick = () => deleteShortlist(idx);
+        wrap.appendChild(loadBtn);
+        wrap.appendChild(delBtn);
+        bar.appendChild(wrap);
+      });
+    }
+
+    function copyCurrentShortlist() {
+      const selected = getFilteredComparedList();
+      if (!selected.length) {
+        showToast('Select candidates first to copy a shortlist.');
+        return;
+      }
+      const w = getNormalizedWeights();
+      const groupAvg = Math.round((selected.reduce((s, c) => s + c.avgScore, 0) / selected.length) * 10) / 10;
+      const lines = [
+        `AVYRA Talent Shortlist (Weights: Skill ${w.sPct}% / Outcome ${w.oPct}% / Peer ${w.pPct}% | Group Avg: ${groupAvg}%)`,
+        ...selected.map((c, i) => `#${i + 1} ${c.name} — ${c.role} | Weighted Avg: ${c.avgScore}% (Skill ${c.skillScore}%, Outcome ${c.outcomeScore}%, Peer ${c.peerScore}%) | Skills: ${c.skills}`)
+      ].join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lines).then(
+          () => showToast(`Copied ${selected.length}-candidate shortlist to clipboard!`),
+          () => showToast(`Shortlist ready: #1 ${selected[0].name} (${selected[0].avgScore}%)`)
+        );
+      } else {
+        showToast(`Shortlist ready: #1 ${selected[0].name} (${selected[0].avgScore}%)`);
+      }
+    }
+
+    function toggleComparePanel(forceState) {
+      const panel = document.getElementById('company-compare-panel');
+      if (!panel) return;
+      const shouldShow = (typeof forceState === 'boolean') ? forceState : panel.hidden;
+      panel.hidden = !shouldShow;
+      if (shouldShow) {
+        if (selectedCompareIds.length === 0) {
+          selectedCompareIds = getAllTalentData().slice(0, 5).map(c => c.id);
+        }
+        renderComparePanel();
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function toggleCompareCandidate(id) {
+      const idx = selectedCompareIds.indexOf(id);
+      if (idx >= 0) {
+        selectedCompareIds.splice(idx, 1);
+      } else {
+        if (selectedCompareIds.length >= 10) {
+          showToast('You can compare up to 10 individuals at once.');
+          return;
+        }
+        selectedCompareIds.push(id);
+      }
+      renderComparePanel();
+    }
+
+    function selectComparePreset(count) {
+      const all = getAllTalentData();
+      selectedCompareIds = all.slice(0, Math.min(10, count)).map(c => c.id);
+      const panel = document.getElementById('company-compare-panel');
+      if (panel) panel.hidden = false;
+      renderComparePanel();
+    }
+
+    function clearCompareSelection() {
+      selectedCompareIds = [];
+      renderComparePanel();
+    }
+
+    function renderComparePanel() {
+      const all = getAllTalentData();
+      const w = getNormalizedWeights();
+      const sLbl = document.getElementById('weight-skill-pct');
+      const oLbl = document.getElementById('weight-outcome-pct');
+      const pLbl = document.getElementById('weight-peer-pct');
+      if (sLbl) sLbl.textContent = w.sPct + '%';
+      if (oLbl) oLbl.textContent = w.oPct + '%';
+      if (pLbl) pLbl.textContent = w.pPct + '%';
+      renderSavedShortlists();
+
+      const btnLabel = document.getElementById('compare-btn-label');
+      if (btnLabel) {
+        btnLabel.textContent = selectedCompareIds.length > 0
+          ? `Compare Talent (${selectedCompareIds.length})`
+          : 'Compare Talent (5–10)';
+      }
+
+      document.querySelectorAll('#talent-grid .compare-toggle-btn').forEach(btn => {
+        const id = btn.dataset.compareId;
+        const active = selectedCompareIds.includes(id);
+        btn.textContent = active ? '✓ Comparing' : '+ Compare';
+        btn.className = active
+          ? 'compare-toggle-btn px-gutter-sm py-gutter-xs rounded bg-light-primary-container text-light-on-primary-container text-label-sm'
+          : 'compare-toggle-btn px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-primary text-label-sm';
+      });
+
+      const filterEl = document.getElementById('compare-skill-filter');
+      const filterQ = filterEl ? filterEl.value.trim().toLowerCase() : '';
+
+      let selected = all.filter(c => selectedCompareIds.includes(c.id));
+      if (filterQ) {
+        selected = selected.filter(c =>
+          c.skills.toLowerCase().includes(filterQ) ||
+          c.role.toLowerCase().includes(filterQ) ||
+          c.name.toLowerCase().includes(filterQ) ||
+          c.search.includes(filterQ)
+        );
+      }
+      selected.sort((a, b) => (b.avgScore - a.avgScore) || (b.skillScore - a.skillScore));
+
+      const groupBadge = document.getElementById('compare-group-avg-badge');
+      const winnerCard = document.getElementById('compare-winner-card');
+      const tbody = document.getElementById('compare-table-body');
+      if (!winnerCard || !tbody) return;
+
+      if (selected.length === 0) {
+        if (groupBadge) groupBadge.textContent = 'Group Avg: --%';
+        winnerCard.innerHTML = '';
+        const msg = document.createElement('div');
+        msg.className = 'text-body-sm';
+        msg.textContent = filterQ
+          ? `No compared candidates match "${filterQ}". Clear the skill filter or add more individuals.`
+          : 'Select 5–10 individuals below or tap "Compare Top 5" to find the best match by average score.';
+        const presetBtn = document.createElement('button');
+        presetBtn.type = 'button';
+        presetBtn.className = 'px-gutter-md py-gutter-xs rounded bg-gold text-on-gold text-label-sm shrink-0';
+        presetBtn.textContent = 'Compare Top 5';
+        presetBtn.onclick = () => selectComparePreset(5);
+        winnerCard.appendChild(msg);
+        winnerCard.appendChild(presetBtn);
+        tbody.innerHTML = '';
+        return;
+      }
+
+      const groupAvg = Math.round((selected.reduce((s, c) => s + c.avgScore, 0) / selected.length) * 10) / 10;
+      if (groupBadge) {
+        groupBadge.textContent = `Group Avg: ${groupAvg}% · ${selected.length} compared`;
+      }
+
+      const best = selected[0];
+      winnerCard.innerHTML = '';
+      const winLeft = document.createElement('div');
+      winLeft.className = 'flex flex-col gap-gutter-xs';
+      const winEyebrow = document.createElement('span');
+      winEyebrow.className = 'text-label-sm text-gold uppercase tracking-wider';
+      winEyebrow.textContent = `Best Match (#1 of ${selected.length}) · ${best.avgScore}% Avg Score`;
+      const winTitle = document.createElement('h4');
+      winTitle.className = 'font-headline text-title-lg text-on-navy';
+      winTitle.textContent = `${best.name} — ${best.role}`;
+      const winSkills = document.createElement('span');
+      winSkills.className = 'text-body-sm text-on-navy opacity-90';
+      winSkills.textContent = `Skills: ${best.skills} · Data: Skill ${best.skillScore}% · Outcome ${best.outcomeScore}% · Peer ${best.peerScore}%`;
+      winLeft.appendChild(winEyebrow);
+      winLeft.appendChild(winTitle);
+      winLeft.appendChild(winSkills);
+
+      const winBtn = document.createElement('button');
+      winBtn.type = 'button';
+      winBtn.className = 'px-gutter-md py-gutter-sm rounded bg-gold text-on-gold text-label-lg shrink-0';
+      winBtn.textContent = `Hire ${best.name}`;
+      winBtn.onclick = () => openTalentChat(best.threadId);
+      winnerCard.appendChild(winLeft);
+      winnerCard.appendChild(winBtn);
+
+      tbody.innerHTML = '';
+      selected.forEach((c, index) => {
+        const tr = document.createElement('tr');
+        tr.className = index === 0 ? 'bg-light-surface-container-low' : '';
+
+        const tdName = document.createElement('td');
+        tdName.className = 'py-gutter-sm pr-gutter-md';
+        const nameDiv = document.createElement('div');
+        nameDiv.className = 'text-label-md text-light-on-surface';
+        nameDiv.textContent = `#${index + 1} ${c.name}`;
+        const roleDiv = document.createElement('div');
+        roleDiv.className = 'text-label-sm text-light-on-surface-variant';
+        roleDiv.textContent = c.role;
+        tdName.appendChild(nameDiv);
+        tdName.appendChild(roleDiv);
+
+        const tdSkills = document.createElement('td');
+        tdSkills.className = 'py-gutter-sm pr-gutter-md text-body-sm text-light-on-surface-variant';
+        tdSkills.textContent = c.skills;
+
+        const tdSkill = document.createElement('td');
+        tdSkill.className = 'py-gutter-sm pr-gutter-md tabular-nums text-light-on-surface';
+        tdSkill.textContent = c.skillScore + '%';
+
+        const tdOutcome = document.createElement('td');
+        tdOutcome.className = 'py-gutter-sm pr-gutter-md tabular-nums text-light-on-surface';
+        tdOutcome.textContent = c.outcomeScore + '%';
+
+        const tdPeer = document.createElement('td');
+        tdPeer.className = 'py-gutter-sm pr-gutter-md tabular-nums text-light-on-surface';
+        tdPeer.textContent = c.peerScore + '%';
+
+        const tdAvg = document.createElement('td');
+        tdAvg.className = 'py-gutter-sm pr-gutter-md tabular-nums';
+        const avgBadge = document.createElement('span');
+        avgBadge.className = index === 0
+          ? 'px-gutter-sm py-gutter-xs rounded-full bg-gold text-on-gold text-label-sm'
+          : 'px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm';
+        avgBadge.textContent = c.avgScore + '%';
+        tdAvg.appendChild(avgBadge);
+
+        const tdAction = document.createElement('td');
+        tdAction.className = 'py-gutter-sm text-right whitespace-nowrap';
+        const hireBtn = document.createElement('button');
+        hireBtn.type = 'button';
+        hireBtn.className = 'px-gutter-sm py-gutter-xs rounded bg-navy text-on-navy text-label-sm mr-gutter-xs';
+        hireBtn.textContent = 'Hire';
+        hireBtn.onclick = () => openTalentChat(c.threadId);
+        const remBtn = document.createElement('button');
+        remBtn.type = 'button';
+        remBtn.className = 'px-gutter-xs py-gutter-xs rounded text-light-on-surface-variant text-label-sm';
+        remBtn.textContent = 'Remove';
+        remBtn.onclick = () => toggleCompareCandidate(c.id);
+        tdAction.appendChild(hireBtn);
+        tdAction.appendChild(remBtn);
+
+        tr.appendChild(tdName);
+        tr.appendChild(tdSkills);
+        tr.appendChild(tdSkill);
+        tr.appendChild(tdOutcome);
+        tr.appendChild(tdPeer);
+        tr.appendChild(tdAvg);
+        tr.appendChild(tdAction);
+        tbody.appendChild(tr);
+      });
+    }
+
     // AVYRA AI Assistant
     function toggleAI() {
       const panel = document.getElementById('ai-assistant-panel');
@@ -3554,8 +4132,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (modeLbl) modeLbl.textContent = isCompany ? 'Company Hiring Copilot' : 'Personal Career Copilot';
 
       const prompts = isCompany
-        ? ['Find top CX & Trades talent', 'Draft interview invite', 'Write skill-first job post']
-        : ['Boost my skill score', 'Match me to jobs', 'Draft outreach message'];
+        ? ['Compare top 5 talent', 'Find best Healthcare or Tech match', 'Draft interview invite']
+        : ['My profile & skill score', 'Match me to live jobs', 'Check spice prices in INR'];
 
       const container = document.getElementById('ai-quick-prompts');
       container.innerHTML = '';
@@ -3581,32 +4159,103 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function generateAIReply(q) {
-      const low = q.toLowerCase();
-      const skillsCount = 2 + (avyraDB.profile.skills || []).length;
-      const worksCount = 2 + (avyraDB.profile.works || []).length;
-      const apprecCount = 42 + (avyraDB.profile.appreciations || []).length;
+      const low = q.toLowerCase().trim();
+      const tokens = low.split(/[^a-z0-9+]+/).filter(w => w.length >= 2 && !['the', 'and', 'for', 'with', 'best', 'find', 'show', 'what', 'how', 'can', 'you', 'are', 'all', 'compare', 'talent', 'people', 'job', 'jobs', 'price', 'prices', 'rate', 'rates', 'my', 'me', 'to', 'in', 'of', 'is', 'on'].includes(w));
 
-      if (low.includes('score') || low.includes('profile') || low.includes('boost')) {
-        return `Your current Skill Verification Score is 94% (Top 6% · Gold Tier) with ${skillsCount} verified skills, ${worksCount} showcased projects, and ${apprecCount} peer appreciations. Upload 1 more outcome-backed showcase to push toward Top 3%!`;
+      const id = avyraDB.profile.identity || {};
+      const userName = id.name || 'Ananthu';
+      const userHandle = avyraDB.account.activeHandle || '@ananthu';
+      const customSkills = Array.isArray(avyraDB.profile.skills) ? avyraDB.profile.skills : [];
+      const worksCount = 2 + (Array.isArray(avyraDB.profile.works) ? avyraDB.profile.works.length : 0);
+      const hiddenCount = Array.isArray(avyraDB.profile.hiddenAppreciations) ? avyraDB.profile.hiddenAppreciations.length : 0;
+      const visibleApprec = avyraDB.profile.hideAllAppreciations ? 0 : Math.max(0, 42 - hiddenCount);
+
+      const allTalent = getAllTalentData();
+      const allJobs = Array.from(document.querySelectorAll('#jobs-grid .job-card')).map(card => ({
+        title: card.querySelector('h3')?.textContent.trim() || 'Role',
+        meta: card.querySelector('span')?.textContent.trim() || '',
+        skills: (card.dataset.skills || '') + ' ' + (card.textContent || '').toLowerCase(),
+        exp: card.dataset.exp || ''
+      }));
+
+      // 1. Talent Comparison / Best Candidate / Hiring Queries
+      if (low.includes('compar') || low.includes('best') || low.includes('average') || low.includes('avg') || low.includes('talent') || low.includes('candidate') || low.includes('hire') || low.includes('rank')) {
+        let pool = allTalent;
+        if (tokens.length > 0) {
+          const filtered = allTalent.filter(c => tokens.some(t => c.search.includes(t)));
+          if (filtered.length > 0) pool = filtered;
+        } else if (low.includes('compar') && selectedCompareIds.length > 0) {
+          const compPool = allTalent.filter(c => selectedCompareIds.includes(c.id));
+          if (compPool.length > 0) pool = compPool;
+        }
+        pool.sort((a, b) => (b.avgScore - a.avgScore) || (b.skillScore - a.skillScore));
+        const groupAvg = Math.round((pool.reduce((s, c) => s + c.avgScore, 0) / pool.length) * 10) / 10;
+        const top3 = pool.slice(0, 3).map((c, i) => `#${i + 1} ${c.name} (${c.role}) — ${c.avgScore}% avg [Skill ${c.skillScore}% · Outcome ${c.outcomeScore}% · Peer ${c.peerScore}% · Skills: ${c.skills}]`).join(' | ');
+        return `Across ${pool.length} verified candidates (Group Avg: ${groupAvg}%): ${top3}. Open "Compare Talent (5–10)" in Company mode for the full side-by-side table.`;
       }
-      if (low.includes('match') || low.includes('job') || low.includes('opportunit')) {
-        return 'Based on your People Operations & CX Coaching skills, you have a 94% match for People Operations Lead at Northstar People (Remote) and 91% for CX Playbook Lead.';
+
+      // 2. Live Jobs / Opportunities Queries
+      if (low.includes('job') || low.includes('opportunit') || low.includes('match') || low.includes('role') || low.includes('opening') || low.includes('apply') || low.includes('saved')) {
+        const searchTerms = tokens.length > 0 ? tokens : ['people', 'cx', 'ux', 'react', ...customSkills.map(s => s.toLowerCase())];
+        let matched = allJobs.filter(j => searchTerms.some(t => j.skills.includes(t)));
+        if (matched.length === 0) matched = allJobs.slice(0, 3);
+        const savedCount = (avyraDB.jobs.saved || []).length;
+        const appliedCount = (avyraDB.jobs.applied || []).length;
+        const list = matched.slice(0, 3).map(j => `${j.title} (${j.meta})`).join(' · ');
+        return `Found ${matched.length} matching roles (Saved: ${savedCount}, Applied: ${appliedCount}): ${list}.`;
       }
-      if (low.includes('talent') || low.includes('find') || low.includes('hire')) {
-        return 'Top verified matches right now: Maya R. (UX Designer · 96% Skill Score), Rajesh V. (Master Plumber · 95% Skill Score), and Ananthu (People Ops · 94% Skill Score). Use the area & experience filters in Hire Talent to shortlist.';
+
+      // 3. Marketplace / Spices / Currency Queries
+      if (low.includes('spice') || low.includes('price') || low.includes('inr') || low.includes('currency') || low.includes('market') || low.includes('cardamom') || low.includes('pepper') || low.includes('turmeric') || low.includes('saffron') || low.includes('rice') || low.includes('usd') || low.includes('eur') || low.includes('aed') || low.includes('gbp')) {
+        const curCode = Object.keys(MARKET_CURRENCIES).find(c => low.includes(c.toLowerCase())) || avyraDB.marketCurrency || 'INR';
+        const cfg = MARKET_CURRENCIES[curCode] || MARKET_CURRENCIES.INR;
+        const items = [];
+        document.querySelectorAll('#spices-price-grid > div, .market-price').forEach(node => {
+          const priceEl = node.classList.contains('market-price') ? node : node.querySelector('.spice-price');
+          if (!priceEl) return;
+          const inr = parseFloat(priceEl.dataset.inr);
+          const unit = priceEl.dataset.unit || '';
+          const label = node.querySelector('.text-label-md, h3')?.textContent.trim() || 'Item';
+          if (!isNaN(inr)) {
+            const conv = curCode === 'INR'
+              ? `₹${Math.round(inr).toLocaleString('en-IN')} ${unit}`
+              : `${cfg.sym}${(inr / cfg.rateInINR).toFixed(cfg.decimals)} ${unit} (₹${Math.round(inr).toLocaleString('en-IN')})`;
+            items.push({ label, text: `${label}: ${conv}`, low: label.toLowerCase() });
+          }
+        });
+        const specific = tokens.length ? items.filter(it => tokens.some(t => it.low.includes(t))) : [];
+        const chosen = (specific.length ? specific : items).slice(0, 4).map(it => it.text).join(' · ');
+        return `Live Marketplace rates in ${curCode}: ${chosen}.`;
       }
+
+      // 4. Profile, Score, Privacy & Appreciations
+      if (low.includes('score') || low.includes('profile') || low.includes('boost') || low.includes('privacy') || low.includes('apprec') || low.includes('work') || low.includes('skill')) {
+        const vis = avyraDB.profile.isPublic === false ? 'Private' : 'Public';
+        const skillsList = ['People Operations', 'CX Coaching', ...customSkills].join(', ');
+        return `${userName} (${userHandle}) · ${vis} profile · 94% Skill Score (Gold Tier). Verified skills: ${skillsList}. Showcase: ${worksCount} works · Visible appreciations: ${visibleApprec} (${hiddenCount} hidden).`;
+      }
+
+      // 5. Drafting Outreach / Job Posts
       if (low.includes('invite') || low.includes('outreach') || low.includes('message') || low.includes('draft')) {
-        return '"Hi! Your verified skill showcase stood out to us on AVYRA—especially the measurable impact you shared. Would you be open to a quick 15-minute intro this week?"';
+        const top = allTalent.slice().sort((a, b) => b.avgScore - a.avgScore)[0];
+        return `Draft from ${userName} (${userHandle}): "Hi ${top ? top.name : 'there'}, your ${top ? top.avgScore + '%' : 'verified'} AVYRA average score in ${top ? top.skills : 'your craft'} stood out to us. Are you open to a quick 15-min chat this week?"`;
       }
       if (low.includes('post') || low.includes('write')) {
-        return 'Skill-First Job Template: Title + 3 real-world outcomes expected in the first 90 days + minimum verified skill score (no degree or years-of-experience gate).';
+        return 'Skill-First Job Post: 1) Role Title & Sector, 2) 3 measurable 90-day outcomes, 3) Minimum Verified Skill Score (e.g. 88%+) — no degree gate required.';
       }
-      if (low.includes('market') || low.includes('farm') || low.includes('rice')) {
-        return 'In Direct Marketplace, farmers and buyers connect with zero middlemen. Tap "Message Farmer" on any harvest card to negotiate bulk pricing directly.';
+
+      // 6. Smart Token Match across Jobs & Talent before fallback
+      if (tokens.length > 0) {
+        const tMatches = allTalent.filter(c => tokens.some(t => c.search.includes(t))).sort((a, b) => b.avgScore - a.avgScore);
+        const jMatches = allJobs.filter(j => tokens.some(t => j.skills.includes(t)));
+        if (tMatches.length > 0 || jMatches.length > 0) {
+          const tPart = tMatches.length ? `Talent: ${tMatches.slice(0, 2).map(c => `${c.name} (${c.avgScore}% avg)`).join(', ')}. ` : '';
+          const jPart = jMatches.length ? `Jobs: ${jMatches.slice(0, 2).map(j => j.title).join(', ')}.` : '';
+          return tPart + jPart;
+        }
       }
-      return currentAccountMode === 'company'
-        ? 'I can help you filter verified talent by skill & experience, draft interview invites, or structure a skill-first job post. Try one of the quick prompts above!'
-        : 'I can help you boost your 94% skill score, find skill-matched jobs, or draft outreach messages. Try one of the quick prompts above!';
+
+      return `I'm connected to your live AVYRA data (${userHandle} · ${currentAccountMode} mode): ask me to compare 5–10 candidates with average scores, match any of the ${allJobs.length} live jobs, check spice/marketplace prices in INR or global currencies, or review your ${worksCount} showcased works.`;
     }
 
     function askAI(text) {
@@ -3755,6 +4404,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
       updateSavedJobsUI();
       searchJobs();
+      renderComparePanel();
       if (avyraDB.account.isCompanyOnlyLogin || avyraDB.account.currentAccountMode === 'company') {
         setAccountMode('company', true);
       } else {
