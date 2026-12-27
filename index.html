@@ -156,7 +156,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    html.dark body, html.dark .bg-light-surface { background-color: #0B1220 !important; color: #F1F5F9 !important; }
+    html.dark .bg-light-surface-bright { background-color: #131C31 !important; }
+    html.dark .bg-light-surface-container-low { background-color: #18223A !important; }
+    html.dark .bg-light-surface-container { background-color: #1E2B4A !important; }
+    html.dark .bg-light-surface-dim { background-color: #0F172A !important; }
+    html.dark .text-light-on-surface { color: #F1F5F9 !important; }
+    html.dark .text-light-on-surface-variant { color: #94A3B8 !important; }
+    html.dark .text-light-primary { color: #60A5FA !important; }
+    html.dark .border-light-outline-variant { border-color: #273452 !important; }
+    html.dark input, html.dark select, html.dark textarea { background-color: #18223A !important; color: #F1F5F9 !important; border-color: #273452 !important; }
+    html.dark input::placeholder, html.dark textarea::placeholder { color: #94A3B8 !important; }
+  </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
 
@@ -188,8 +202,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span data-design-text-token="label-sm" class="text-label-sm">Company</span>
         </button>
       </div>
-      <button type="button" onclick="document.getElementById(&#39;login-modal&#39;).hidden = false" aria-label="Switch login account" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">
-        Login
+      <button id="mob-theme-btn" type="button" onclick="toggleDarkMode()" aria-label="Toggle dark mode" class="p-gutter-xs rounded-full bg-light-surface-container text-light-primary">
+        <span id="mob-theme-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+      </button>
+      <button id="mob-auth-btn" type="button" onclick="openAccountModal()" aria-label="Account settings and sign out" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">account_circle</span>
+        <span id="mob-auth-label">Account</span>
       </button>
     </div>
   </header>
@@ -223,9 +241,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span data-design-text-token="label-sm" class="text-label-sm">Company</span>
             </button>
           </div>
-          <button type="button" onclick="document.getElementById(&#39;login-modal&#39;).hidden = false" class="w-full py-gutter-xs rounded bg-light-surface-bright border border-light-outline-variant text-light-primary text-label-sm">
-            Switch Login
-          </button>
+          <div class="grid grid-cols-2 gap-gutter-xs">
+            <button type="button" onclick="document.getElementById(&#39;login-modal&#39;).hidden = false" class="py-gutter-xs rounded bg-light-surface-bright border border-light-outline-variant text-light-primary text-label-sm">
+              Switch Login
+            </button>
+            <button id="desk-theme-btn" type="button" onclick="toggleDarkMode()" class="inline-flex items-center justify-center gap-gutter-xs py-gutter-xs rounded bg-light-surface-bright border border-light-outline-variant text-light-primary text-label-sm">
+              <span id="desk-theme-icon" class="material-symbols-outlined text-body-md" aria-hidden="true">dark_mode</span>
+              <span id="desk-theme-label">Dark</span>
+            </button>
+          </div>
         </div>
 
         <!-- Personal Navigation (Shown ONLY in Personal mode) -->
@@ -310,7 +334,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="flex items-center justify-between gap-gutter-sm">
                 <div class="flex items-center gap-gutter-sm">
                   <div class="w-10 h-10 rounded-lg bg-light-secondary text-light-on-primary-container flex items-center justify-center font-headline overflow-hidden shrink-0">
-                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-nsXYTr0cR3vkMPh8yeFHYQx41wZKlDx9ZXNoYPXMFctuw15IDU6YlZS3xLWK1CHOQahFBdlZffSKPLv9NfABuAPwJGDQ8ooqDUy9Lz9n9JTqLWvlafRSeomwITfRzR9lxsNEaMOu7cLT-Z3Ngrntpz-zh8A83ywsxN5tCIkI1hDz2yhfZaJF_c-N1cIdl71eXIN99Uma5AhiMGHeNz4VFqtcwHLd0NRbXBcbCKE0V0I0jxk" alt="Maya R." onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;;" class="w-full h-full object-cover">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAtpbwYOiI20Ks2ZysnZ-Qndp4aVxeiDXRCVQKN0qpuLnznWM9qgT2hoAqcf_ahfDltdfqGC3LMzYTdnIYBf7vJVycsOCGPmXC5NAsEYLs8FIAUGIro_HFfhzraDLZWlQpxdTiGKM_5Eci7gloa02enItyeFC64FOlQf5sldoQ_GbtU8t60JId7Y1zFSdKWqyfvTw7ChIrWXrYgHQFTRKkYlk_eRYCUTUHlO_FBvqj_iG7Ypo0" alt="Maya R." onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;;" class="w-full h-full object-cover">
                     <span style="display:none;" data-design-text-token="label-lg" class="text-label-lg w-full h-full items-center justify-center">MR</span>
                   </div>
                   <div class="flex flex-col">
@@ -459,77 +483,491 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <header class="flex flex-wrap items-center justify-between gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs">
             <span data-design-text-token="label-sm" class="text-label-sm text-light-primary uppercase tracking-wider">Skill-Matched Opportunities</span>
-            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Jobs Across Every Area</h2>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">All Jobs Across Every Work</h2>
           </div>
-          <span class="px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">All Trades &amp; Professions</span>
+          <button id="toggle-world-works-btn" type="button" onclick="toggleWorldWorks()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-gold text-on-gold text-label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">public</span>
+            <span>Browse All 12 Global Sectors</span>
+          </button>
         </header>
 
-        <div id="job-filter-bar" class="flex flex-wrap gap-gutter-xs">
-          <button type="button" onclick="filterJobs(&#39;all&#39;, this)" class="job-chip px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm">All Jobs</button>
-          <button type="button" onclick="filterJobs(&#39;farming&#39;, this)" class="job-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-on-surface text-label-sm">Farming &amp; Agri</button>
-          <button type="button" onclick="filterJobs(&#39;plumber&#39;, this)" class="job-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-on-surface text-label-sm">Plumber &amp; Trades</button>
-          <button type="button" onclick="filterJobs(&#39;driver&#39;, this)" class="job-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-on-surface text-label-sm">Driver &amp; Logistics</button>
-          <button type="button" onclick="filterJobs(&#39;ops&#39;, this)" class="job-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-on-surface text-label-sm">Ops &amp; Tech</button>
+        <!-- Job, Skill & Experience Search Card -->
+        <section class="bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-1 md:grid-cols-[1fr_220px_auto] gap-gutter-sm items-center">
+            <div class="relative">
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="job-search-input" oninput="searchJobs()" onkeydown="if(event.key===&#39;Enter&#39;) searchJobs()" type="search" aria-label="Search job title or company" placeholder="Job title, company, or location (e.g. Nurse, Driver, Plumber, Remote)..." class="w-full pl-10 pr-gutter-md py-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant">
+            </div>
+            <div class="relative">
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">verified</span>
+              <input id="job-skill-input" list="world-works-datalist" oninput="searchJobs()" onkeydown="if(event.key===&#39;Enter&#39;) searchJobs()" type="search" aria-label="Filter by skill" placeholder="Skill (e.g. React, Welding, Chef)..." class="w-full pl-10 pr-gutter-md py-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant">
+            </div>
+            <button type="button" onclick="searchJobs(true)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-lg bg-navy text-on-navy text-label-lg shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+              <span>Search Jobs</span>
+            </button>
+          </div>
+
+          <!-- Experience & Sector Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span data-design-text-token="mono-sm" class="text-mono-sm text-light-on-surface-variant uppercase mr-gutter-xs">Experience:</span>
+              <button type="button" onclick="setJobExp(&#39;all&#39;, this)" class="job-exp-chip px-gutter-md py-gutter-xs rounded-full bg-navy text-on-navy text-label-sm">Any</button>
+              <button type="button" onclick="setJobExp(&#39;0-1&#39;, this)" class="job-exp-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant text-label-sm">0–1 yr (Skill-First)</button>
+              <button type="button" onclick="setJobExp(&#39;2-4&#39;, this)" class="job-exp-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant text-label-sm">2–4 yrs</button>
+              <button type="button" onclick="setJobExp(&#39;5+&#39;, this)" class="job-exp-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant text-label-sm">5+ yrs</button>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <button id="job-saved-toggle" type="button" onclick="toggleSavedJobsFilter()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant text-label-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">bookmark</span>
+                <span>Saved (<span id="saved-jobs-count">0</span>)</span>
+              </button>
+              <button type="button" onclick="resetJobFilters()" class="px-gutter-sm py-gutter-xs rounded-full text-label-sm text-light-primary hover:bg-light-surface-container">Reset</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="world-works-drawer" hidden class="bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">All Professions &amp; Trades Worldwide</h3>
+            <button type="button" onclick="toggleWorldWorks()" class="text-label-sm text-light-primary">Hide</button>
+          </div>
+          <div id="world-works-sectors" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md"></div>
+        </section>
+
+        <!-- Sector Filter Bar + Count -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div id="job-filter-bar" class="flex flex-wrap gap-gutter-xs">
+            <button type="button" onclick="filterJobs(&#39;all&#39;, this)" class="job-chip px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm">All Jobs</button>
+            <button type="button" onclick="filterJobs(&#39;ops&#39;, this)" class="job-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-on-surface text-label-sm">Ops &amp; Tech</button>
+            <button type="button" onclick="filterJobs(&#39;farming&#39;, this)" class="job-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-on-surface text-label-sm">Farming &amp; Agri</button>
+            <button type="button" onclick="filterJobs(&#39;plumber&#39;, this)" class="job-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-on-surface text-label-sm">Trades &amp; Build</button>
+            <button type="button" onclick="filterJobs(&#39;driver&#39;, this)" class="job-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-on-surface text-label-sm">Driver &amp; Logistics</button>
+            <button type="button" onclick="filterJobs(&#39;healthcare&#39;, this)" class="job-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-on-surface text-label-sm">Healthcare</button>
+            <button type="button" onclick="filterJobs(&#39;hospitality&#39;, this)" class="job-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-on-surface text-label-sm">Culinary &amp; Hospitality</button>
+            <button type="button" onclick="filterJobs(&#39;education&#39;, this)" class="job-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-on-surface text-label-sm">Teaching</button>
+            <button type="button" onclick="filterJobs(&#39;manufacturing&#39;, this)" class="job-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-on-surface text-label-sm">Manufacturing</button>
+            <button type="button" onclick="filterJobs(&#39;retail&#39;, this)" class="job-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-on-surface text-label-sm">Retail &amp; Craft</button>
+            <button type="button" onclick="filterJobs(&#39;media&#39;, this)" class="job-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-on-surface text-label-sm">Media &amp; Design</button>
+            <button type="button" onclick="filterJobs(&#39;finance&#39;, this)" class="job-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-on-surface text-label-sm">Finance &amp; Legal</button>
+            <button type="button" onclick="filterJobs(&#39;security&#39;, this)" class="job-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-on-surface text-label-sm">Security &amp; Services</button>
+          </div>
+          <div class="flex items-center justify-between text-body-sm text-light-on-surface-variant">
+            <span id="jobs-count-label" class="tabular-nums">Showing 16 of 16 jobs</span>
+            <span class="text-label-sm text-light-primary">All roles are skill-first verified</span>
+          </div>
+        </div>
+
+        <div id="job-custom-role-card" hidden class="bg-light-surface-container border border-light-outline-variant rounded-xl p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="text-label-sm text-light-primary uppercase">World&#39;s All Works Match</span>
+            <h3 id="job-custom-role-title" data-design-text-token="title-md" class="text-title-md text-light-on-surface">Custom Profession</h3>
+            <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">No exact card matched—add this role to your verified skills or turn on instant job alerts.</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" onclick="addCustomRoleAsSkill()" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">+ Add to My Skills</button>
+            <button type="button" onclick="showToast(&#39;Job alert enabled for &#39; + document.getElementById(&#39;job-custom-role-title&#39;).textContent)" class="px-gutter-md py-gutter-xs rounded bg-gold text-on-gold text-label-sm">Notify Me</button>
+          </div>
         </div>
 
         <section id="jobs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
-          <article data-job-area="ops" class="job-card bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+          <article data-job-area="ops" data-exp="2-4" data-skills="people operations cx coaching team leadership" class="job-card bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
             <div class="flex items-start justify-between gap-gutter-sm">
               <div>
                 <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">People Operations Lead</h3>
                 <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Northstar People · Remote</span>
               </div>
-              <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">94% match</span>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">94% match</span>
+                <button type="button" onclick="toggleSaveJob(this, &#39;People Operations Lead&#39;)" aria-label="Save job" class="save-job-btn p-gutter-xs rounded text-light-on-surface-variant hover:text-light-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_border</span>
+                </button>
+              </div>
             </div>
-            <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Skill-first hiring—no minimum years required. Evaluated on your CX coaching showcase.</p>
+            <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Skill-first hiring—evaluated on your CX coaching showcase and team onboarding playbooks.</p>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface">CX Coaching</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface">People Ops</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-label-sm text-light-primary">2–4 yrs</span>
+            </div>
             <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
-              <span data-design-text-token="body-sm" class="text-body-sm text-light-primary">Full-time</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-primary">Full-time · ₹14–18 LPA</span>
               <button type="button" onclick="applyJob(this, &#39;People Operations Lead&#39;)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Apply with skills</button>
             </div>
           </article>
 
-          <article data-job-area="farming" class="job-card bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+          <article data-job-area="ops" data-exp="0-1" data-skills="react typescript python full-stack web developer" class="job-card bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">Full-Stack Product Developer</h3>
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">PixelForge Labs · Remote</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">Skill-First</span>
+                <button type="button" onclick="toggleSaveJob(this, &#39;Full-Stack Product Developer&#39;)" aria-label="Save job" class="save-job-btn p-gutter-xs rounded text-light-on-surface-variant hover:text-light-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_border</span>
+                </button>
+              </div>
+            </div>
+            <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">No degree gate. Shipped React, TypeScript, and Python projects count directly as experience.</p>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface">React</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface">Python</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-label-sm text-light-primary">0–1 yr</span>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-primary">Full-time · ₹10–15 LPA</span>
+              <button type="button" onclick="applyJob(this, &#39;Full-Stack Product Developer&#39;)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Apply with skills</button>
+            </div>
+          </article>
+
+          <article data-job-area="farming" data-exp="2-4" data-skills="organic farming irrigation agronomy harvest logistics" class="job-card bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
             <div class="flex items-start justify-between gap-gutter-sm">
               <div>
                 <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">Organic Farm Operations Lead</h3>
-                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">GreenValley Co-op · On-site</span>
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">GreenValley Co-op · Kerala</span>
               </div>
-              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">Open</span>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">Open</span>
+                <button type="button" onclick="toggleSaveJob(this, &#39;Organic Farm Operations Lead&#39;)" aria-label="Save job" class="save-job-btn p-gutter-xs rounded text-light-on-surface-variant hover:text-light-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_border</span>
+                </button>
+              </div>
             </div>
-            <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Manage harvest quality, irrigation, and direct-to-shop logistics.</p>
+            <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Manage harvest quality, drip irrigation, and direct-to-shop spice &amp; rice logistics.</p>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface">Irrigation</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface">Agronomy</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-label-sm text-light-primary">2–4 yrs</span>
+            </div>
             <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
-              <span data-design-text-token="body-sm" class="text-body-sm text-light-primary">Full-time</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-primary">Full-time · ₹45k/mo</span>
               <button type="button" onclick="applyJob(this, &#39;Organic Farm Operations Lead&#39;)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Apply with skills</button>
             </div>
           </article>
 
-          <article data-job-area="plumber" class="job-card bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+          <article data-job-area="plumber" data-exp="5+" data-skills="plumber pipefitter solar water copper manifold construction" class="job-card bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
             <div class="flex items-start justify-between gap-gutter-sm">
               <div>
                 <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">Commercial Master Plumber</h3>
                 <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">BuildCraft Engineering · On-site</span>
               </div>
-              <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">Urgent</span>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">Urgent</span>
+                <button type="button" onclick="toggleSaveJob(this, &#39;Commercial Master Plumber&#39;)" aria-label="Save job" class="save-job-btn p-gutter-xs rounded text-light-on-surface-variant hover:text-light-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_border</span>
+                </button>
+              </div>
             </div>
             <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Copper manifold &amp; solar water heating installation for commercial towers.</p>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface">Plumbing</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface">Solar Heating</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-label-sm text-light-primary">5+ yrs</span>
+            </div>
             <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
-              <span data-design-text-token="body-sm" class="text-body-sm text-light-primary">Contract / Full-time</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-primary">Contract · ₹55k/mo</span>
               <button type="button" onclick="applyJob(this, &#39;Commercial Master Plumber&#39;)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Apply with skills</button>
             </div>
           </article>
 
-          <article data-job-area="driver" class="job-card bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+          <article data-job-area="plumber" data-exp="0-1" data-skills="electrician solar technician wiring microgrid maintenance" class="job-card bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">Solar &amp; Microgrid Electrician</h3>
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">SunGrid Energy · Tamil Nadu</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">Skill-First</span>
+                <button type="button" onclick="toggleSaveJob(this, &#39;Solar &amp; Microgrid Electrician&#39;)" aria-label="Save job" class="save-job-btn p-gutter-xs rounded text-light-on-surface-variant hover:text-light-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_border</span>
+                </button>
+              </div>
+            </div>
+            <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Install rooftop solar inverters, battery storage, and rural cold-chain wiring.</p>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface">Electrician</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface">Solar Tech</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-label-sm text-light-primary">0–1 yr</span>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-primary">Full-time · ₹32k/mo</span>
+              <button type="button" onclick="applyJob(this, &#39;Solar &amp; Microgrid Electrician&#39;)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Apply with skills</button>
+            </div>
+          </article>
+
+          <article data-job-area="driver" data-exp="5+" data-skills="heavy fleet driver cold-chain logistics freight" class="job-card bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
             <div class="flex items-start justify-between gap-gutter-sm">
               <div>
                 <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">Heavy Fleet Cold-Chain Driver</h3>
                 <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">GulfFresh Logistics · UAE</span>
               </div>
-              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">Open</span>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">Open</span>
+                <button type="button" onclick="toggleSaveJob(this, &#39;Heavy Fleet Cold-Chain Driver&#39;)" aria-label="Save job" class="save-job-btn p-gutter-xs rounded text-light-on-surface-variant hover:text-light-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_border</span>
+                </button>
+              </div>
             </div>
             <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Direct farm-to-port refrigerated freight transport with verified safety bonus.</p>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface">Heavy Driving</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface">Cold-Chain</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-label-sm text-light-primary">5+ yrs</span>
+            </div>
             <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
-              <span data-design-text-token="body-sm" class="text-body-sm text-light-primary">Full-time</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-primary">Full-time · AED 6,500/mo</span>
               <button type="button" onclick="applyJob(this, &#39;Heavy Fleet Cold-Chain Driver&#39;)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Apply with skills</button>
+            </div>
+          </article>
+
+          <article data-job-area="healthcare" data-exp="2-4" data-skills="registered nurse patient care clinic triage healthcare" class="job-card bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">Community Clinic Nurse</h3>
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Aster Care Network · Kochi</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">Urgent</span>
+                <button type="button" onclick="toggleSaveJob(this, &#39;Community Clinic Nurse&#39;)" aria-label="Save job" class="save-job-btn p-gutter-xs rounded text-light-on-surface-variant hover:text-light-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_border</span>
+                </button>
+              </div>
+            </div>
+            <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Primary triage, patient vitals, and home-care coordination with flexible shift rosters.</p>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface">Nursing</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface">Patient Care</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-label-sm text-light-primary">2–4 yrs</span>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-primary">Full-time · ₹42k/mo</span>
+              <button type="button" onclick="applyJob(this, &#39;Community Clinic Nurse&#39;)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Apply with skills</button>
+            </div>
+          </article>
+
+          <article data-job-area="hospitality" data-exp="2-4" data-skills="chef culinary kitchen spice menu hospitality" class="job-card bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">Executive Sous Chef</h3>
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Malabar Spice Kitchen · Bengaluru</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">Open</span>
+                <button type="button" onclick="toggleSaveJob(this, &#39;Executive Sous Chef&#39;)" aria-label="Save job" class="save-job-btn p-gutter-xs rounded text-light-on-surface-variant hover:text-light-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_border</span>
+                </button>
+              </div>
+            </div>
+            <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Lead farm-to-table coastal menu prep, kitchen hygiene, and direct spice sourcing.</p>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface">Chef</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface">Culinary</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-label-sm text-light-primary">2–4 yrs</span>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-primary">Full-time · ₹50k/mo</span>
+              <button type="button" onclick="applyJob(this, &#39;Executive Sous Chef&#39;)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Apply with skills</button>
+            </div>
+          </article>
+
+          <article data-job-area="education" data-exp="0-1" data-skills="teacher tutor spoken english coding mentor coaching" class="job-card bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">Skill Mentor &amp; Online Tutor</h3>
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">BrightBridge Academy · Remote</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">Skill-First</span>
+                <button type="button" onclick="toggleSaveJob(this, &#39;Skill Mentor &amp; Online Tutor&#39;)" aria-label="Save job" class="save-job-btn p-gutter-xs rounded text-light-on-surface-variant hover:text-light-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_border</span>
+                </button>
+              </div>
+            </div>
+            <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Coach students in practical communication, math, or trade readiness in 1:1 cohorts.</p>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface">Teaching</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface">Coaching</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-label-sm text-light-primary">0–1 yr</span>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-primary">Part-time · ₹30k/mo</span>
+              <button type="button" onclick="applyJob(this, &#39;Skill Mentor &amp; Online Tutor&#39;)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Apply with skills</button>
+            </div>
+          </article>
+
+          <article data-job-area="manufacturing" data-exp="2-4" data-skills="cnc operator welding fabrication mechanical manufacturing" class="job-card bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">Precision CNC &amp; Welding Tech</h3>
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Apex Precision Works · Pune</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">Open</span>
+                <button type="button" onclick="toggleSaveJob(this, &#39;Precision CNC &amp; Welding Tech&#39;)" aria-label="Save job" class="save-job-btn p-gutter-xs rounded text-light-on-surface-variant hover:text-light-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_border</span>
+                </button>
+              </div>
+            </div>
+            <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Operate 5-axis CNC lathes and TIG welding cells for export-grade pump housings.</p>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface">CNC</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface">Welding</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-label-sm text-light-primary">2–4 yrs</span>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-primary">Full-time · ₹38k/mo</span>
+              <button type="button" onclick="applyJob(this, &#39;Precision CNC &amp; Welding Tech&#39;)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Apply with skills</button>
+            </div>
+          </article>
+
+          <article data-job-area="retail" data-exp="0-1" data-skills="tailor fashion stitching boutique retail craft" class="job-card bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">Bespoke Tailor &amp; Pattern Maker</h3>
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Loom &amp; Craft Studio · Jaipur</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">Skill-First</span>
+                <button type="button" onclick="toggleSaveJob(this, &#39;Bespoke Tailor &amp; Pattern Maker&#39;)" aria-label="Save job" class="save-job-btn p-gutter-xs rounded text-light-on-surface-variant hover:text-light-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_border</span>
+                </button>
+              </div>
+            </div>
+            <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Custom garment cutting, handloom finishing, and boutique client fittings.</p>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface">Tailoring</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface">Pattern Making</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-label-sm text-light-primary">0–1 yr</span>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-primary">Full-time · ₹28k/mo</span>
+              <button type="button" onclick="applyJob(this, &#39;Bespoke Tailor &amp; Pattern Maker&#39;)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Apply with skills</button>
+            </div>
+          </article>
+
+          <article data-job-area="media" data-exp="2-4" data-skills="ux ui designer figma video editing motion media" class="job-card bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">Product Designer (UI/UX &amp; Motion)</h3>
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">PixelForge Labs · Remote</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">92% match</span>
+                <button type="button" onclick="toggleSaveJob(this, &#39;Product Designer (UI/UX &amp; Motion)&#39;)" aria-label="Save job" class="save-job-btn p-gutter-xs rounded text-light-on-surface-variant hover:text-light-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_border</span>
+                </button>
+              </div>
+            </div>
+            <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Design mobile checkout flows and short product reels—evaluated on portfolio outcomes.</p>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface">UI/UX</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface">Figma</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-label-sm text-light-primary">2–4 yrs</span>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-primary">Full-time · ₹12–16 LPA</span>
+              <button type="button" onclick="applyJob(this, &#39;Product Designer (UI/UX &amp; Motion)&#39;)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Apply with skills</button>
+            </div>
+          </article>
+
+          <article data-job-area="finance" data-exp="2-4" data-skills="accounting gst bookkeeping export finance tax" class="job-card bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">Agri-Export Accountant &amp; GST Lead</h3>
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Kaveri Trade House · Hybrid</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">Open</span>
+                <button type="button" onclick="toggleSaveJob(this, &#39;Agri-Export Accountant &amp; GST Lead&#39;)" aria-label="Save job" class="save-job-btn p-gutter-xs rounded text-light-on-surface-variant hover:text-light-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_border</span>
+                </button>
+              </div>
+            </div>
+            <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Handle multi-currency INR export invoices, GST filings, and farmer payout ledgers.</p>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface">Accounting</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface">GST / Export</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-label-sm text-light-primary">2–4 yrs</span>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-primary">Full-time · ₹48k/mo</span>
+              <button type="button" onclick="applyJob(this, &#39;Agri-Export Accountant &amp; GST Lead&#39;)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Apply with skills</button>
+            </div>
+          </article>
+
+          <article data-job-area="security" data-exp="5+" data-skills="security safety supervisor facility warehouse patrol" class="job-card bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">Cold-Storage Safety &amp; Security Lead</h3>
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">GulfFresh Logistics · Port Hub</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">Open</span>
+                <button type="button" onclick="toggleSaveJob(this, &#39;Cold-Storage Safety &amp; Security Lead&#39;)" aria-label="Save job" class="save-job-btn p-gutter-xs rounded text-light-on-surface-variant hover:text-light-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_border</span>
+                </button>
+              </div>
+            </div>
+            <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Oversee 24/7 port warehouse access, CCTV monitoring, and fire-safety compliance.</p>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface">Security</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface">Safety Ops</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-label-sm text-light-primary">5+ yrs</span>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-primary">Full-time · ₹36k/mo</span>
+              <button type="button" onclick="applyJob(this, &#39;Cold-Storage Safety &amp; Security Lead&#39;)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Apply with skills</button>
+            </div>
+          </article>
+
+          <article data-job-area="farming" data-exp="0-1" data-skills="spice grading cardamom pepper quality farming" class="job-card bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">Spice Grading &amp; Quality Inspector</h3>
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Wayanad Co-op · On-site</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">Skill-First</span>
+                <button type="button" onclick="toggleSaveJob(this, &#39;Spice Grading &amp; Quality Inspector&#39;)" aria-label="Save job" class="save-job-btn p-gutter-xs rounded text-light-on-surface-variant hover:text-light-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_border</span>
+                </button>
+              </div>
+            </div>
+            <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Test moisture, aroma, and grade black pepper, cardamom, and turmeric lots for export.</p>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface">Spice Grading</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface">Quality Check</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-label-sm text-light-primary">0–1 yr</span>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-primary">Full-time · ₹26k/mo</span>
+              <button type="button" onclick="applyJob(this, &#39;Spice Grading &amp; Quality Inspector&#39;)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Apply with skills</button>
+            </div>
+          </article>
+
+          <article data-job-area="driver" data-exp="0-1" data-skills="delivery courier van driver last-mile logistics" class="job-card bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">Farm-to-Shop Van Driver</h3>
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Kaveri Farms · Bengaluru</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">Skill-First</span>
+                <button type="button" onclick="toggleSaveJob(this, &#39;Farm-to-Shop Van Driver&#39;)" aria-label="Save job" class="save-job-btn p-gutter-xs rounded text-light-on-surface-variant hover:text-light-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_border</span>
+                </button>
+              </div>
+            </div>
+            <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Morning produce &amp; rice deliveries to local grocers with weekly fuel &amp; on-time bonus.</p>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface">Driving</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface">Last-Mile</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-label-sm text-light-primary">0–1 yr</span>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-primary">Full-time · ₹24k/mo</span>
+              <button type="button" onclick="applyJob(this, &#39;Farm-to-Shop Van Driver&#39;)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Apply with skills</button>
             </div>
           </article>
         </section>
@@ -550,14 +988,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <section class="bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
           <div class="relative">
             <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
-            <input id="company-search-input" oninput="filterTalent()" type="search" aria-label="Search any job or skill" placeholder="Search Plumber, Farmer, Driver, React, UI/UX, Nurse..." class="w-full pl-10 pr-gutter-md py-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant">
+            <input id="company-search-input" oninput="filterTalent()" type="search" aria-label="Search any job or skill" placeholder="Search any work in the world: Nurse, Chef, Plumber, Farmer, Driver, Tailor, React..." class="w-full pl-10 pr-gutter-md py-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant">
           </div>
-          <div class="flex flex-wrap gap-gutter-xs">
+          <div class="flex flex-wrap items-center gap-gutter-xs">
             <button type="button" onclick="setTalentArea(&#39;all&#39;, this)" class="area-chip px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm">All Areas</button>
             <button type="button" onclick="setTalentArea(&#39;farming&#39;, this)" class="area-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">Farming &amp; Agri</button>
-            <button type="button" onclick="setTalentArea(&#39;plumber&#39;, this)" class="area-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">Plumber &amp; Trades</button>
+            <button type="button" onclick="setTalentArea(&#39;plumber&#39;, this)" class="area-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">Trades &amp; Build</button>
             <button type="button" onclick="setTalentArea(&#39;driver&#39;, this)" class="area-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">Driver &amp; Logistics</button>
             <button type="button" onclick="setTalentArea(&#39;tech&#39;, this)" class="area-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">Tech &amp; Code</button>
+            <select id="company-world-sector" onchange="filterTalentBySector(this.value)" aria-label="Filter by any global work sector" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface text-label-sm">
+              <option value="all">All 12 World Sectors</option>
+            </select>
           </div>
           <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant">
             <span data-design-text-token="mono-sm" class="text-mono-sm text-light-on-surface-variant uppercase mr-gutter-xs">Experience:</span>
@@ -963,7 +1404,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div id="work-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
             <article class="rounded-lg border border-light-outline-variant overflow-hidden bg-light-surface-container-low">
               <div class="h-36 bg-light-surface-container overflow-hidden">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCBY00fcImNZOhK-r2JpetdrSk1CpzX3I3Kow3OhTOgCbn2s52_2tuV_pPgzLSR8T7GxJCohjT5XsaEm3wntYsYYHlXa6dwwFXn01EbskFgPS8XWK2ktcEEynSL9G3lj2dA8MCSGSo5qCmHITLgihdg6qO-rlpDlnZY5ywfrwVChtZF5bMmXCb26fIQfke_1i69Rz0v7vtAXXWiY2jF9aZNeoqK3AyzN38glDAvke2BmHMdXaO-bUUxIv-uyQ" alt="CX Retention Dashboard" onerror="this.style.display=&#39;none&#39;" class="w-full h-full object-cover">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCa0O7k--fCD7zGk_O4pe29K12VECtAsus5zzFt3nizTvjP08N1Ul6sRevA4IUL9V45fmg-WAQm9EHe6dLBpqeoq_HyINcWYzT7MenersnlR_xUqmM_MP30wMN_rTnv8CaQjx6aqNrReOZMsJ116iRRmkCPrPhIGxhYGwT22tQ9Kp0qrAdQqJSCjX_rHTr7L5WDKDhb86xbdBOfPNgncNuWxEsrIkjpfx3AqVpa7cLmC-WqmQKZAa7f7eyuyw" alt="CX Retention Dashboard" onerror="this.style.display=&#39;none&#39;" class="w-full h-full object-cover">
               </div>
               <div class="p-gutter-md flex flex-col gap-gutter-xs">
                 <span data-design-text-token="title-md" class="text-title-md text-light-on-surface">CX Onboarding Playbook</span>
@@ -995,6 +1436,78 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </article>
           </div>
         </section>
+
+        <!-- Data Storage & Profile Privacy -->
+        <section id="privacy-storage-section" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <!-- Profile Privacy -->
+          <div class="bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">shield_lock</span>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Profile Privacy</h3>
+              </div>
+              <span id="privacy-mode-pill" class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">Public</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="privacy-visibility-select" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">Who can view your profile</label>
+              <select id="privacy-visibility-select" onchange="setPrivacyVisibility(this.value)" class="w-full p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface">
+                <option value="public">Public (Everyone on AVYRA)</option>
+                <option value="companies">Verified Companies Only</option>
+                <option value="private">Private (Invite-Only · Hidden from Search)</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+              <label class="flex items-center justify-between gap-gutter-sm cursor-pointer">
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface">Discoverable in Company Hire Talent</span>
+                <input id="priv-company-search" type="checkbox" checked onchange="togglePrivacyPref(&#39;allowCompanySearch&#39;, this.checked)" class="w-4 h-4 accent-navy">
+              </label>
+              <label class="flex items-center justify-between gap-gutter-sm cursor-pointer">
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface">Show Work Showcase &amp; Uploaded Files</span>
+                <input id="priv-show-showcase" type="checkbox" checked onchange="togglePrivacyPref(&#39;showShowcase&#39;, this.checked)" class="w-4 h-4 accent-navy">
+              </label>
+              <label class="flex items-center justify-between gap-gutter-sm cursor-pointer">
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface">Show Current Standing &amp; Profile Views</span>
+                <input id="priv-show-standing" type="checkbox" checked onchange="togglePrivacyPref(&#39;showStanding&#39;, this.checked)" class="w-4 h-4 accent-navy">
+              </label>
+              <label class="flex items-center justify-between gap-gutter-sm cursor-pointer">
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface">Allow Peer Appreciation &amp; Kudos</span>
+                <input id="priv-allow-kudos" type="checkbox" checked onchange="togglePrivacyPref(&#39;allowAppreciation&#39;, this.checked)" class="w-4 h-4 accent-navy">
+              </label>
+            </div>
+          </div>
+
+          <!-- Local Data Storage -->
+          <div class="bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">database</span>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Data Storage</h3>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">Saved Locally</span>
+              </div>
+
+              <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Browser Storage Used</span>
+                  <span id="storage-usage-text" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">0.5 KB / 5,120 KB</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-dim overflow-hidden">
+                  <div id="storage-usage-bar" class="h-full bg-light-primary rounded-full" style="width: 2%;"></div>
+                </div>
+                <span id="storage-counts-text" data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">0 custom skills · 0 uploaded works · 0 messages</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+              <button type="button" onclick="copyStorageBackup()" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Copy JSON Backup</button>
+              <button type="button" onclick="clearUploadedFiles()" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container text-light-primary text-label-sm">Clear Files</button>
+              <button type="button" onclick="resetDB()" class="px-gutter-md py-gutter-xs rounded bg-warning-container text-on-warning-container text-label-sm">Reset All Data</button>
+            </div>
+          </div>
+        </section>
       </div>
 
       <!-- VIEW 5: DIRECT MARKETPLACE -->
@@ -1013,6 +1526,150 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </button>
         </header>
 
+        <!-- Currency Converter & All Currencies in INR -->
+        <section class="bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">currency_exchange</span>
+              <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">Market Rates in INR (₹) &amp; Currency</h3>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <label for="market-currency-select" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">Display Price In:</label>
+              <select id="market-currency-select" onchange="setMarketCurrency(this.value)" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface text-label-sm">
+                <option value="INR">INR (₹)</option>
+                <option value="USD">USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="AED">AED (د.إ)</option>
+                <option value="SAR">SAR (﷼)</option>
+                <option value="SGD">SGD (S$)</option>
+                <option value="AUD">AUD (A$)</option>
+                <option value="JPY">JPY (¥)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-gutter-xs">
+            <div class="p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col">
+              <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">1 USD</span>
+              <strong data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">₹84.50</strong>
+            </div>
+            <div class="p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col">
+              <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">1 EUR</span>
+              <strong data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">₹91.20</strong>
+            </div>
+            <div class="p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col">
+              <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">1 GBP</span>
+              <strong data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">₹107.40</strong>
+            </div>
+            <div class="p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col">
+              <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">1 AED</span>
+              <strong data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">₹23.00</strong>
+            </div>
+            <div class="p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col">
+              <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">1 SAR</span>
+              <strong data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">₹22.52</strong>
+            </div>
+            <div class="p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col">
+              <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">1 SGD</span>
+              <strong data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">₹63.10</strong>
+            </div>
+            <div class="p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col">
+              <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">1 AUD</span>
+              <strong data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">₹54.80</strong>
+            </div>
+            <div class="p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col">
+              <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">100 JPY</span>
+              <strong data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">₹55.40</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- Spices Market Price Board (INR / kg & Converted) -->
+        <section class="bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-md text-gold" aria-hidden="true">spa</span>
+              <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">Spices Market Price (Today&#39;s Farm-Gate Rates)</h3>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">Live INR Benchmark</span>
+          </div>
+
+          <div id="spices-price-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-sm">
+            <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface">Black Pepper</span>
+                <span class="px-gutter-xs py-gutter-xs rounded bg-success-container text-on-success-container text-label-sm">+2.4%</span>
+              </div>
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Malabar TGSEB · kg</span>
+              <strong data-inr="685" data-unit="/ kg" data-design-text-token="title-md" class="spice-price text-title-md text-light-primary tabular-nums">₹685 / kg</strong>
+            </div>
+
+            <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface">Green Cardamom</span>
+                <span class="px-gutter-xs py-gutter-xs rounded bg-success-container text-on-success-container text-label-sm">+3.1%</span>
+              </div>
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Idukki 8mm Bold · kg</span>
+              <strong data-inr="2450" data-unit="/ kg" data-design-text-token="title-md" class="spice-price text-title-md text-light-primary tabular-nums">₹2,450 / kg</strong>
+            </div>
+
+            <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface">Turmeric Finger</span>
+                <span class="px-gutter-xs py-gutter-xs rounded bg-success-container text-on-success-container text-label-sm">+1.2%</span>
+              </div>
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Erode Salem · kg</span>
+              <strong data-inr="168" data-unit="/ kg" data-design-text-token="title-md" class="spice-price text-title-md text-light-primary tabular-nums">₹168 / kg</strong>
+            </div>
+
+            <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface">Whole Cloves</span>
+                <span class="px-gutter-xs py-gutter-xs rounded bg-warning-container text-on-warning-container text-label-sm">-0.5%</span>
+              </div>
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Kanyakumari · kg</span>
+              <strong data-inr="890" data-unit="/ kg" data-design-text-token="title-md" class="spice-price text-title-md text-light-primary tabular-nums">₹890 / kg</strong>
+            </div>
+
+            <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface">Cinnamon Sticks</span>
+                <span class="px-gutter-xs py-gutter-xs rounded bg-success-container text-on-success-container text-label-sm">+0.8%</span>
+              </div>
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Ceylon / Kerala · kg</span>
+              <strong data-inr="410" data-unit="/ kg" data-design-text-token="title-md" class="spice-price text-title-md text-light-primary tabular-nums">₹410 / kg</strong>
+            </div>
+
+            <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface">Guntur Red Chilli</span>
+                <span class="px-gutter-xs py-gutter-xs rounded bg-success-container text-on-success-container text-label-sm">+1.8%</span>
+              </div>
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Teja S17 · kg</span>
+              <strong data-inr="215" data-unit="/ kg" data-design-text-token="title-md" class="spice-price text-title-md text-light-primary tabular-nums">₹215 / kg</strong>
+            </div>
+
+            <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface">Cumin (Jeera)</span>
+                <span class="px-gutter-xs py-gutter-xs rounded bg-success-container text-on-success-container text-label-sm">+0.9%</span>
+              </div>
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Unjha Bold · kg</span>
+              <strong data-inr="265" data-unit="/ kg" data-design-text-token="title-md" class="spice-price text-title-md text-light-primary tabular-nums">₹265 / kg</strong>
+            </div>
+
+            <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface">Coriander Seeds</span>
+                <span class="px-gutter-xs py-gutter-xs rounded bg-success-container text-on-success-container text-label-sm">+0.4%</span>
+              </div>
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Eagle Grade · kg</span>
+              <strong data-inr="112" data-unit="/ kg" data-design-text-token="title-md" class="spice-price text-title-md text-light-primary tabular-nums">₹112 / kg</strong>
+            </div>
+          </div>
+        </section>
+
         <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
           <article class="bg-light-surface-bright border border-light-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col">
             <div class="w-full h-48 bg-light-surface-container overflow-hidden">
@@ -1027,9 +1684,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">Save 22%</span>
               </div>
               <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
-                <strong data-design-text-token="title-md" class="text-title-md text-light-on-surface tabular-nums">$540 / ton</strong>
+                <strong data-inr="45630" data-unit="/ ton" data-design-text-token="title-md" class="market-price text-title-md text-light-on-surface tabular-nums">₹45,630 / ton</strong>
                 <div class="flex items-center gap-gutter-xs">
-                  <button type="button" onclick="openMarketMessage(&#39;Kaveri Farms · India&#39;, &#39;1 Ton Sona Masoori Rice ($540/ton)&#39;)" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container text-light-primary text-label-sm">Message Farmer</button>
+                  <button type="button" onclick="openMarketMessage(&#39;Kaveri Farms · India&#39;, &#39;1 Ton Sona Masoori Rice&#39;)" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container text-light-primary text-label-sm">Message Farmer</button>
                   <button type="button" onclick="buyDirect(&#39;1 Ton Sona Masoori Rice&#39;)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Buy direct</button>
                 </div>
               </div>
@@ -1049,9 +1706,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm">Export</span>
               </div>
               <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
-                <strong data-design-text-token="title-md" class="text-title-md text-light-on-surface tabular-nums">$3.80 / kg</strong>
+                <strong data-inr="321" data-unit="/ kg" data-design-text-token="title-md" class="market-price text-title-md text-light-on-surface tabular-nums">₹321 / kg</strong>
                 <div class="flex items-center gap-gutter-xs">
-                  <button type="button" onclick="openMarketMessage(&#39;Wayanad Co-op&#39;, &#39;500 kg Produce &amp; Spices ($3.80/kg)&#39;)" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container text-light-primary text-label-sm">Message Farmer</button>
+                  <button type="button" onclick="openMarketMessage(&#39;Wayanad Co-op&#39;, &#39;500 kg Produce &amp; Spices&#39;)" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container text-light-primary text-label-sm">Message Farmer</button>
                   <button type="button" onclick="buyDirect(&#39;500 kg Produce &amp; Spices&#39;)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Buy direct</button>
                 </div>
               </div>
@@ -1068,9 +1725,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">Save 18%</span>
               </div>
               <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
-                <strong data-design-text-token="title-md" class="text-title-md text-light-on-surface tabular-nums">$4.20 / L</strong>
+                <strong data-inr="355" data-unit="/ L" data-design-text-token="title-md" class="market-price text-title-md text-light-on-surface tabular-nums">₹355 / L</strong>
                 <div class="flex items-center gap-gutter-xs">
-                  <button type="button" onclick="openMarketMessage(&#39;Malabar Mills (Sample)&#39;, &#39;200 L Cold-Pressed Coconut Oil ($4.20/L)&#39;)" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container text-light-primary text-label-sm">Message Farmer</button>
+                  <button type="button" onclick="openMarketMessage(&#39;Malabar Mills (Sample)&#39;, &#39;200 L Cold-Pressed Coconut Oil&#39;)" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container text-light-primary text-label-sm">Message Farmer</button>
                   <button type="button" onclick="buyDirect(&#39;200 L Cold-Pressed Coconut Oil&#39;)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Buy direct</button>
                 </div>
               </div>
@@ -1087,9 +1744,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">Direct Farm</span>
               </div>
               <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
-                <strong data-design-text-token="title-md" class="text-title-md text-light-on-surface tabular-nums">$1,120 / ton</strong>
+                <strong data-inr="94640" data-unit="/ ton" data-design-text-token="title-md" class="market-price text-title-md text-light-on-surface tabular-nums">₹94,640 / ton</strong>
                 <div class="flex items-center gap-gutter-xs">
-                  <button type="button" onclick="openMarketMessage(&#39;Erode Growers (Sample)&#39;, &#39;1.5 Tons Organic Turmeric ($1,120/ton)&#39;)" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container text-light-primary text-label-sm">Message Farmer</button>
+                  <button type="button" onclick="openMarketMessage(&#39;Erode Growers (Sample)&#39;, &#39;1.5 Tons Organic Turmeric&#39;)" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container text-light-primary text-label-sm">Message Farmer</button>
                   <button type="button" onclick="buyDirect(&#39;1.5 Tons Organic Turmeric&#39;)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Buy direct</button>
                 </div>
               </div>
@@ -1106,9 +1763,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm">Export</span>
               </div>
               <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
-                <strong data-design-text-token="title-md" class="text-title-md text-light-on-surface tabular-nums">$6.50 / kg</strong>
+                <strong data-inr="549" data-unit="/ kg" data-design-text-token="title-md" class="market-price text-title-md text-light-on-surface tabular-nums">₹549 / kg</strong>
                 <div class="flex items-center gap-gutter-xs">
-                  <button type="button" onclick="openMarketMessage(&#39;Coorg Estate (Sample)&#39;, &#39;300 kg Single-Origin Coffee ($6.50/kg)&#39;)" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container text-light-primary text-label-sm">Message Farmer</button>
+                  <button type="button" onclick="openMarketMessage(&#39;Coorg Estate (Sample)&#39;, &#39;300 kg Single-Origin Coffee&#39;)" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container text-light-primary text-label-sm">Message Farmer</button>
                   <button type="button" onclick="buyDirect(&#39;300 kg Single-Origin Coffee&#39;)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Buy direct</button>
                 </div>
               </div>
@@ -1240,7 +1897,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
           </button>
         </div>
-        <input id="new-job-title" type="text" placeholder="Role (e.g. Farm Manager, Plumber, React Dev)" class="w-full p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm">
+        <input id="new-job-title" type="text" placeholder="Role (e.g. Nurse, Chef, Plumber, Farm Manager, React Dev)" class="w-full p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm">
+        <select id="new-job-sector" aria-label="Work sector" class="w-full p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface">
+          <option value="ops">Ops, Business &amp; Tech</option>
+          <option value="farming">Farming, Agriculture &amp; Forestry</option>
+          <option value="plumber">Construction, Plumbing &amp; Trades</option>
+          <option value="driver">Transport, Driving &amp; Logistics</option>
+          <option value="healthcare">Healthcare, Nursing &amp; Medical</option>
+          <option value="education">Education, Teaching &amp; Coaching</option>
+          <option value="hospitality">Hospitality, Culinary &amp; Tourism</option>
+          <option value="manufacturing">Manufacturing, Mechanics &amp; Engineering</option>
+          <option value="retail">Retail, Tailoring &amp; Personal Care</option>
+          <option value="media">Media, Arts, Music &amp; Sports</option>
+          <option value="finance">Finance, Accounting &amp; Legal</option>
+          <option value="security">Security, Cleaning &amp; Public Services</option>
+        </select>
         <input id="new-job-loc" type="text" placeholder="Location (e.g. Remote, Dubai, Kerala)" class="w-full p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm">
         <button type="button" onclick="submitNewJob()" class="w-full py-gutter-md rounded bg-gold text-on-gold text-label-lg">Publish Job</button>
       </div>
@@ -1255,7 +1926,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
           </button>
         </div>
-        <input id="new-skill-name" type="text" placeholder="Skill name (e.g. Team Leadership, Welding, React)" class="w-full p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm">
+        <input id="new-skill-name" list="world-works-datalist" type="text" placeholder="Pick or type any skill (e.g. Nursing, Welding, Chef, Tailoring, React)" class="w-full p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm">
+        <datalist id="world-works-datalist"></datalist>
         <button type="button" onclick="submitNewSkill()" class="w-full py-gutter-md rounded bg-navy text-on-navy text-label-lg">Add to Profile</button>
       </div>
     </div>
@@ -1359,9 +2031,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     function defaultDB() {
       return {
         account: { currentAccountMode: 'personal', isCompanyOnlyLogin: false, activeHandle: '@ananthu' },
-        profile: { isPublic: true, statusIdx: 0, skills: [], works: [], appreciations: [] },
+        profile: {
+          isPublic: true,
+          visibility: 'public',
+          privacyPrefs: { allowCompanySearch: true, showShowcase: true, showStanding: true, allowAppreciation: true },
+          statusIdx: 0,
+          skills: [],
+          works: [],
+          appreciations: []
+        },
         jobs: { applied: [], posted: [] },
-        messages: { activeThreadId: 1, talentReplies: { 1: [], 2: [], 3: [] }, marketMessages: [] }
+        messages: { activeThreadId: 1, talentReplies: { 1: [], 2: [], 3: [] }, marketMessages: [] },
+        aiHistory: [],
+        theme: 'light'
       };
     }
 
@@ -1371,11 +2053,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (!raw) return defaultDB();
         const parsed = JSON.parse(raw);
         const base = defaultDB();
+        const profile = Object.assign(base.profile, parsed.profile || {});
+        profile.privacyPrefs = Object.assign(base.profile.privacyPrefs, (parsed.profile && parsed.profile.privacyPrefs) || {});
         return {
           account: Object.assign(base.account, parsed.account || {}),
-          profile: Object.assign(base.profile, parsed.profile || {}),
+          profile,
           jobs: Object.assign(base.jobs, parsed.jobs || {}),
-          messages: Object.assign(base.messages, parsed.messages || {})
+          messages: Object.assign(base.messages, parsed.messages || {}),
+          aiHistory: Array.isArray(parsed.aiHistory) ? parsed.aiHistory : [],
+          theme: parsed.theme === 'dark' ? 'dark' : 'light'
         };
       } catch (e) {
         return defaultDB();
@@ -1385,6 +2071,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     let avyraDB = loadDB();
     function saveDB() {
       try { localStorage.setItem(DB_KEY, JSON.stringify(avyraDB)); } catch (e) {}
+      if (typeof updateStorageMeter === 'function') updateStorageMeter();
     }
 
     function resetDB() {
@@ -1536,15 +2223,215 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (!silent) showToast(isCompany ? 'Switched to Company Workspace' : 'Switched to Personal Account');
     }
 
-    // Personal Jobs Filter & Apply
+    // World's All Works (12 Global Sectors covering all professions & trades)
+    const WORLD_WORKS = [
+      { id: 'farming', name: 'Farming, Agriculture & Forestry', roles: ['Farmer', 'Agronomist', 'Organic Grower', 'Dairy Specialist', 'Irrigation Tech', 'Horticulturist', 'Fisheries', 'Forestry Worker'] },
+      { id: 'plumber', name: 'Construction, Plumbing & Trades', roles: ['Plumber', 'Electrician', 'Carpenter', 'Welder', 'Mason', 'HVAC Technician', 'Painter', 'Solar Installer', 'Roofer'] },
+      { id: 'driver', name: 'Transport, Driving & Logistics', roles: ['Fleet Driver', 'Delivery Rider', 'Forklift Operator', 'Crane Operator', 'Warehouse Lead', 'Supply Chain', 'Maritime Crew'] },
+      { id: 'healthcare', name: 'Healthcare, Nursing & Medical', roles: ['Nurse', 'Doctor', 'Pharmacist', 'Lab Technician', 'Paramedic', 'Physiotherapist', 'Caregiver', 'Dental Assistant'] },
+      { id: 'education', name: 'Education, Teaching & Coaching', roles: ['School Teacher', 'Private Tutor', 'Vocational Trainer', 'Professor', 'Early Childhood', 'Language Coach'] },
+      { id: 'hospitality', name: 'Hospitality, Culinary & Tourism', roles: ['Chef', 'Baker', 'Barista', 'Hotel Staff', 'Tour Guide', 'Event Planner', 'Restaurant Manager'] },
+      { id: 'manufacturing', name: 'Manufacturing, Mechanics & Engineering', roles: ['Auto Mechanic', 'CNC Machinist', 'Factory Technician', 'Civil Engineer', 'Mechanical Engineer', 'Quality Inspector'] },
+      { id: 'ops', name: 'Software, Data, AI & Ops', roles: ['Software Developer', 'UI/UX Designer', 'People Ops & HR', 'Data Analyst', 'IT Support', 'Cybersecurity', 'Product Lead'] },
+      { id: 'retail', name: 'Retail, Tailoring & Personal Care', roles: ['Tailor', 'Barber & Stylist', 'Store Manager', 'Beautician', 'Craftsperson', 'Florist', 'Jeweler'] },
+      { id: 'finance', name: 'Business, Finance & Legal', roles: ['Accountant', 'Bookkeeper', 'Sales Specialist', 'Marketing Lead', 'Lawyer', 'Paralegal'] },
+      { id: 'media', name: 'Media, Arts, Music & Sports', roles: ['Photographer', 'Video Editor', 'Graphic Artist', 'Musician', 'Writer', 'Fitness Coach'] },
+      { id: 'security', name: 'Security, Cleaning & Public Services', roles: ['Security Officer', 'Facility Care', 'Firefighter', 'Social Worker', 'Sanitation Lead'] }
+    ];
+
+    function renderWorldWorksDirectory() {
+      const container = document.getElementById('world-works-sectors');
+      const companySelect = document.getElementById('company-world-sector');
+      const datalist = document.getElementById('world-works-datalist');
+
+      if (container && !container.children.length) {
+        WORLD_WORKS.forEach(sec => {
+          const card = document.createElement('div');
+          card.className = 'p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs';
+          const title = document.createElement('span');
+          title.className = 'text-label-lg text-light-on-surface';
+          title.textContent = sec.name;
+          card.appendChild(title);
+
+          const chips = document.createElement('div');
+          chips.className = 'flex flex-wrap gap-gutter-xs';
+          sec.roles.forEach(role => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'px-gutter-sm py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-primary text-label-sm hover:bg-light-surface-container';
+            btn.textContent = role;
+            btn.onclick = () => selectWorldRole(role, sec.id);
+            chips.appendChild(btn);
+          });
+          card.appendChild(chips);
+          container.appendChild(card);
+        });
+      }
+
+      if (companySelect && companySelect.options.length <= 1) {
+        WORLD_WORKS.forEach(sec => {
+          const opt = document.createElement('option');
+          opt.value = sec.id;
+          opt.textContent = sec.name;
+          companySelect.appendChild(opt);
+        });
+      }
+
+      if (datalist && !datalist.children.length) {
+        WORLD_WORKS.forEach(sec => {
+          sec.roles.forEach(role => {
+            const opt = document.createElement('option');
+            opt.value = role;
+            datalist.appendChild(opt);
+          });
+        });
+      }
+    }
+
+    function toggleWorldWorks() {
+      const drawer = document.getElementById('world-works-drawer');
+      if (!drawer) return;
+      renderWorldWorksDirectory();
+      drawer.hidden = !drawer.hidden;
+    }
+
+    function selectWorldRole(role, sectorId) {
+      const input = document.getElementById('job-search-input');
+      if (input) input.value = role;
+      document.getElementById('world-works-drawer').hidden = true;
+      searchJobs();
+      showToast('Showing World Works for: ' + role);
+    }
+
+    // Personal Jobs Filter, Skill, Experience, Save & Search
+    let activeJobArea = 'all';
+    let activeJobExp = 'all';
+    let showSavedJobsOnly = false;
+
     function filterJobs(area, btn) {
+      activeJobArea = area;
       document.querySelectorAll('.job-chip').forEach(c => {
         c.className = 'job-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-on-surface text-label-sm';
       });
-      btn.className = 'job-chip px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm';
-      document.querySelectorAll('.job-card').forEach(card => {
-        card.hidden = (area !== 'all' && card.dataset.jobArea !== area);
+      if (btn) btn.className = 'job-chip px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm';
+      searchJobs();
+    }
+
+    function setJobExp(exp, btn) {
+      activeJobExp = exp;
+      document.querySelectorAll('.job-exp-chip').forEach(c => {
+        c.className = 'job-exp-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant text-label-sm';
       });
+      if (btn) btn.className = 'job-exp-chip px-gutter-md py-gutter-xs rounded-full bg-navy text-on-navy text-label-sm';
+      searchJobs();
+    }
+
+    function toggleSavedJobsFilter() {
+      showSavedJobsOnly = !showSavedJobsOnly;
+      const btn = document.getElementById('job-saved-toggle');
+      if (btn) {
+        btn.className = showSavedJobsOnly
+          ? 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm'
+          : 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant text-label-sm';
+      }
+      searchJobs();
+    }
+
+    function updateSavedJobsUI() {
+      const saved = avyraDB.jobs.saved || [];
+      const countEl = document.getElementById('saved-jobs-count');
+      if (countEl) countEl.textContent = String(saved.length);
+      document.querySelectorAll('.job-card').forEach(card => {
+        const title = card.querySelector('h3')?.textContent.trim();
+        const btn = card.querySelector('.save-job-btn');
+        const icon = btn?.querySelector('.material-symbols-outlined');
+        const isSaved = title && saved.includes(title);
+        if (icon) icon.textContent = isSaved ? 'bookmark' : 'bookmark_border';
+        if (btn) btn.className = isSaved
+          ? 'save-job-btn p-gutter-xs rounded text-light-primary'
+          : 'save-job-btn p-gutter-xs rounded text-light-on-surface-variant hover:text-light-primary';
+      });
+    }
+
+    function toggleSaveJob(btn, title) {
+      if (!avyraDB.jobs.saved) avyraDB.jobs.saved = [];
+      const idx = avyraDB.jobs.saved.indexOf(title);
+      if (idx >= 0) {
+        avyraDB.jobs.saved.splice(idx, 1);
+        showToast('Removed "' + title + '" from saved jobs');
+      } else {
+        avyraDB.jobs.saved.push(title);
+        showToast('Saved "' + title + '"');
+      }
+      saveDB();
+      updateSavedJobsUI();
+      if (showSavedJobsOnly) searchJobs();
+    }
+
+    function resetJobFilters() {
+      const qInput = document.getElementById('job-search-input');
+      const sInput = document.getElementById('job-skill-input');
+      if (qInput) qInput.value = '';
+      if (sInput) sInput.value = '';
+      activeJobArea = 'all';
+      activeJobExp = 'all';
+      showSavedJobsOnly = false;
+      const savedBtn = document.getElementById('job-saved-toggle');
+      if (savedBtn) savedBtn.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant text-label-sm';
+      const firstChip = document.querySelector('#job-filter-bar .job-chip');
+      filterJobs('all', firstChip);
+      const firstExp = document.querySelector('.job-exp-chip');
+      setJobExp('all', firstExp);
+      showToast('Showing all jobs');
+    }
+
+    function searchJobs(fromButton) {
+      const q = (document.getElementById('job-search-input')?.value || '').trim().toLowerCase();
+      const skillQ = (document.getElementById('job-skill-input')?.value || '').trim().toLowerCase();
+      const saved = avyraDB.jobs.saved || [];
+      const cards = document.querySelectorAll('.job-card');
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const title = card.querySelector('h3')?.textContent.trim() || '';
+        const skillsAttr = (card.dataset.skills || '').toLowerCase();
+        const expAttr = card.dataset.exp || '0-1';
+        const matchArea = (activeJobArea === 'all' || card.dataset.jobArea === activeJobArea);
+        const matchExp = (activeJobExp === 'all' || expAttr === activeJobExp);
+        const matchQ = (!q || card.textContent.toLowerCase().includes(q) || skillsAttr.includes(q));
+        const matchSkill = (!skillQ || skillsAttr.includes(skillQ) || card.textContent.toLowerCase().includes(skillQ));
+        const matchSaved = (!showSavedJobsOnly || saved.includes(title));
+        const show = matchArea && matchExp && matchQ && matchSkill && matchSaved;
+        card.hidden = !show;
+        if (show) visibleCount++;
+      });
+
+      const countLbl = document.getElementById('jobs-count-label');
+      if (countLbl) countLbl.textContent = `Showing ${visibleCount} of ${cards.length} jobs`;
+
+      const customCard = document.getElementById('job-custom-role-card');
+      if (customCard) {
+        const customText = (document.getElementById('job-search-input')?.value || '').trim() || (document.getElementById('job-skill-input')?.value || '').trim();
+        if (customText && visibleCount === 0) {
+          document.getElementById('job-custom-role-title').textContent = customText;
+          customCard.hidden = false;
+        } else {
+          customCard.hidden = true;
+        }
+      }
+
+      if (fromButton) {
+        showToast(`Found ${visibleCount} matching job${visibleCount === 1 ? '' : 's'}`);
+      }
+    }
+
+    function addCustomRoleAsSkill() {
+      const role = document.getElementById('job-custom-role-title').textContent.trim();
+      if (!role) return;
+      renderSkillCard(role);
+      avyraDB.profile.skills.push(role);
+      saveDB();
+      showToast('Added "' + role + '" to your Verified Skills!');
     }
 
     function applyJob(btn, title) {
@@ -1566,7 +2453,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.querySelectorAll('.area-chip').forEach(c => {
         c.className = 'area-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm';
       });
-      btn.className = 'area-chip px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm';
+      if (btn) btn.className = 'area-chip px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm';
+      const sel = document.getElementById('company-world-sector');
+      if (sel) sel.value = area === 'tech' ? 'ops' : area;
+      filterTalent();
+    }
+
+    function filterTalentBySector(sector) {
+      activeArea = (sector === 'ops') ? 'tech' : sector;
       filterTalent();
     }
 
@@ -1589,10 +2483,88 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
     }
 
+    function renderJobCard(job) {
+      const grid = document.getElementById('jobs-grid');
+      if (!grid) return;
+      const art = document.createElement('article');
+      art.dataset.jobArea = job.sector || 'ops';
+      art.dataset.exp = job.exp || '0-1';
+      art.dataset.skills = (job.title + ' ' + (job.sector || 'ops')).toLowerCase();
+      art.className = 'job-card bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md';
+
+      const top = document.createElement('div');
+      top.className = 'flex items-start justify-between gap-gutter-sm';
+      const left = document.createElement('div');
+      const h3 = document.createElement('h3');
+      h3.className = 'text-title-md text-light-on-surface';
+      h3.textContent = job.title;
+      const sub = document.createElement('span');
+      sub.className = 'text-body-sm text-light-on-surface-variant';
+      sub.textContent = (job.company || activeHandle) + ' · ' + (job.loc || 'Remote');
+      left.appendChild(h3);
+      left.appendChild(sub);
+
+      const right = document.createElement('div');
+      right.className = 'flex items-center gap-gutter-xs shrink-0';
+      const badge = document.createElement('span');
+      badge.className = 'px-gutter-sm py-gutter-xs rounded-full bg-gold text-on-gold text-label-sm';
+      badge.textContent = 'New';
+      const saveBtn = document.createElement('button');
+      saveBtn.type = 'button';
+      saveBtn.setAttribute('aria-label', 'Save job');
+      saveBtn.className = 'save-job-btn p-gutter-xs rounded text-light-on-surface-variant hover:text-light-primary';
+      saveBtn.innerHTML = '<span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_border</span>';
+      saveBtn.onclick = () => toggleSaveJob(saveBtn, job.title);
+      right.appendChild(badge);
+      right.appendChild(saveBtn);
+      top.appendChild(left);
+      top.appendChild(right);
+
+      const desc = document.createElement('p');
+      desc.className = 'text-body-sm text-light-on-surface-variant';
+      desc.textContent = 'Skill-first role published via AVYRA World Works.';
+
+      const pills = document.createElement('div');
+      pills.className = 'flex flex-wrap gap-gutter-xs';
+      const sPill = document.createElement('span');
+      sPill.className = 'px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface';
+      sPill.textContent = job.sector || 'ops';
+      const ePill = document.createElement('span');
+      ePill.className = 'px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-label-sm text-light-primary';
+      ePill.textContent = (job.exp || '0–1 yr');
+      pills.appendChild(sPill);
+      pills.appendChild(ePill);
+
+      const foot = document.createElement('div');
+      foot.className = 'flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant';
+      const typeSpan = document.createElement('span');
+      typeSpan.className = 'text-body-sm text-light-primary';
+      typeSpan.textContent = 'Skill-First';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm';
+      btn.textContent = 'Apply with skills';
+      btn.onclick = () => applyJob(btn, job.title);
+      foot.appendChild(typeSpan);
+      foot.appendChild(btn);
+
+      art.appendChild(top);
+      art.appendChild(desc);
+      art.appendChild(pills);
+      art.appendChild(foot);
+      grid.prepend(art);
+      searchJobs();
+    }
+
     function submitNewJob() {
       const title = document.getElementById('new-job-title').value.trim();
+      const sector = document.getElementById('new-job-sector')?.value || 'ops';
       const loc = document.getElementById('new-job-loc').value.trim() || 'Remote';
       if (!title) return;
+      const job = { title, sector, loc, company: activeHandle };
+      renderJobCard(job);
+      avyraDB.jobs.posted.push(job);
+      saveDB();
       document.getElementById('new-job-title').value = '';
       document.getElementById('new-job-loc').value = '';
       document.getElementById('post-job-modal').hidden = true;
@@ -1727,22 +2699,122 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       showToast('Attached ' + files.length + ' file(s) to chat');
     }
 
-    // Profile Interactions
+    // Profile Privacy & Data Storage Interactions
     let isPublic = avyraDB.profile.isPublic;
     function applyPrivacyUI() {
+      const vis = avyraDB.profile.visibility || (isPublic ? 'public' : 'private');
+      isPublic = (vis === 'public');
+      avyraDB.profile.isPublic = isPublic;
+
       const btn = document.getElementById('privacy-toggle-btn');
       const lbl = document.getElementById('privacy-label');
-      lbl.textContent = isPublic ? 'Public Profile' : 'Private Profile';
-      btn.className = isPublic
+      const pill = document.getElementById('privacy-mode-pill');
+      const sel = document.getElementById('privacy-visibility-select');
+
+      const labelMap = {
+        public: 'Public Profile',
+        companies: 'Companies Only',
+        private: 'Private Profile'
+      };
+      const shortMap = {
+        public: 'Public',
+        companies: 'Companies Only',
+        private: 'Private'
+      };
+
+      if (lbl) lbl.textContent = labelMap[vis] || 'Public Profile';
+      if (btn) btn.className = (vis === 'public')
         ? 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container shadow-sm'
-        : 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-warning-container text-on-warning-container shadow-sm';
+        : (vis === 'companies'
+          ? 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-primary shadow-sm'
+          : 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-warning-container text-on-warning-container shadow-sm');
+
+      if (pill) {
+        pill.textContent = shortMap[vis] || 'Public';
+        pill.className = (vis === 'public')
+          ? 'px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm'
+          : (vis === 'companies'
+            ? 'px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm'
+            : 'px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container text-label-sm');
+      }
+      if (sel) sel.value = vis;
+
+      const prefs = avyraDB.profile.privacyPrefs || {};
+      const cSearch = document.getElementById('priv-company-search');
+      const cShow = document.getElementById('priv-show-showcase');
+      const cStand = document.getElementById('priv-show-standing');
+      const cKudos = document.getElementById('priv-allow-kudos');
+      if (cSearch) cSearch.checked = prefs.allowCompanySearch !== false;
+      if (cShow) cShow.checked = prefs.showShowcase !== false;
+      if (cStand) cStand.checked = prefs.showStanding !== false;
+      if (cKudos) cKudos.checked = prefs.allowAppreciation !== false;
+
+      const workGrid = document.getElementById('work-grid');
+      if (workGrid && workGrid.parentElement) {
+        workGrid.style.opacity = (prefs.showShowcase === false) ? '0.35' : '1';
+      }
+      updateStorageMeter();
     }
+
     function toggleProfilePrivacy() {
-      isPublic = !isPublic;
-      avyraDB.profile.isPublic = isPublic;
+      const next = (avyraDB.profile.visibility === 'public') ? 'private' : 'public';
+      setPrivacyVisibility(next);
+    }
+
+    function setPrivacyVisibility(val) {
+      avyraDB.profile.visibility = val;
+      avyraDB.profile.isPublic = (val === 'public');
       saveDB();
       applyPrivacyUI();
-      showToast(isPublic ? 'Profile is now Public' : 'Profile set to Private');
+      const msgMap = {
+        public: 'Profile is now Public to everyone',
+        companies: 'Profile visible to Verified Companies only',
+        private: 'Profile set to Private (hidden from search)'
+      };
+      showToast(msgMap[val] || 'Privacy updated');
+    }
+
+    function togglePrivacyPref(key, checked) {
+      if (!avyraDB.profile.privacyPrefs) avyraDB.profile.privacyPrefs = {};
+      avyraDB.profile.privacyPrefs[key] = checked;
+      saveDB();
+      applyPrivacyUI();
+      showToast('Privacy preference saved');
+    }
+
+    function updateStorageMeter() {
+      const textEl = document.getElementById('storage-usage-text');
+      const barEl = document.getElementById('storage-usage-bar');
+      const countsEl = document.getElementById('storage-counts-text');
+      if (!textEl || !barEl || !countsEl) return;
+
+      const jsonStr = JSON.stringify(avyraDB || {});
+      const kb = Math.max(0.2, jsonStr.length / 1024);
+      const pct = Math.min(100, Math.max(2, Math.round((kb / 5120) * 100)));
+      textEl.textContent = kb.toFixed(1) + ' KB / 5,120 KB';
+      barEl.style.width = pct + '%';
+
+      const skillCount = (avyraDB.profile.skills || []).length;
+      const workCount = (avyraDB.profile.works || []).length;
+      const replies = avyraDB.messages.talentReplies || {};
+      const msgCount = Object.values(replies).reduce((acc, arr) => acc + (Array.isArray(arr) ? arr.length : 0), 0) + (avyraDB.messages.marketMessages || []).length;
+      countsEl.textContent = `${skillCount} custom skills · ${workCount} uploaded works · ${msgCount} saved messages`;
+    }
+
+    function copyStorageBackup() {
+      const data = JSON.stringify(avyraDB, null, 2);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(data).then(() => showToast('JSON data backup copied to clipboard!')).catch(() => showToast('Backup ready in browser storage'));
+      } else {
+        showToast('Data saved locally in browser storage');
+      }
+    }
+
+    function clearUploadedFiles() {
+      avyraDB.profile.works = [];
+      saveDB();
+      showToast('Cleared uploaded work files from local storage');
+      location.reload();
     }
 
     const workStatuses = ['Open to Work', 'Open to Freelance', 'Not Looking'];
@@ -1947,6 +3019,46 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       showToast('Direct order request started for ' + item);
     }
 
+    // Marketplace Currency Converter (INR base)
+    const MARKET_CURRENCIES = {
+      INR: { sym: '₹', rateInINR: 1, decimals: 0 },
+      USD: { sym: '$', rateInINR: 84.50, decimals: 2 },
+      EUR: { sym: '€', rateInINR: 91.20, decimals: 2 },
+      GBP: { sym: '£', rateInINR: 107.40, decimals: 2 },
+      AED: { sym: 'AED ', rateInINR: 23.00, decimals: 2 },
+      SAR: { sym: 'SAR ', rateInINR: 22.52, decimals: 2 },
+      SGD: { sym: 'S$', rateInINR: 63.10, decimals: 2 },
+      AUD: { sym: 'A$', rateInINR: 54.80, decimals: 2 },
+      JPY: { sym: '¥', rateInINR: 0.554, decimals: 0 }
+    };
+
+    function setMarketCurrency(code, silent) {
+      const cfg = MARKET_CURRENCIES[code] || MARKET_CURRENCIES.INR;
+      const sel = document.getElementById('market-currency-select');
+      if (sel) sel.value = code;
+      avyraDB.marketCurrency = code;
+      if (!silent) saveDB();
+
+      document.querySelectorAll('.spice-price, .market-price').forEach(el => {
+        const inrVal = parseFloat(el.dataset.inr);
+        const unit = el.dataset.unit || '';
+        if (isNaN(inrVal)) return;
+        const inrFormatted = '₹' + Math.round(inrVal).toLocaleString('en-IN');
+        if (code === 'INR') {
+          el.textContent = inrFormatted + (unit ? ' ' + unit : '');
+        } else {
+          const converted = inrVal / cfg.rateInINR;
+          const formatted = converted.toLocaleString('en-US', {
+            minimumFractionDigits: cfg.decimals,
+            maximumFractionDigits: cfg.decimals
+          });
+          el.textContent = cfg.sym + formatted + (unit ? ' ' + unit : '') + ' (' + inrFormatted + ')';
+        }
+      });
+
+      if (!silent) showToast('Marketplace prices shown in ' + code);
+    }
+
     // AVYRA AI Assistant
     function toggleAI() {
       const panel = document.getElementById('ai-assistant-panel');
@@ -2031,13 +3143,49 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       askAI(txt);
     }
 
+    // Theme (Light / Dark Mode)
+    function applyThemeUI() {
+      const isDark = (avyraDB.theme === 'dark');
+      document.documentElement.classList.toggle('dark', isDark);
+      const mobIcon = document.getElementById('mob-theme-icon');
+      const deskIcon = document.getElementById('desk-theme-icon');
+      const deskLbl = document.getElementById('desk-theme-label');
+      if (mobIcon) mobIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      if (deskIcon) deskIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      if (deskLbl) deskLbl.textContent = isDark ? 'Light' : 'Dark';
+    }
+
+    function toggleDarkMode() {
+      avyraDB.theme = (avyraDB.theme === 'dark') ? 'light' : 'dark';
+      saveDB();
+      applyThemeUI();
+      showToast(avyraDB.theme === 'dark' ? 'Dark mode enabled' : 'Light mode enabled');
+    }
+
     // Hydrate saved state from localStorage database on load
     (function hydrateFromDB() {
+      applyThemeUI();
+      setMarketCurrency(avyraDB.marketCurrency || 'INR', true);
+      renderWorldWorksDirectory();
       applyPrivacyUI();
       document.getElementById('work-status-btn').textContent = workStatuses[statusIdx] || 'Open to Work';
       (avyraDB.profile.skills || []).forEach(renderSkillCard);
       (avyraDB.profile.works || []).forEach(w => renderWorkCard(w.title, w.desc, w.files));
       (avyraDB.profile.appreciations || []).forEach(a => renderAppreciationCard(a.giver, a.badge, a.note));
+      (avyraDB.jobs.posted || []).forEach(renderJobCard);
+      const applied = avyraDB.jobs.applied || [];
+      if (applied.length) {
+        document.querySelectorAll('.job-card').forEach(card => {
+          const title = card.querySelector('h3')?.textContent.trim();
+          const btn = card.querySelector('button[onclick^="applyJob"]');
+          if (title && btn && applied.includes(title)) {
+            btn.textContent = 'Applied ✓';
+            btn.className = 'px-gutter-md py-gutter-xs rounded bg-success-container text-on-success-container text-label-sm';
+          }
+        });
+      }
+      updateSavedJobsUI();
+      searchJobs();
       if (avyraDB.account.isCompanyOnlyLogin || avyraDB.account.currentAccountMode === 'company') {
         setAccountMode('company', true);
       } else {
