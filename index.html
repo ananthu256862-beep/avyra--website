@@ -167,24 +167,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <!-- Mobile Top Header with Personal / Company Account Switcher -->
-  <header class="lg:hidden sticky top-0 z-20 bg-light-surface-bright border-b border-light-outline-variant px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-sm">
-    <button type="button" onclick="switchView(currentAccountMode === &#39;company&#39; ? &#39;company&#39; : &#39;home&#39;)" class="flex items-center gap-gutter-sm">
+  <header class="lg:hidden sticky top-0 z-20 bg-light-surface-bright border-b border-light-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-xs">
+    <button type="button" onclick="switchView(currentAccountMode === &#39;company&#39; ? &#39;company&#39; : &#39;home&#39;)" class="flex items-center gap-gutter-sm min-w-0">
       <div class="w-9 h-9 rounded bg-gradient-to-br from-navy to-light-primary-container text-on-navy flex items-center justify-center font-headline shrink-0">
         <span data-design-text-token="label-lg" class="text-label-lg">AV</span>
       </div>
-      <div class="flex flex-col text-left">
+      <div class="flex flex-col text-left min-w-0">
         <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface leading-tight">AVYRA</span>
-        <span id="mob-account-id" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">@ananthu · Personal</span>
+        <span id="mob-account-id" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant whitespace-nowrap">@ananthu</span>
       </div>
     </button>
 
-    <div class="flex items-center gap-gutter-xs">
+    <div class="flex items-center gap-gutter-xs shrink-0">
       <!-- Single-ID Switcher: Personal vs Company (Hidden in Company-Only login) -->
       <div id="mob-mode-switcher" role="group" aria-label="Switch account mode" class="inline-flex items-center p-gutter-xs rounded-full bg-light-surface-dim border border-light-outline-variant">
-        <button id="mob-mode-personal" type="button" onclick="setAccountMode(&#39;personal&#39;)" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-bright text-light-primary shadow-sm">
+        <button id="mob-mode-personal" type="button" onclick="setAccountMode(&#39;personal&#39;)" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-bright text-light-primary shadow-sm">
           <span data-design-text-token="label-sm" class="text-label-sm">Personal</span>
         </button>
-        <button id="mob-mode-company" type="button" onclick="setAccountMode(&#39;company&#39;)" class="px-gutter-md py-gutter-xs rounded-full bg-transparent text-light-on-surface-variant">
+        <button id="mob-mode-company" type="button" onclick="setAccountMode(&#39;company&#39;)" class="px-gutter-sm py-gutter-xs rounded-full bg-transparent text-light-on-surface-variant">
           <span data-design-text-token="label-sm" class="text-label-sm">Company</span>
         </button>
       </div>
@@ -304,7 +304,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
           <article class="bg-light-surface-bright border border-light-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col justify-between">
             <div class="w-full h-48 bg-light-surface-container relative overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBMpfia6lJBeSiXoreD2Xh9p8L6IDBjS9C5GthLrfPi5Z9-5Xcie1xNXinANstF7WnMoVofhSfAeEvZgdsgEnL53888JiqF_Odteccaf9EprrX7rb4ACF8sGdWfw7ulFqNHAgyVGe99zOw95mrkeR6m-Yc2Qn4DXgyrhwes57LMLR9JDoD8PK_8XBlFe28GDpH863lUFJMmvR52uFy-AIKv0ExlFMroqzEiER5cenoyH9LkjS3yTvZtGf20" alt="Fintech Checkout UI Showcase" onerror="this.style.display=&#39;none&#39;" class="w-full h-full object-cover">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBkqNShZG98yfN0zU0sHNJP6ORx348UG3dfDlzwa4XsLSaDrkD-rFf0TChBfAGf6nd130S73ooeeCKhIIwlq5GYR0lcM2W-Vg9-nwSTWI9JqJbc9ffoeACTCLbxAMg8pu_60Ki1PAd8mEomndyC5U44i74u9Gif6Hu8w-3EqRVemuAP4iQJD0-55cBQmH6_yRWAhXkMCpnVPR4ezVvNvpBh6Y5wn7Vc8vxUO9yLPHqoe2f2VTTEIaUA0kgW" alt="Fintech Checkout UI Showcase" onerror="this.style.display=&#39;none&#39;" class="w-full h-full object-cover">
             </div>
             <div class="p-gutter-lg flex flex-col gap-gutter-md">
               <div class="flex items-center justify-between gap-gutter-sm">
@@ -359,6 +359,93 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
                 <span data-design-text-token="label-sm" class="text-label-sm text-light-primary">Plumbing · Trades</span>
                 <button type="button" onclick="openTalentChat(2)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy">
+                  <span data-design-text-token="label-sm" class="text-label-sm">Connect</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Sample Individual 3 -->
+          <article class="bg-light-surface-bright border border-light-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col justify-between">
+            <div class="p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <div class="w-10 h-10 rounded-lg bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-headline shrink-0">
+                    <span data-design-text-token="label-lg" class="text-label-lg">LS</span>
+                  </div>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-md" class="text-title-md text-light-on-surface">Lina S. (Sample)</span>
+                    <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Solar Microgrid Tech · 93% Skill Score</span>
+                  </div>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                  <span data-design-text-token="label-sm" class="text-label-sm">Verified</span>
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant text-pretty">
+                Commissioned 14 off-grid solar storage units for rural cold-chain storage rooms.
+              </p>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+                <span data-design-text-token="label-sm" class="text-label-sm text-light-primary">Energy · Trades</span>
+                <button type="button" onclick="openTalentChat(1)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy">
+                  <span data-design-text-token="label-sm" class="text-label-sm">Connect</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Sample Individual 4 -->
+          <article class="bg-light-surface-bright border border-light-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col justify-between">
+            <div class="p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <div class="w-10 h-10 rounded-lg bg-navy text-on-navy flex items-center justify-center font-headline shrink-0">
+                    <span data-design-text-token="label-lg" class="text-label-lg">TH</span>
+                  </div>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-md" class="text-title-md text-light-on-surface">Tariq H. (Sample)</span>
+                    <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Fleet Driver · 94% Skill Score</span>
+                  </div>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                  <span data-design-text-token="label-sm" class="text-label-sm">Verified</span>
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant text-pretty">
+                Zero-incident cold-chain freight record across 180,000 km of port-to-warehouse routes.
+              </p>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+                <span data-design-text-token="label-sm" class="text-label-sm text-light-primary">Driver · Logistics</span>
+                <button type="button" onclick="openTalentChat(1)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy">
+                  <span data-design-text-token="label-sm" class="text-label-sm">Connect</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Sample Individual 5 -->
+          <article class="bg-light-surface-bright border border-light-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col justify-between">
+            <div class="p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <div class="w-10 h-10 rounded-lg bg-light-secondary text-light-on-primary-container flex items-center justify-center font-headline shrink-0">
+                    <span data-design-text-token="label-lg" class="text-label-lg">DK</span>
+                  </div>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-md" class="text-title-md text-light-on-surface">Daniel K. (Sample)</span>
+                    <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Software Dev · 92% Skill Score</span>
+                  </div>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                  <span data-design-text-token="label-sm" class="text-label-sm">Verified</span>
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant text-pretty">
+                Shipped 12 production React &amp; Python web apps with zero-downtime automated tests.
+              </p>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+                <span data-design-text-token="label-sm" class="text-label-sm text-light-primary">Tech · Full-Stack</span>
+                <button type="button" onclick="openTalentChat(3)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy">
                   <span data-design-text-token="label-sm" class="text-label-sm">Connect</span>
                 </button>
               </div>
@@ -553,6 +640,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <button type="button" onclick="openTalentChat(1)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Hire talent</button>
             </div>
           </article>
+
+          <article data-area="tech" data-exp="2-4" data-search="maya ux ui designer figma mobile checkout" class="talent-card bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-12 h-12 rounded-lg bg-light-secondary text-light-on-primary-container flex items-center justify-center font-headline">MR</div>
+                <div>
+                  <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">Maya R. (Sample)</h3>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">UX Designer · 2–4 yrs</span>
+                </div>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">96% match</span>
+            </div>
+            <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Redesigned mobile checkout flow reducing drop-off by 31% across 40k daily transactions.</p>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Remote / Hybrid</span>
+              <button type="button" onclick="openTalentChat(3)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Hire talent</button>
+            </div>
+          </article>
         </section>
       </div>
 
@@ -619,7 +724,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
             </div>
             <div class="p-gutter-md border-t border-light-outline-variant flex items-center gap-gutter-sm">
-              <input id="chat-compose-input" onkeydown="if(event.key===&#39;Enter&#39;) sendTalentMessage()" type="text" aria-label="Write a talent message" placeholder="Write a direct message..." class="flex-1 px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-body-md">
+              <input id="chat-file-input" type="file" multiple hidden onchange="sendTalentFile(this)">
+              <button type="button" onclick="document.getElementById(&#39;chat-file-input&#39;).click()" aria-label="Attach any file" title="Attach any file" class="p-gutter-sm rounded bg-light-surface-container text-light-primary hover:bg-light-surface-dim shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">attach_file</span>
+              </button>
+              <input id="chat-compose-input" onkeydown="if(event.key===&#39;Enter&#39;) sendTalentMessage()" type="text" aria-label="Write a talent message" placeholder="Write a direct message or attach any file..." class="flex-1 px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-body-md">
               <button type="button" onclick="sendTalentMessage()" class="px-gutter-lg py-gutter-sm rounded bg-navy text-on-navy text-label-lg">Send</button>
             </div>
           </div>
@@ -629,32 +738,34 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- VIEW 4: RICH, ATTRACTIVE SKILL-FIRST PROFILE -->
       <div id="view-profile" hidden class="flex flex-col gap-gutter-xl">
         <section class="bg-light-surface-bright border border-light-outline-variant rounded-xl overflow-hidden shadow-sm">
-          <div class="h-28 bg-gradient-to-r from-navy via-light-primary to-aqua relative flex items-end justify-end p-gutter-md">
+          <div class="h-24 bg-gradient-to-r from-navy via-light-primary to-aqua relative flex items-start justify-end p-gutter-md">
             <button id="privacy-toggle-btn" type="button" onclick="toggleProfilePrivacy()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container shadow-sm">
               <span class="material-symbols-outlined text-body-md" aria-hidden="true">public</span>
               <span id="privacy-label" data-design-text-token="label-sm" class="text-label-sm">Public Profile</span>
             </button>
           </div>
 
-          <div class="px-gutter-xl pb-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="px-gutter-xl pb-gutter-xl flex flex-col gap-gutter-md">
             <div class="flex flex-wrap items-end justify-between gap-gutter-md -mt-10 relative z-10">
-              <div class="flex items-end gap-gutter-md">
-                <div class="w-20 h-20 rounded-xl bg-navy text-on-navy border-4 border-light-surface-bright shadow-md overflow-hidden flex items-center justify-center font-headline shrink-0">
-                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQDeRut3GeQPoZ0N4LkMhKbYeExIRAwK3slOSlG6QvyAmnSFh4MLN2l4HgnHMKRQaWo8lNjiFnzenJR8yqYvrbbWDCYBzZIdhg5G6-ICFoOezx0-qKYYOiRUZ_SJEMQq-aAOVE3CuYxbBtUABSiM-7bkp5qaeITcKT7VYEpB8zGHs-ODulavCTqzQWfhAdkBx-qFP-JSQ_cU7L3JvXal6ISgWgLUIQ9HtFsYNAcq05fl-XyEybMJMXIw" alt="Ananthu" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;;" class="w-full h-full object-cover">
-                  <span style="display:none;" data-design-text-token="headline-md" class="font-headline text-headline-md w-full h-full items-center justify-center">AN</span>
-                </div>
-                <div class="flex flex-col pb-gutter-xs">
-                  <div class="flex items-center gap-gutter-xs">
-                    <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Ananthu</h2>
-                    <span class="material-symbols-outlined text-title-md text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
-                  </div>
-                  <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">@ananthu · People Operations &amp; CX Specialist</span>
-                </div>
+              <div class="w-20 h-20 rounded-xl bg-navy text-on-navy border-4 border-light-surface-bright shadow-md overflow-hidden flex items-center justify-center font-headline shrink-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQDeRut3GeQPoZ0N4LkMhKbYeExIRAwK3slOSlG6QvyAmnSFh4MLN2l4HgnHMKRQaWo8lNjiFnzenJR8yqYvrbbWDCYBzZIdhg5G6-ICFoOezx0-qKYYOiRUZ_SJEMQq-aAOVE3CuYxbBtUABSiM-7bkp5qaeITcKT7VYEpB8zGHs-ODulavCTqzQWfhAdkBx-qFP-JSQ_cU7L3JvXal6ISgWgLUIQ9HtFsYNAcq05fl-XyEybMJMXIw" alt="Ananthu" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;;" class="w-full h-full object-cover">
+                <span style="display:none;" data-design-text-token="headline-md" class="font-headline text-headline-md w-full h-full items-center justify-center">AN</span>
               </div>
 
               <div class="flex flex-wrap items-center gap-gutter-sm">
                 <button id="work-status-btn" type="button" onclick="cycleWorkStatus()" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">Open to Work</button>
                 <button type="button" onclick="setAccountMode(&#39;company&#39;)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Switch to Company ID</button>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Ananthu</h2>
+                <span class="material-symbols-outlined text-title-md text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-primary font-mono text-mono-sm">@ananthu</span>
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">People Operations &amp; CX Specialist</span>
               </div>
             </div>
 
@@ -905,7 +1016,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
           <article class="bg-light-surface-bright border border-light-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col">
             <div class="w-full h-48 bg-light-surface-container overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCxc4TDGyt-PeMxGbDlgkfIxuIARIZnaTTIJKrJeYHAvlfCofg5vfvfXDoEOf5GEm3m15KiYSpyDB0UK-ndk-MjBsmiimVIHuypMbKeNfXfdzlxS_TGzzzVR4sBZY78a1wx08f4P6uUaFsBnTETcIo0MVwTyMcC0D6YSfkttHmG5odn7pFau3lWlyY4ySf34d_WWWOeExiXps-RmcGqxk84NsqZa9cAwgeKETTXUqnffjbGxElMyTHqghLz-1tK" alt="1 Ton Sona Masoori Rice" onerror="this.style.display=&#39;none&#39;" class="w-full h-full object-cover">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBn1YPEWkyJ5ckcAPlUlfwo8xuqHyxHWscpV23uJRV2dQtWODKp27SdwoZiWCfcl69qP-n2aoljjvDzo-FeCWaDCZGQN5Ps9RstR3gzhp1RnOf4XcgcnyJ153XU6HarOy1Gzp6GZ3w-_OIB6dPOuJnVmygRlYvgdRXMv-1Bq-Sj7y9R2msNC994Vkh3SYPsLWxshvcUJIaexKvqIUN3DNJGoZQoGYTUPn43IHwTxBjJKbvSEVNVJDqfaLFTiMq9" alt="1 Ton Sona Masoori Rice" onerror="this.style.display=&#39;none&#39;" class="w-full h-full object-cover">
             </div>
             <div class="p-gutter-lg flex flex-col gap-gutter-md">
               <div class="flex items-start justify-between gap-gutter-sm">
@@ -942,6 +1053,63 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <div class="flex items-center gap-gutter-xs">
                   <button type="button" onclick="openMarketMessage(&#39;Wayanad Co-op&#39;, &#39;500 kg Produce &amp; Spices ($3.80/kg)&#39;)" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container text-light-primary text-label-sm">Message Farmer</button>
                   <button type="button" onclick="buyDirect(&#39;500 kg Produce &amp; Spices&#39;)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Buy direct</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-light-surface-bright border border-light-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col">
+            <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1 justify-between">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">200 L Cold-Pressed Coconut Oil</h3>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Malabar Mills · Sample Listing</span>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">Save 18%</span>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+                <strong data-design-text-token="title-md" class="text-title-md text-light-on-surface tabular-nums">$4.20 / L</strong>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" onclick="openMarketMessage(&#39;Malabar Mills (Sample)&#39;, &#39;200 L Cold-Pressed Coconut Oil ($4.20/L)&#39;)" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container text-light-primary text-label-sm">Message Farmer</button>
+                  <button type="button" onclick="buyDirect(&#39;200 L Cold-Pressed Coconut Oil&#39;)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Buy direct</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-light-surface-bright border border-light-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col">
+            <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1 justify-between">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">1.5 Tons Organic Turmeric</h3>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Erode Growers · Sample Listing</span>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">Direct Farm</span>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+                <strong data-design-text-token="title-md" class="text-title-md text-light-on-surface tabular-nums">$1,120 / ton</strong>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" onclick="openMarketMessage(&#39;Erode Growers (Sample)&#39;, &#39;1.5 Tons Organic Turmeric ($1,120/ton)&#39;)" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container text-light-primary text-label-sm">Message Farmer</button>
+                  <button type="button" onclick="buyDirect(&#39;1.5 Tons Organic Turmeric&#39;)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Buy direct</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-light-surface-bright border border-light-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col">
+            <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1 justify-between">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">300 kg Single-Origin Coffee</h3>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Coorg Estate · Sample Listing</span>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm">Export</span>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+                <strong data-design-text-token="title-md" class="text-title-md text-light-on-surface tabular-nums">$6.50 / kg</strong>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" onclick="openMarketMessage(&#39;Coorg Estate (Sample)&#39;, &#39;300 kg Single-Origin Coffee ($6.50/kg)&#39;)" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container text-light-primary text-label-sm">Message Farmer</button>
+                  <button type="button" onclick="buyDirect(&#39;300 kg Single-Origin Coffee&#39;)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Buy direct</button>
                 </div>
               </div>
             </div>
@@ -1013,6 +1181,37 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </button>
     </nav>
 
+    <!-- FLOATING AI ASSISTANT BUTTON -->
+    <button id="ai-fab" type="button" onclick="toggleAI()" aria-label="Open AVYRA AI Assistant" class="fixed bottom-20 right-4 lg:bottom-6 lg:right-6 z-30 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-navy text-on-navy shadow-lg border border-light-outline-variant/20">
+      <span class="material-symbols-outlined text-title-md text-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+      <span data-design-text-token="label-lg" class="text-label-lg">AVYRA AI</span>
+    </button>
+
+    <!-- AI ASSISTANT PANEL -->
+    <section id="ai-assistant-panel" hidden aria-label="AVYRA AI Assistant" class="fixed bottom-20 right-4 left-4 sm:left-auto sm:w-96 lg:bottom-20 lg:right-6 z-40 bg-light-surface-bright border border-light-outline-variant rounded-xl shadow-lg overflow-hidden flex flex-col">
+      <header class="bg-gradient-to-r from-navy to-light-primary-container text-on-navy px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md leading-tight">AVYRA AI</span>
+            <span id="ai-mode-label" data-design-text-token="label-sm" class="text-label-sm text-gold">Personal Career Copilot</span>
+          </div>
+        </div>
+        <button type="button" onclick="toggleAI()" aria-label="Close AI Assistant" class="p-gutter-xs rounded text-on-navy">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div id="ai-quick-prompts" class="px-gutter-md py-gutter-sm bg-light-surface-container-low border-b border-light-outline-variant flex flex-wrap gap-gutter-xs"></div>
+
+      <div id="ai-messages-box" class="p-gutter-md h-64 overflow-y-auto flex flex-col gap-gutter-sm bg-light-surface"></div>
+
+      <div class="p-gutter-sm border-t border-light-outline-variant bg-light-surface-bright flex items-center gap-gutter-xs">
+        <input id="ai-input" onkeydown="if(event.key===&#39;Enter&#39;) sendAIMessage()" type="text" aria-label="Ask AVYRA AI" placeholder="Ask about skills, jobs, or hiring..." class="flex-1 px-gutter-md py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm">
+        <button type="button" onclick="sendAIMessage()" class="px-gutter-md py-gutter-xs rounded bg-gold text-on-gold text-label-sm">Ask</button>
+      </div>
+    </section>
+
     <!-- MODALS -->
     <!-- 1. Dedicated Marketplace Message Modal -->
     <div id="market-msg-modal" hidden class="fixed inset-0 z-30 bg-navy/60 flex items-center justify-center p-gutter-md">
@@ -1072,6 +1271,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
         <input id="new-work-title" type="text" placeholder="Project title (e.g. Solar Irrigation Setup)" class="w-full p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm">
         <input id="new-work-desc" type="text" placeholder="Result or impact (e.g. Saved 35% water usage)" class="w-full p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="new-work-file" class="w-full p-gutter-md rounded-lg border-2 border-dashed border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container flex items-center justify-center gap-gutter-sm cursor-pointer text-light-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="label-sm" class="text-label-sm">Attach any file (PDF, DOCX, Image, Video, ZIP, CSV…)</span>
+          </label>
+          <input id="new-work-file" type="file" multiple hidden onchange="handleWorkFileSelect(this)">
+          <div id="new-work-file-preview" class="flex flex-col gap-gutter-xs"></div>
+        </div>
         <button type="button" onclick="submitNewWork()" class="w-full py-gutter-md rounded bg-gold text-on-gold text-label-lg">Publish Showcase</button>
       </div>
     </div>
@@ -1128,6 +1335,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">
             Companies do not need a personal profile. Log in directly to hire talent, message candidates, or buy in bulk.
           </p>
+          <div class="flex flex-wrap gap-gutter-xs">
+            <button type="button" onclick="quickCompanyLogin(&#39;northstar_hr&#39;)" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-primary text-label-sm">@northstar_hr</button>
+            <button type="button" onclick="quickCompanyLogin(&#39;greenvalley_coop&#39;)" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-primary text-label-sm">@greenvalley_coop</button>
+            <button type="button" onclick="quickCompanyLogin(&#39;buildcraft_eng&#39;)" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-primary text-label-sm">@buildcraft_eng</button>
+            <button type="button" onclick="quickCompanyLogin(&#39;gulffresh_log&#39;)" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-primary text-label-sm">@gulffresh_log</button>
+            <button type="button" onclick="quickCompanyLogin(&#39;pixelforge_labs&#39;)" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-primary text-label-sm">@pixelforge_labs</button>
+          </div>
           <input id="company-login-name" type="text" placeholder="Company handle (e.g. northstar_hr)" class="w-full p-gutter-sm rounded bg-light-surface-bright border border-light-outline-variant text-body-sm">
           <button type="button" onclick="loginAs(&#39;company_only&#39;)" class="w-full py-gutter-sm rounded bg-navy text-on-navy text-label-lg">Log in as Company Only</button>
         </div>
@@ -1219,6 +1433,41 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function quickCompanyLogin(handle) {
+      document.getElementById('company-login-name').value = handle;
+      loginAs('company_only');
+    }
+
+    function formatFileSize(bytes) {
+      if (!bytes && bytes !== 0) return '';
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / 1048576).toFixed(1) + ' MB';
+    }
+
+    function readFilesForDB(fileList) {
+      const files = Array.from(fileList || []);
+      return Promise.all(files.map(file => new Promise(resolve => {
+        const meta = {
+          name: file.name || 'attachment',
+          size: file.size || 0,
+          type: file.type || 'application/octet-stream',
+          dataUrl: null
+        };
+        if (file.size <= 1500000) {
+          const reader = new FileReader();
+          reader.onload = () => {
+            meta.dataUrl = typeof reader.result === 'string' ? reader.result : null;
+            resolve(meta);
+          };
+          reader.onerror = () => resolve(meta);
+          reader.readAsDataURL(file);
+        } else {
+          resolve(meta);
+        }
+      })));
+    }
+
     function loginAs(type) {
       if (type === 'company_only') {
         isCompanyOnlyLogin = true;
@@ -1248,8 +1497,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('desk-mode-personal').className = isCompany ? inactivePill : activePill;
       document.getElementById('desk-mode-company').className = isCompany ? activePill : inactivePill;
 
-      const mobActive = 'px-gutter-md py-gutter-xs rounded-full bg-light-surface-bright text-light-primary shadow-sm';
-      const mobInactive = 'px-gutter-md py-gutter-xs rounded-full bg-transparent text-light-on-surface-variant';
+      const mobActive = 'px-gutter-sm py-gutter-xs rounded-full bg-light-surface-bright text-light-primary shadow-sm';
+      const mobInactive = 'px-gutter-sm py-gutter-xs rounded-full bg-transparent text-light-on-surface-variant';
       document.getElementById('mob-mode-personal').className = isCompany ? mobInactive : mobActive;
       document.getElementById('mob-mode-company').className = isCompany ? mobActive : mobInactive;
 
@@ -1402,12 +1651,46 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       savedReplies.forEach(txt => appendChatBubble(txt));
     }
 
-    function appendChatBubble(txt) {
+    function appendChatBubble(entry) {
       const box = document.getElementById('chat-messages-box');
       const div = document.createElement('div');
-      div.className = 'self-end max-w-md bg-navy text-on-navy rounded-xl p-gutter-md';
-      div.innerHTML = `<p data-design-text-token="body-md" class="text-body-md"></p>`;
-      div.querySelector('p').textContent = txt;
+      div.className = 'self-end max-w-md bg-navy text-on-navy rounded-xl p-gutter-md flex flex-col gap-gutter-xs';
+      const txt = typeof entry === 'string' ? entry : (entry && entry.text) || '';
+      const files = (typeof entry === 'object' && entry && Array.isArray(entry.files)) ? entry.files : [];
+
+      if (txt) {
+        const p = document.createElement('p');
+        p.setAttribute('data-design-text-token', 'body-md');
+        p.className = 'text-body-md';
+        p.textContent = txt;
+        div.appendChild(p);
+      }
+
+      files.forEach(f => {
+        if (f.type && f.type.startsWith('image/') && f.dataUrl) {
+          const img = document.createElement('img');
+          img.src = f.dataUrl;
+          img.alt = f.name;
+          img.className = 'w-full max-h-40 object-cover rounded-lg border border-light-outline-variant/20';
+          div.appendChild(img);
+        }
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-xs rounded bg-light-surface-bright/10 border border-light-outline-variant/20';
+        const info = document.createElement('span');
+        info.className = 'text-label-sm truncate';
+        info.textContent = '📎 ' + f.name + (f.size ? ' (' + formatFileSize(f.size) + ')' : '');
+        row.appendChild(info);
+        if (f.dataUrl) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'text-label-sm text-gold shrink-0';
+          btn.textContent = 'Open';
+          btn.onclick = () => window.open(f.dataUrl, '_blank', 'noopener');
+          row.appendChild(btn);
+        }
+        div.appendChild(row);
+      });
+
       box.appendChild(div);
     }
 
@@ -1430,6 +1713,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       avyraDB.messages.talentReplies[activeThreadId].push(txt);
       saveDB();
       input.value = '';
+    }
+
+    async function sendTalentFile(input) {
+      if (!input.files || !input.files.length) return;
+      const files = await readFilesForDB(input.files);
+      const entry = { text: '', files };
+      appendChatBubble(entry);
+      if (!avyraDB.messages.talentReplies[activeThreadId]) avyraDB.messages.talentReplies[activeThreadId] = [];
+      avyraDB.messages.talentReplies[activeThreadId].push(entry);
+      saveDB();
+      input.value = '';
+      showToast('Attached ' + files.length + ' file(s) to chat');
     }
 
     // Profile Interactions
@@ -1480,28 +1775,106 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       showToast('Added skill: ' + name);
     }
 
-    function renderWorkCard(title, desc) {
+    let pendingWorkFiles = [];
+    async function handleWorkFileSelect(input) {
+      const preview = document.getElementById('new-work-file-preview');
+      preview.innerHTML = '';
+      if (!input.files || !input.files.length) {
+        pendingWorkFiles = [];
+        return;
+      }
+      pendingWorkFiles = await readFilesForDB(input.files);
+      pendingWorkFiles.forEach(f => {
+        const pill = document.createElement('div');
+        pill.className = 'px-gutter-sm py-gutter-xs rounded bg-light-surface-container border border-light-outline-variant flex items-center justify-between gap-gutter-sm text-body-sm text-light-on-surface';
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'truncate';
+        nameSpan.textContent = f.name;
+        const sizeSpan = document.createElement('span');
+        sizeSpan.className = 'text-label-sm text-light-on-surface-variant shrink-0 tabular-nums';
+        sizeSpan.textContent = formatFileSize(f.size);
+        pill.appendChild(nameSpan);
+        pill.appendChild(sizeSpan);
+        preview.appendChild(pill);
+      });
+    }
+
+    function renderWorkCard(title, desc, files) {
       const grid = document.getElementById('work-grid');
       const art = document.createElement('article');
-      art.className = 'rounded-lg border border-light-outline-variant overflow-hidden bg-light-surface-container-low';
-      art.innerHTML = `<div class="p-gutter-md flex flex-col gap-gutter-xs"><span class="text-title-md text-light-on-surface"></span><span class="text-body-sm text-light-on-surface-variant"></span></div>`;
-      const spans = art.querySelectorAll('span');
-      spans[0].textContent = title;
-      spans[1].textContent = desc;
+      art.className = 'rounded-lg border border-light-outline-variant overflow-hidden bg-light-surface-container-low flex flex-col';
+
+      const list = Array.isArray(files) ? files : [];
+      const firstImg = list.find(f => f.type && f.type.startsWith('image/') && f.dataUrl);
+      if (firstImg) {
+        const imgWrap = document.createElement('div');
+        imgWrap.className = 'h-36 bg-light-surface-container overflow-hidden';
+        const img = document.createElement('img');
+        img.src = firstImg.dataUrl;
+        img.alt = title;
+        img.className = 'w-full h-full object-cover';
+        imgWrap.appendChild(img);
+        art.appendChild(imgWrap);
+      }
+
+      const body = document.createElement('div');
+      body.className = 'p-gutter-md flex flex-col gap-gutter-xs';
+      const tSpan = document.createElement('span');
+      tSpan.className = 'text-title-md text-light-on-surface';
+      tSpan.textContent = title;
+      const dSpan = document.createElement('span');
+      dSpan.className = 'text-body-sm text-light-on-surface-variant';
+      dSpan.textContent = desc;
+      body.appendChild(tSpan);
+      body.appendChild(dSpan);
+
+      if (list.length > 0) {
+        const filesWrap = document.createElement('div');
+        filesWrap.className = 'flex flex-col gap-gutter-xs pt-gutter-xs';
+        list.forEach(f => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-xs rounded bg-light-surface-bright border border-light-outline-variant';
+          const lbl = document.createElement('span');
+          lbl.className = 'text-label-sm text-light-on-surface truncate';
+          lbl.textContent = '📎 ' + f.name + (f.size ? ' · ' + formatFileSize(f.size) : '');
+          row.appendChild(lbl);
+          if (f.dataUrl) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'text-label-sm text-light-primary shrink-0';
+            btn.textContent = 'Open';
+            btn.onclick = () => window.open(f.dataUrl, '_blank', 'noopener');
+            row.appendChild(btn);
+          }
+          filesWrap.appendChild(row);
+        });
+        body.appendChild(filesWrap);
+      }
+
+      art.appendChild(body);
       grid.appendChild(art);
       const countEl = document.getElementById('showcase-count');
       countEl.textContent = String(parseInt(countEl.textContent, 10) + 1);
     }
 
-    function submitNewWork() {
-      const title = document.getElementById('new-work-title').value.trim();
-      const desc = document.getElementById('new-work-desc').value.trim() || 'Verified project showcase';
+    async function submitNewWork() {
+      const titleInput = document.getElementById('new-work-title');
+      const descInput = document.getElementById('new-work-desc');
+      const fileInput = document.getElementById('new-work-file');
+      const title = titleInput.value.trim() || (pendingWorkFiles[0] ? pendingWorkFiles[0].name : '');
+      const desc = descInput.value.trim() || (pendingWorkFiles.length ? pendingWorkFiles.length + ' attached file(s)' : 'Verified project showcase');
       if (!title) return;
-      renderWorkCard(title, desc);
-      avyraDB.profile.works.push({ title, desc });
+
+      const files = pendingWorkFiles.slice();
+      renderWorkCard(title, desc, files);
+      avyraDB.profile.works.push({ title, desc, files });
       saveDB();
-      document.getElementById('new-work-title').value = '';
-      document.getElementById('new-work-desc').value = '';
+
+      titleInput.value = '';
+      descInput.value = '';
+      if (fileInput) fileInput.value = '';
+      pendingWorkFiles = [];
+      document.getElementById('new-work-file-preview').innerHTML = '';
       document.getElementById('add-work-modal').hidden = true;
       showToast('Uploaded showcase: ' + title);
     }
@@ -1574,12 +1947,96 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       showToast('Direct order request started for ' + item);
     }
 
+    // AVYRA AI Assistant
+    function toggleAI() {
+      const panel = document.getElementById('ai-assistant-panel');
+      panel.hidden = !panel.hidden;
+      if (!panel.hidden) renderAIQuickPrompts();
+    }
+
+    function renderAIQuickPrompts() {
+      const isCompany = (currentAccountMode === 'company');
+      const modeLbl = document.getElementById('ai-mode-label');
+      if (modeLbl) modeLbl.textContent = isCompany ? 'Company Hiring Copilot' : 'Personal Career Copilot';
+
+      const prompts = isCompany
+        ? ['Find top CX & Trades talent', 'Draft interview invite', 'Write skill-first job post']
+        : ['Boost my skill score', 'Match me to jobs', 'Draft outreach message'];
+
+      const container = document.getElementById('ai-quick-prompts');
+      container.innerHTML = '';
+      prompts.forEach(p => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'px-gutter-sm py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-primary text-label-sm';
+        btn.textContent = p;
+        btn.onclick = () => askAI(p);
+        container.appendChild(btn);
+      });
+    }
+
+    function appendAIBubble(role, text) {
+      const box = document.getElementById('ai-messages-box');
+      const div = document.createElement('div');
+      div.className = (role === 'user')
+        ? 'self-end max-w-[85%] bg-navy text-on-navy rounded-xl px-gutter-md py-gutter-sm text-body-sm'
+        : 'self-start max-w-[90%] bg-light-surface-bright border border-light-outline-variant text-light-on-surface rounded-xl px-gutter-md py-gutter-sm text-body-sm';
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function generateAIReply(q) {
+      const low = q.toLowerCase();
+      const skillsCount = 2 + (avyraDB.profile.skills || []).length;
+      const worksCount = 2 + (avyraDB.profile.works || []).length;
+      const apprecCount = 42 + (avyraDB.profile.appreciations || []).length;
+
+      if (low.includes('score') || low.includes('profile') || low.includes('boost')) {
+        return `Your current Skill Verification Score is 94% (Top 6% · Gold Tier) with ${skillsCount} verified skills, ${worksCount} showcased projects, and ${apprecCount} peer appreciations. Upload 1 more outcome-backed showcase to push toward Top 3%!`;
+      }
+      if (low.includes('match') || low.includes('job') || low.includes('opportunit')) {
+        return 'Based on your People Operations & CX Coaching skills, you have a 94% match for People Operations Lead at Northstar People (Remote) and 91% for CX Playbook Lead.';
+      }
+      if (low.includes('talent') || low.includes('find') || low.includes('hire')) {
+        return 'Top verified matches right now: Maya R. (UX Designer · 96% Skill Score), Rajesh V. (Master Plumber · 95% Skill Score), and Ananthu (People Ops · 94% Skill Score). Use the area & experience filters in Hire Talent to shortlist.';
+      }
+      if (low.includes('invite') || low.includes('outreach') || low.includes('message') || low.includes('draft')) {
+        return '"Hi! Your verified skill showcase stood out to us on AVYRA—especially the measurable impact you shared. Would you be open to a quick 15-minute intro this week?"';
+      }
+      if (low.includes('post') || low.includes('write')) {
+        return 'Skill-First Job Template: Title + 3 real-world outcomes expected in the first 90 days + minimum verified skill score (no degree or years-of-experience gate).';
+      }
+      if (low.includes('market') || low.includes('farm') || low.includes('rice')) {
+        return 'In Direct Marketplace, farmers and buyers connect with zero middlemen. Tap "Message Farmer" on any harvest card to negotiate bulk pricing directly.';
+      }
+      return currentAccountMode === 'company'
+        ? 'I can help you filter verified talent by skill & experience, draft interview invites, or structure a skill-first job post. Try one of the quick prompts above!'
+        : 'I can help you boost your 94% skill score, find skill-matched jobs, or draft outreach messages. Try one of the quick prompts above!';
+    }
+
+    function askAI(text) {
+      appendAIBubble('user', text);
+      const reply = generateAIReply(text);
+      appendAIBubble('ai', reply);
+      avyraDB.aiHistory.push({ role: 'user', text }, { role: 'ai', text: reply });
+      saveDB();
+    }
+
+    function sendAIMessage() {
+      const input = document.getElementById('ai-input');
+      const txt = input.value.trim();
+      if (!txt) return;
+      input.value = '';
+      askAI(txt);
+    }
+
     // Hydrate saved state from localStorage database on load
     (function hydrateFromDB() {
       applyPrivacyUI();
       document.getElementById('work-status-btn').textContent = workStatuses[statusIdx] || 'Open to Work';
       (avyraDB.profile.skills || []).forEach(renderSkillCard);
-      (avyraDB.profile.works || []).forEach(w => renderWorkCard(w.title, w.desc));
+      (avyraDB.profile.works || []).forEach(w => renderWorkCard(w.title, w.desc, w.files));
       (avyraDB.profile.appreciations || []).forEach(a => renderAppreciationCard(a.giver, a.badge, a.note));
       if (avyraDB.account.isCompanyOnlyLogin || avyraDB.account.currentAccountMode === 'company') {
         setAccountMode('company', true);
@@ -1587,6 +2044,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         setAccountMode('personal', true);
       }
       selectChatThread(activeThreadId);
+
+      renderAIQuickPrompts();
+      if (avyraDB.aiHistory && avyraDB.aiHistory.length > 0) {
+        avyraDB.aiHistory.forEach(m => appendAIBubble(m.role, m.text));
+      } else {
+        appendAIBubble('ai', 'Hi! I am AVYRA AI. Ask me how to grow your skill score, match with jobs, or find verified talent.');
+      }
     })();
   </script>
 
