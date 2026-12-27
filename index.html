@@ -159,33 +159,74 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
-  <div class="min-h-[1024px] max-w-[1440px] mx-auto p-gutter-lg lg:p-gutter-xl pb-24 lg:pb-gutter-xl grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)_280px] gap-gutter-xl items-start" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Mobile Top Header with Personal / Company Account Switcher -->
+  <header class="lg:hidden sticky top-0 z-20 bg-light-surface-bright border-b border-light-outline-variant px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-sm">
+    <button type="button" onclick="switchView(&#39;home&#39;)" class="flex items-center gap-gutter-sm">
+      <div class="w-9 h-9 rounded bg-gradient-to-br from-navy to-light-primary-container text-on-navy flex items-center justify-center font-headline shrink-0">
+        <span data-design-text-token="label-lg" class="text-label-lg">AV</span>
+      </div>
+      <div class="flex flex-col text-left">
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface leading-tight">AVYRA</span>
+        <span id="mob-account-id" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">@ananthu · Personal</span>
+      </div>
+    </button>
+
+    <!-- Single-ID Switcher: Personal vs Company -->
+    <div role="group" aria-label="Switch account mode" class="inline-flex items-center p-gutter-xs rounded-full bg-light-surface-dim border border-light-outline-variant">
+      <button id="mob-mode-personal" type="button" onclick="setAccountMode(&#39;personal&#39;)" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-bright text-light-primary shadow-sm">
+        <span data-design-text-token="label-sm" class="text-label-sm">Personal</span>
+      </button>
+      <button id="mob-mode-company" type="button" onclick="setAccountMode(&#39;company&#39;)" class="px-gutter-md py-gutter-xs rounded-full bg-transparent text-light-on-surface-variant">
+        <span data-design-text-token="label-sm" class="text-label-sm">Company</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="min-h-[1024px] max-w-[1440px] mx-auto p-gutter-lg lg:p-gutter-xl pb-24 lg:pb-gutter-xl grid grid-cols-1 lg:grid-cols-[250px_minmax(0,1fr)_280px] gap-gutter-xl items-start" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
     <!-- Desktop Left Navigation Sidebar -->
     <aside class="hidden lg:flex min-h-[calc(1024px-48px)] sticky top-gutter-xl bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg flex-col justify-between gap-gutter-xl shadow-sm" data-stitch-vh="min-h-[calc(1024px-48px)]===min-h-[calc(100vh-48px)]">
-      <div class="flex flex-col gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-lg">
         <button type="button" onclick="switchView(&#39;home&#39;)" class="flex items-center gap-gutter-md px-gutter-sm text-left">
           <div class="w-10 h-10 rounded bg-gradient-to-br from-navy to-light-primary-container text-on-navy flex items-center justify-center font-headline shrink-0">
             <span data-design-text-token="title-md" class="text-title-md">AV</span>
           </div>
           <div class="flex flex-col">
             <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tracking-tight">AVYRA</span>
-            <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">SKILL-FIRST NETWORK</span>
+            <span id="desk-account-sub" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">PERSONAL ACCOUNT</span>
           </div>
         </button>
 
-        <nav aria-label="Primary" class="flex flex-col gap-gutter-xs">
+        <!-- Single-ID Switcher: Personal vs Company -->
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-sm flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between px-gutter-xs">
+            <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">ID: @ananthu</span>
+            <span id="desk-mode-badge" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">Personal</span>
+          </div>
+          <div role="group" aria-label="Switch account mode" class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded bg-light-surface-dim">
+            <button id="desk-mode-personal" type="button" onclick="setAccountMode(&#39;personal&#39;)" class="py-gutter-xs rounded-sm bg-light-surface-bright text-light-primary shadow-sm">
+              <span data-design-text-token="label-sm" class="text-label-sm">Personal</span>
+            </button>
+            <button id="desk-mode-company" type="button" onclick="setAccountMode(&#39;company&#39;)" class="py-gutter-xs rounded-sm bg-transparent text-light-on-surface-variant">
+              <span data-design-text-token="label-sm" class="text-label-sm">Company</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Personal Navigation (Shown ONLY in Personal mode) -->
+        <nav id="desk-nav-personal" aria-label="Personal navigation" class="flex flex-col gap-gutter-xs">
           <button id="nav-home" type="button" onclick="switchView(&#39;home&#39;)" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded bg-light-surface-container text-light-primary text-left">
             <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
             <span data-design-text-token="label-lg" class="text-label-lg">Home</span>
           </button>
-          <button id="nav-company" type="button" onclick="switchView(&#39;company&#39;)" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface text-left">
+          <button id="nav-jobs" type="button" onclick="switchView(&#39;jobs&#39;)" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface text-left">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">work</span>
-            <span data-design-text-token="label-lg" class="text-label-lg">Company Hiring</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Opportunities</span>
           </button>
           <button id="nav-messages" type="button" onclick="switchView(&#39;messages&#39;)" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface text-left">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat_bubble</span>
-            <span data-design-text-token="label-lg" class="text-label-lg">Talent Messages</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Messages</span>
           </button>
           <button id="nav-profile" type="button" onclick="switchView(&#39;profile&#39;)" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface text-left">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
@@ -196,12 +237,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span data-design-text-token="label-lg" class="text-label-lg">Marketplace</span>
           </button>
         </nav>
+
+        <!-- Company Navigation (Shown ONLY in Company mode) -->
+        <nav id="desk-nav-company" hidden aria-label="Company navigation" class="flex flex-col gap-gutter-xs">
+          <button id="cnav-company" type="button" onclick="switchView(&#39;company&#39;)" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded bg-light-surface-container text-light-primary text-left">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person_search</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Hire Talent</span>
+          </button>
+          <button id="cnav-messages" type="button" onclick="switchView(&#39;messages&#39;)" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface text-left">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat_bubble</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Hiring Inbox</span>
+          </button>
+          <button id="cnav-market" type="button" onclick="switchView(&#39;market&#39;)" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface text-left">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Bulk Marketplace</span>
+          </button>
+        </nav>
       </div>
 
       <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
-        <span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface">Skills First</span>
+        <span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface">One ID, Two Modes</span>
         <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant text-pretty">
-          Experience is just a number. Your real work and verified skills open every door.
+          Use your Personal account to showcase skills &amp; find work, or switch to Company anytime to hire talent.
         </p>
       </div>
     </aside>
@@ -209,22 +266,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Main Content Column -->
     <main class="min-w-0 flex flex-col gap-gutter-xl">
 
-      <!-- VIEW 1: HOME & TALENT FEED -->
+      <!-- VIEW 1: PERSONAL HOME & TALENT FEED (No Company features shown here) -->
       <div id="view-home" class="flex flex-col gap-gutter-xl">
         <header class="bg-gradient-to-r from-navy to-light-primary-container text-on-navy rounded-xl p-gutter-xl shadow-sm flex flex-wrap items-center justify-between gap-gutter-lg">
           <div class="flex flex-col gap-gutter-xs max-w-xl">
-            <span data-design-text-token="label-sm" class="text-label-sm text-gold uppercase tracking-wider">Skill-First Talent Network</span>
+            <span data-design-text-token="label-sm" class="text-label-sm text-gold uppercase tracking-wider">Personal Talent Feed</span>
             <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-md">Experience is Just a Number. Your Skills Matter.</h1>
             <p data-design-text-token="body-sm" class="text-body-sm opacity-90 text-pretty">
-              Showcase your real work like Instagram, get hired like LinkedIn across every trade and profession, or sell farm harvest directly with zero middlemen.
+              Showcase your real work like Instagram, connect with opportunities across every trade and profession, and grow your verified skill score.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-gutter-sm">
             <button type="button" onclick="switchView(&#39;profile&#39;)" class="px-gutter-lg py-gutter-md rounded bg-gold text-on-gold">
-              <span data-design-text-token="label-lg" class="text-label-lg">Showcase talent</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Open my profile</span>
             </button>
-            <button type="button" onclick="switchView(&#39;company&#39;)" class="px-gutter-lg py-gutter-md rounded bg-light-surface-bright text-light-primary">
-              <span data-design-text-token="label-lg" class="text-label-lg">Company hiring</span>
+            <button type="button" onclick="switchView(&#39;jobs&#39;)" class="px-gutter-lg py-gutter-md rounded bg-light-surface-bright text-light-primary">
+              <span data-design-text-token="label-lg" class="text-label-lg">Browse jobs</span>
             </button>
           </div>
         </header>
@@ -232,14 +289,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Talent Feed Cards -->
         <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
           <article class="bg-light-surface-bright border border-light-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col justify-between">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBMpfia6lJBeSiXoreD2Xh9p8L6IDBjS9C5GthLrfPi5Z9-5Xcie1xNXinANstF7WnMoVofhSfAeEvZgdsgEnL53888JiqF_Odteccaf9EprrX7rb4ACF8sGdWfw7ulFqNHAgyVGe99zOw95mrkeR6m-Yc2Qn4DXgyrhwes57LMLR9JDoD8PK_8XBlFe28GDpH863lUFJMmvR52uFy-AIKv0ExlFMroqzEiER5cenoyH9LkjS3yTvZtGf20" alt="Fintech Checkout UI Showcase" class="w-full h-48 object-cover">
+            <div class="w-full h-48 bg-light-surface-container relative overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBMpfia6lJBeSiXoreD2Xh9p8L6IDBjS9C5GthLrfPi5Z9-5Xcie1xNXinANstF7WnMoVofhSfAeEvZgdsgEnL53888JiqF_Odteccaf9EprrX7rb4ACF8sGdWfw7ulFqNHAgyVGe99zOw95mrkeR6m-Yc2Qn4DXgyrhwes57LMLR9JDoD8PK_8XBlFe28GDpH863lUFJMmvR52uFy-AIKv0ExlFMroqzEiER5cenoyH9LkjS3yTvZtGf20" alt="Fintech Checkout UI Showcase" onerror="this.style.display=&#39;none&#39;" class="w-full h-full object-cover">
+            </div>
             <div class="p-gutter-lg flex flex-col gap-gutter-md">
               <div class="flex items-center justify-between gap-gutter-sm">
                 <div class="flex items-center gap-gutter-sm">
-                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-nsXYTr0cR3vkMPh8yeFHYQx41wZKlDx9ZXNoYPXMFctuw15IDU6YlZS3xLWK1CHOQahFBdlZffSKPLv9NfABuAPwJGDQ8ooqDUy9Lz9n9JTqLWvlafRSeomwITfRzR9lxsNEaMOu7cLT-Z3Ngrntpz-zh8A83ywsxN5tCIkI1hDz2yhfZaJF_c-N1cIdl71eXIN99Uma5AhiMGHeNz4VFqtcwHLd0NRbXBcbCKE0V0I0jxk" alt="Maya R." class="w-10 h-10 rounded-lg object-cover">
+                  <div class="w-10 h-10 rounded-lg bg-light-secondary text-light-on-primary-container flex items-center justify-center font-headline overflow-hidden shrink-0">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-nsXYTr0cR3vkMPh8yeFHYQx41wZKlDx9ZXNoYPXMFctuw15IDU6YlZS3xLWK1CHOQahFBdlZffSKPLv9NfABuAPwJGDQ8ooqDUy9Lz9n9JTqLWvlafRSeomwITfRzR9lxsNEaMOu7cLT-Z3Ngrntpz-zh8A83ywsxN5tCIkI1hDz2yhfZaJF_c-N1cIdl71eXIN99Uma5AhiMGHeNz4VFqtcwHLd0NRbXBcbCKE0V0I0jxk" alt="Maya R." onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;;" class="w-full h-full object-cover">
+                    <span style="display:none;" data-design-text-token="label-lg" class="text-label-lg w-full h-full items-center justify-center">MR</span>
+                  </div>
                   <div class="flex flex-col">
                     <span data-design-text-token="title-md" class="text-title-md text-light-on-surface">Maya R.</span>
-                    <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">UX Designer · 96% Skill Match</span>
+                    <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">UX Designer · 96% Skill Score</span>
                   </div>
                 </div>
                 <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
@@ -252,23 +314,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
                 <span data-design-text-token="label-sm" class="text-label-sm text-light-primary">UI/UX · Figma</span>
                 <button type="button" onclick="switchView(&#39;messages&#39;)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy">
-                  <span data-design-text-token="label-sm" class="text-label-sm">Message</span>
+                  <span data-design-text-token="label-sm" class="text-label-sm">Connect</span>
                 </button>
               </div>
             </div>
           </article>
 
           <article class="bg-light-surface-bright border border-light-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col justify-between">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDMocu0JXiKJPUd4Wfyts6JYhjztbUOienBqCpv4YrlRL9gjRlSze_oW0pp0hU3dCpO_bjpQgnLg4ullekKm53vrld488tZIKhTLO_UT24w9zLDtrhydKb0T4ggoQs_J9KD3vGRus09VzYVTDnFA7JDqCHZSddjhphIbSP2i8UCPBjzsg-Wp-TBu4uNFGRHKeBgT-pTm48vva-ev2FB6STC_edAyRtqwO0L-e-rrG1wQV8FGxddtqm6-ME5AXHh7KXY" alt="Commercial Copper Manifold &amp; Solar Install" class="w-full h-48 object-cover">
+            <div class="w-full h-48 bg-light-surface-container relative overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDMocu0JXiKJPUd4Wfyts6JYhjztbUOienBqCpv4YrlRL9gjRlSze_oW0pp0hU3dCpO_bjpQgnLg4ullekKm53vrld488tZIKhTLO_UT24w9zLDtrhydKb0T4ggoQs_J9KD3vGRus09VzYVTDnFA7JDqCHZSddjhphIbSP2i8UCPBjzsg-Wp-TBu4uNFGRHKeBgT-pTm48vva-ev2FB6STC_edAyRtqwO0L-e-rrG1wQV8FGxddtqm6-ME5AXHh7KXY" alt="Commercial Copper Manifold &amp; Solar Install" onerror="this.style.display=&#39;none&#39;" class="w-full h-full object-cover">
+            </div>
             <div class="p-gutter-lg flex flex-col gap-gutter-md">
               <div class="flex items-center justify-between gap-gutter-sm">
                 <div class="flex items-center gap-gutter-sm">
-                  <div class="w-10 h-10 rounded-lg bg-navy text-on-navy flex items-center justify-center font-headline">
+                  <div class="w-10 h-10 rounded-lg bg-navy text-on-navy flex items-center justify-center font-headline shrink-0">
                     <span data-design-text-token="label-lg" class="text-label-lg">RV</span>
                   </div>
                   <div class="flex flex-col">
                     <span data-design-text-token="title-md" class="text-title-md text-light-on-surface">Rajesh V.</span>
-                    <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Master Plumber · 95% Skill Match</span>
+                    <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Master Plumber · 95% Skill Score</span>
                   </div>
                 </div>
                 <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
@@ -280,8 +344,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </p>
               <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
                 <span data-design-text-token="label-sm" class="text-label-sm text-light-primary">Plumbing · Trades</span>
-                <button type="button" onclick="switchView(&#39;company&#39;)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy">
-                  <span data-design-text-token="label-sm" class="text-label-sm">Hire talent</span>
+                <button type="button" onclick="switchView(&#39;messages&#39;)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy">
+                  <span data-design-text-token="label-sm" class="text-label-sm">Connect</span>
                 </button>
               </div>
             </div>
@@ -289,12 +353,63 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </section>
       </div>
 
-      <!-- VIEW 2: COMPANY HIRING WORKSPACE -->
-      <div id="view-company" hidden class="flex flex-col gap-gutter-xl">
+      <!-- VIEW 2A: PERSONAL OPPORTUNITIES (For Individuals applying to all jobs in the world) -->
+      <div id="view-jobs" hidden class="flex flex-col gap-gutter-xl">
         <header class="flex flex-wrap items-center justify-between gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs">
-            <span data-design-text-token="label-sm" class="text-label-sm text-light-primary uppercase tracking-wider">Company Hiring Workspace</span>
-            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Find Talent by Skill &amp; Experience</h2>
+            <span data-design-text-token="label-sm" class="text-label-sm text-light-primary uppercase tracking-wider">Skill-Matched Opportunities</span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Jobs Across Every Area</h2>
+          </div>
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">All Trades &amp; Professions</span>
+        </header>
+
+        <div class="flex flex-wrap gap-gutter-xs">
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm">All Jobs</span>
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-on-surface text-label-sm">Farming &amp; Agri</span>
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-on-surface text-label-sm">Plumber &amp; Trades</span>
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-on-surface text-label-sm">Driver &amp; Logistics</span>
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-on-surface text-label-sm">Tech &amp; Design</span>
+        </div>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <article class="bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">People Operations Lead</h3>
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Northstar People · Remote</span>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">94% match</span>
+            </div>
+            <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Skill-first hiring—no minimum years required. Evaluated on your CX coaching showcase.</p>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-primary">Full-time</span>
+              <button type="button" onclick="switchView(&#39;messages&#39;)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Apply with skills</button>
+            </div>
+          </article>
+
+          <article class="bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">Organic Farm Operations Lead</h3>
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">GreenValley Co-op · On-site</span>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">Open</span>
+            </div>
+            <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Manage harvest quality, irrigation, and direct-to-shop logistics.</p>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-primary">Full-time</span>
+              <button type="button" onclick="switchView(&#39;messages&#39;)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Apply with skills</button>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <!-- VIEW 2B: COMPANY HIRING WORKSPACE (Shown ONLY when switched to Company mode) -->
+      <div id="view-company" hidden class="flex flex-col gap-gutter-xl">
+        <header class="bg-gradient-to-r from-navy to-light-primary-container text-on-navy rounded-xl p-gutter-xl shadow-sm flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="text-label-sm text-gold uppercase tracking-wider">Company Workspace · ID @ananthu</span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md">Hire Verified Talent by Skill &amp; Experience</h2>
           </div>
           <button type="button" class="px-gutter-lg py-gutter-md rounded bg-gold text-on-gold">
             <span data-design-text-token="label-lg" class="text-label-lg">+ Post a job</span>
@@ -361,7 +476,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </section>
       </div>
 
-      <!-- VIEW 3: TALENT MESSAGES (NO MARKETPLACE MESSAGES) -->
+      <!-- VIEW 3: TALENT MESSAGES (Strictly Talent & Hiring — No Marketplace Messages) -->
       <div id="view-messages" hidden class="flex flex-col gap-gutter-xl">
         <header class="flex flex-wrap items-center justify-between gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs">
@@ -424,43 +539,149 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </section>
       </div>
 
-      <!-- VIEW 4: SKILL-FIRST PROFILE (PUBLIC/PRIVATE + YOUR GROWTH) -->
+      <!-- VIEW 4: RICH, ATTRACTIVE SKILL-FIRST PROFILE -->
       <div id="view-profile" hidden class="flex flex-col gap-gutter-xl">
-        <section class="bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-xl shadow-sm flex flex-wrap items-center justify-between gap-gutter-lg">
-          <div class="flex items-center gap-gutter-lg">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQDeRut3GeQPoZ0N4LkMhKbYeExIRAwK3slOSlG6QvyAmnSFh4MLN2l4HgnHMKRQaWo8lNjiFnzenJR8yqYvrbbWDCYBzZIdhg5G6-ICFoOezx0-qKYYOiRUZ_SJEMQq-aAOVE3CuYxbBtUABSiM-7bkp5qaeITcKT7VYEpB8zGHs-ODulavCTqzQWfhAdkBx-qFP-JSQ_cU7L3JvXal6ISgWgLUIQ9HtFsYNAcq05fl-XyEybMJMXIw" alt="Ananthu" class="w-20 h-20 rounded-xl object-cover">
-            <div class="flex flex-col gap-gutter-xs">
-              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Ananthu</h2>
-              <span data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">People Operations &amp; CX Specialist · Verified Talent</span>
-              <span data-design-text-token="label-sm" class="text-label-sm text-light-primary">Skills Verified · Experience is just a number</span>
-            </div>
-          </div>
-          <div class="flex items-center gap-gutter-sm">
-            <button id="privacy-toggle-btn" type="button" onclick="toggleProfilePrivacy()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-success-container text-on-success-container">
+        <!-- Profile Hero Card with Cover Banner, Avatar, Bio, Stats & Public/Private Toggle -->
+        <section class="bg-light-surface-bright border border-light-outline-variant rounded-xl overflow-hidden shadow-sm">
+          <!-- Cover Banner -->
+          <div class="h-28 bg-gradient-to-r from-navy via-light-primary to-aqua relative flex items-end justify-end p-gutter-md">
+            <button id="privacy-toggle-btn" type="button" onclick="toggleProfilePrivacy()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container shadow-sm">
               <span class="material-symbols-outlined text-body-md" aria-hidden="true">public</span>
               <span id="privacy-label" data-design-text-token="label-sm" class="text-label-sm">Public Profile</span>
             </button>
           </div>
+
+          <div class="px-gutter-xl pb-gutter-xl flex flex-col gap-gutter-lg">
+            <!-- Avatar + Identity + Actions -->
+            <div class="flex flex-wrap items-end justify-between gap-gutter-md -mt-10 relative z-10">
+              <div class="flex items-end gap-gutter-md">
+                <div class="w-20 h-20 rounded-xl bg-navy text-on-navy border-4 border-light-surface-bright shadow-md overflow-hidden flex items-center justify-center font-headline shrink-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQDeRut3GeQPoZ0N4LkMhKbYeExIRAwK3slOSlG6QvyAmnSFh4MLN2l4HgnHMKRQaWo8lNjiFnzenJR8yqYvrbbWDCYBzZIdhg5G6-ICFoOezx0-qKYYOiRUZ_SJEMQq-aAOVE3CuYxbBtUABSiM-7bkp5qaeITcKT7VYEpB8zGHs-ODulavCTqzQWfhAdkBx-qFP-JSQ_cU7L3JvXal6ISgWgLUIQ9HtFsYNAcq05fl-XyEybMJMXIw" alt="Ananthu" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;;" class="w-full h-full object-cover">
+                  <span style="display:none;" data-design-text-token="headline-md" class="font-headline text-headline-md w-full h-full items-center justify-center">AN</span>
+                </div>
+                <div class="flex flex-col pb-gutter-xs">
+                  <div class="flex items-center gap-gutter-xs">
+                    <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Ananthu</h2>
+                    <span class="material-symbols-outlined text-title-md text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">@ananthu · People Operations &amp; CX Specialist</span>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">Open to Work</span>
+                <button type="button" onclick="setAccountMode(&#39;company&#39;)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Switch to Company ID</button>
+              </div>
+            </div>
+
+            <!-- Bio & Motto -->
+            <p data-design-text-token="body-md" class="text-body-md text-light-on-surface text-pretty">
+              Building high-trust customer experience teams and onboarding playbooks. Experience is just a number—verified through real workshops, live metrics, and peer endorsements.
+            </p>
+
+            <!-- Social + Skill Stats Row -->
+            <div class="grid grid-cols-3 gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+              <div class="flex flex-col">
+                <strong data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">2,480</strong>
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Followers</span>
+              </div>
+              <div class="flex flex-col">
+                <strong data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary tabular-nums">148</strong>
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Skill Endorsements</span>
+              </div>
+              <div class="flex flex-col">
+                <strong data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">18</strong>
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Showcased Projects</span>
+              </div>
+            </div>
+          </div>
         </section>
 
-        <section class="bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
-          <div class="flex items-center justify-between">
+        <!-- Your Growth & Skill Progress -->
+        <section class="bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between gap-gutter-sm">
             <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Your Growth</h3>
             <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">+24% this month</span>
           </div>
+
           <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
-            <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+            <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
               <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary tabular-nums">94%</span>
-              <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Skill Verification Score</p>
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Skill Verification Score</span>
+              <div class="w-full h-2 rounded-full bg-light-surface-dim overflow-hidden">
+                <div class="h-full bg-light-primary rounded-full" style="width: 94%;"></div>
+              </div>
             </div>
-            <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+            <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
               <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">1,280</span>
-              <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Company Profile Views</p>
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Company Profile Views</span>
+              <div class="w-full h-2 rounded-full bg-light-surface-dim overflow-hidden">
+                <div class="h-full bg-aqua rounded-full" style="width: 78%;"></div>
+              </div>
             </div>
-            <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+            <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
               <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">8</span>
-              <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Direct Interview Invites</p>
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Direct Interview Invites</span>
+              <div class="w-full h-2 rounded-full bg-light-surface-dim overflow-hidden">
+                <div class="h-full bg-gold rounded-full" style="width: 65%;"></div>
+              </div>
             </div>
+          </div>
+        </section>
+
+        <!-- Verified Skills & Badges -->
+        <section class="bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Verified Skills</h3>
+            <button type="button" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container text-light-primary text-label-sm">+ Add skill</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface">People Operations</span>
+                <span data-design-text-token="mono-sm" class="text-mono-sm text-light-primary tabular-nums">96%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-dim overflow-hidden">
+                <div class="h-full bg-light-primary rounded-full" style="width: 96%;"></div>
+              </div>
+            </div>
+            <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface">CX Team Coaching</span>
+                <span data-design-text-token="mono-sm" class="text-mono-sm text-light-primary tabular-nums">94%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-dim overflow-hidden">
+                <div class="h-full bg-light-secondary rounded-full" style="width: 94%;"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Instagram-Style Work Showcase Grid -->
+        <section class="bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Work Showcase</h3>
+            <button type="button" class="px-gutter-md py-gutter-xs rounded bg-gold text-on-gold text-label-sm">+ Upload work</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <article class="rounded-lg border border-light-outline-variant overflow-hidden bg-light-surface-container-low">
+              <div class="h-36 bg-light-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCBY00fcImNZOhK-r2JpetdrSk1CpzX3I3Kow3OhTOgCbn2s52_2tuV_pPgzLSR8T7GxJCohjT5XsaEm3wntYsYYHlXa6dwwFXn01EbskFgPS8XWK2ktcEEynSL9G3lj2dA8MCSGSo5qCmHITLgihdg6qO-rlpDlnZY5ywfrwVChtZF5bMmXCb26fIQfke_1i69Rz0v7vtAXXWiY2jF9aZNeoqK3AyzN38glDAvke2BmHMdXaO-bUUxIv-uyQ" alt="CX Retention Dashboard" onerror="this.style.display=&#39;none&#39;" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="text-title-md text-light-on-surface">CX Onboarding Playbook</span>
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Reduced ramp-up time by 40% · 312 likes</span>
+              </div>
+            </article>
+            <article class="rounded-lg border border-light-outline-variant overflow-hidden bg-light-surface-container-low">
+              <div class="h-36 bg-light-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDU5Jlqlr8NkGrxZOwdbqInULmrO9oQ5Fb95REJnNP_CQdNPQy9oqJgHktCpuLq9DJFqprQiUwsSRoddGQ2a7szFozIpUQ6_3YTG_9PPZb8L8CkXxm9c8nXJ57W1ZN0lqGiEKEBl2al-mFyh7CBRRJMK5jLjV3fhDV7duO4q8nBeWykzAJv7JK7prfPl8Z6C-nm4KY5MVlOV8SVHc304WkFe84QRmhOox_dZcRjYqX4lRBhuF2mqGMu56dctZ5ETk0" alt="Team Coaching Workshop Reel" onerror="this.style.display=&#39;none&#39;" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="text-title-md text-light-on-surface">Live Coaching Workshop</span>
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">4.9/5 peer rating · 245 likes</span>
+              </div>
+            </article>
           </div>
         </section>
       </div>
@@ -483,7 +704,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
           <article class="bg-light-surface-bright border border-light-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCxc4TDGyt-PeMxGbDlgkfIxuIARIZnaTTIJKrJeYHAvlfCofg5vfvfXDoEOf5GEm3m15KiYSpyDB0UK-ndk-MjBsmiimVIHuypMbKeNfXfdzlxS_TGzzzVR4sBZY78a1wx08f4P6uUaFsBnTETcIo0MVwTyMcC0D6YSfkttHmG5odn7pFau3lWlyY4ySf34d_WWWOeExiXps-RmcGqxk84NsqZa9cAwgeKETTXUqnffjbGxElMyTHqghLz-1tK" alt="1 Ton Sona Masoori Rice" class="w-full h-48 object-cover">
+            <div class="w-full h-48 bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCxc4TDGyt-PeMxGbDlgkfIxuIARIZnaTTIJKrJeYHAvlfCofg5vfvfXDoEOf5GEm3m15KiYSpyDB0UK-ndk-MjBsmiimVIHuypMbKeNfXfdzlxS_TGzzzVR4sBZY78a1wx08f4P6uUaFsBnTETcIo0MVwTyMcC0D6YSfkttHmG5odn7pFau3lWlyY4ySf34d_WWWOeExiXps-RmcGqxk84NsqZa9cAwgeKETTXUqnffjbGxElMyTHqghLz-1tK" alt="1 Ton Sona Masoori Rice" onerror="this.style.display=&#39;none&#39;" class="w-full h-full object-cover">
+            </div>
             <div class="p-gutter-lg flex flex-col gap-gutter-md">
               <div class="flex items-start justify-between gap-gutter-sm">
                 <div>
@@ -503,7 +726,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </article>
 
           <article class="bg-light-surface-bright border border-light-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC4vLQ6B2X1KwgArKj5GHE0EMNvma8qiQpT1c972uQmajOTMg9M-LxOaHGGIOZwJPbTNnrhQSJwHHHE3EazPPYAAx2vAL7FKshSY9XW0E5ss7nBZ8GoIwhpvflcgG_nj03kajSo-HswyRkSoSDY-DGKBGDQ1dl2azjJhqsScPgayMCx0i1hcXZRPc19mqbNy8oO7iP6naBExakBb4JFnMDysmPm9xtI_lG72SozSNReZv9johjzyKtTtyMXfZc4Gg" alt="500 kg Produce &amp; Spices" class="w-full h-48 object-cover">
+            <div class="w-full h-48 bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC4vLQ6B2X1KwgArKj5GHE0EMNvma8qiQpT1c972uQmajOTMg9M-LxOaHGGIOZwJPbTNnrhQSJwHHHE3EazPPYAAx2vAL7FKshSY9XW0E5ss7nBZ8GoIwhpvflcgG_nj03kajSo-HswyRkSoSDY-DGKBGDQ1dl2azjJhqsScPgayMCx0i1hcXZRPc19mqbNy8oO7iP6naBExakBb4JFnMDysmPm9xtI_lG72SozSNReZv9johjzyKtTtyMXfZc4Gg" alt="500 kg Produce &amp; Spices" onerror="this.style.display=&#39;none&#39;" class="w-full h-full object-cover">
+            </div>
             <div class="p-gutter-lg flex flex-col gap-gutter-md">
               <div class="flex items-start justify-between gap-gutter-sm">
                 <div>
@@ -526,28 +751,37 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     </main>
 
-    <!-- Desktop Right Rail -->
+    <!-- Desktop Right Rail (Adapts to Personal vs Company mode) -->
     <aside class="hidden lg:flex sticky top-gutter-xl bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex-col gap-gutter-lg">
-      <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">All-in-One Summary</h3>
-      <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
-        <span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface">Skill-First Priority</span>
-        <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Talent &amp; Hiring stay first; Marketplace has its own separate buyer-farmer messaging.</span>
+      <div id="rail-personal" class="flex flex-col gap-gutter-md">
+        <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">Personal Growth</h3>
+        <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="text-label-lg text-light-primary tabular-nums">94% Skill Score</span>
+          <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">You are in the top 6% of verified CX &amp; People Ops talent.</span>
+        </div>
+        <button type="button" onclick="switchView(&#39;profile&#39;)" class="w-full py-gutter-sm rounded bg-navy text-on-navy text-label-lg">View Full Profile</button>
+        <button type="button" onclick="setAccountMode(&#39;company&#39;)" class="w-full py-gutter-sm rounded bg-light-surface-container text-light-primary text-label-lg">Switch to Company Mode</button>
       </div>
-      <div class="flex flex-col gap-gutter-xs">
-        <button type="button" onclick="switchView(&#39;company&#39;)" class="w-full py-gutter-sm rounded bg-navy text-on-navy text-label-lg">Open Company Hiring</button>
-        <button type="button" onclick="switchView(&#39;market&#39;)" class="w-full py-gutter-sm rounded bg-light-surface-container text-light-primary text-label-lg">Open Marketplace</button>
+
+      <div id="rail-company" hidden class="flex flex-col gap-gutter-md">
+        <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">Company Pipeline</h3>
+        <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="text-label-lg text-light-primary tabular-nums">420+ Skill Matches</span>
+          <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">18 candidates shortlisted across all trades and tech roles.</span>
+        </div>
+        <button type="button" onclick="setAccountMode(&#39;personal&#39;)" class="w-full py-gutter-sm rounded bg-light-surface-container text-light-primary text-label-lg">Back to Personal Mode</button>
       </div>
     </aside>
 
-    <!-- Mobile Bottom Navigation -->
-    <nav aria-label="Mobile navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-20 bg-light-surface-bright border-t border-light-outline-variant px-gutter-sm py-gutter-sm grid grid-cols-5 items-center">
+    <!-- Mobile Bottom Navigation (Personal mode: Home, Jobs, Chat, Profile, Market) -->
+    <nav id="mob-nav-personal" aria-label="Personal mobile navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-20 bg-light-surface-bright border-t border-light-outline-variant px-gutter-sm py-gutter-sm grid grid-cols-5 items-center">
       <button type="button" onclick="switchView(&#39;home&#39;)" class="flex flex-col items-center gap-gutter-xs text-light-primary">
         <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
         <span data-design-text-token="label-sm" class="text-label-sm">Home</span>
       </button>
-      <button type="button" onclick="switchView(&#39;company&#39;)" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant">
+      <button type="button" onclick="switchView(&#39;jobs&#39;)" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant">
         <span class="material-symbols-outlined text-title-md" aria-hidden="true">work</span>
-        <span data-design-text-token="label-sm" class="text-label-sm">Hire</span>
+        <span data-design-text-token="label-sm" class="text-label-sm">Jobs</span>
       </button>
       <button type="button" onclick="switchView(&#39;messages&#39;)" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant">
         <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat_bubble</span>
@@ -556,6 +790,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <button type="button" onclick="switchView(&#39;profile&#39;)" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant">
         <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
         <span data-design-text-token="label-sm" class="text-label-sm">Profile</span>
+      </button>
+      <button type="button" onclick="switchView(&#39;market&#39;)" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+        <span data-design-text-token="label-sm" class="text-label-sm">Market</span>
+      </button>
+    </nav>
+
+    <!-- Mobile Bottom Navigation (Company mode: Hire, Inbox, Market) -->
+    <nav id="mob-nav-company" hidden aria-label="Company mobile navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-20 bg-light-surface-bright border-t border-light-outline-variant px-gutter-sm py-gutter-sm grid grid-cols-3 items-center">
+      <button type="button" onclick="switchView(&#39;company&#39;)" class="flex flex-col items-center gap-gutter-xs text-light-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_search</span>
+        <span data-design-text-token="label-sm" class="text-label-sm">Hire Talent</span>
+      </button>
+      <button type="button" onclick="switchView(&#39;messages&#39;)" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat_bubble</span>
+        <span data-design-text-token="label-sm" class="text-label-sm">Hiring Chat</span>
       </button>
       <button type="button" onclick="switchView(&#39;market&#39;)" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant">
         <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
@@ -584,17 +834,58 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <script>
-    const views = ['home', 'company', 'messages', 'profile', 'market'];
+    const allViews = ['home', 'jobs', 'company', 'messages', 'profile', 'market'];
+    let currentAccountMode = 'personal';
+
     function switchView(name) {
-      views.forEach(v => {
-        document.getElementById('view-' + v).hidden = (v !== name);
-        const navBtn = document.getElementById('nav-' + v);
-        if (navBtn) {
-          navBtn.className = (v === name)
-            ? 'flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded bg-light-surface-container text-light-primary text-left'
-            : 'flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface text-left';
-        }
+      allViews.forEach(v => {
+        const el = document.getElementById('view-' + v);
+        if (el) el.hidden = (v !== name);
       });
+
+      const activeClass = 'flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded bg-light-surface-container text-light-primary text-left';
+      const inactiveClass = 'flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface text-left';
+
+      ['home', 'jobs', 'messages', 'profile', 'market'].forEach(v => {
+        const btn = document.getElementById('nav-' + v);
+        if (btn) btn.className = (v === name) ? activeClass : inactiveClass;
+      });
+      ['company', 'messages', 'market'].forEach(v => {
+        const btn = document.getElementById('cnav-' + v);
+        if (btn) btn.className = (v === name) ? activeClass : inactiveClass;
+      });
+    }
+
+    function setAccountMode(mode) {
+      currentAccountMode = mode;
+      const isCompany = (mode === 'company');
+
+      // Update Desktop & Mobile Switcher Buttons
+      const activePill = 'py-gutter-xs rounded-sm bg-light-surface-bright text-light-primary shadow-sm';
+      const inactivePill = 'py-gutter-xs rounded-sm bg-transparent text-light-on-surface-variant';
+      document.getElementById('desk-mode-personal').className = isCompany ? inactivePill : activePill;
+      document.getElementById('desk-mode-company').className = isCompany ? activePill : inactivePill;
+
+      const mobActive = 'px-gutter-md py-gutter-xs rounded-full bg-light-surface-bright text-light-primary shadow-sm';
+      const mobInactive = 'px-gutter-md py-gutter-xs rounded-full bg-transparent text-light-on-surface-variant';
+      document.getElementById('mob-mode-personal').className = isCompany ? mobInactive : mobActive;
+      document.getElementById('mob-mode-company').className = isCompany ? mobActive : mobInactive;
+
+      // Update Identity Labels
+      document.getElementById('desk-account-sub').textContent = isCompany ? 'COMPANY WORKSPACE' : 'PERSONAL ACCOUNT';
+      document.getElementById('desk-mode-badge').textContent = isCompany ? 'Company' : 'Personal';
+      document.getElementById('mob-account-id').textContent = isCompany ? '@ananthu · Company' : '@ananthu · Personal';
+
+      // Strictly hide Company features in Personal mode, and vice versa
+      document.getElementById('desk-nav-personal').hidden = isCompany;
+      document.getElementById('desk-nav-company').hidden = !isCompany;
+      document.getElementById('mob-nav-personal').hidden = isCompany;
+      document.getElementById('mob-nav-company').hidden = !isCompany;
+      document.getElementById('rail-personal').hidden = isCompany;
+      document.getElementById('rail-company').hidden = !isCompany;
+
+      // Route to default screen for the selected account mode
+      switchView(isCompany ? 'company' : 'home');
     }
 
     let isPublic = true;
@@ -604,8 +895,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const lbl = document.getElementById('privacy-label');
       lbl.textContent = isPublic ? 'Public Profile' : 'Private Profile';
       btn.className = isPublic
-        ? 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-success-container text-on-success-container'
-        : 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-warning-container text-on-warning-container';
+        ? 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container shadow-sm'
+        : 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-warning-container text-on-warning-container shadow-sm';
     }
 
     function openMarketMessage(title, sub) {
