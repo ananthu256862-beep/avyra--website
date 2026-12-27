@@ -1,7 +1,9 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AVYRA — All-in-One Skill-First Platform</title>
+  <meta name="description" content="AVYRA — Experience is Just a Number. Your Skills Matter. Skill-first profiles, company talent comparison, and direct marketplace.">
+  <meta name="theme-color" content="#0B1B3B">
+  <title>AVYRA — Skill-First Talent, Company &amp; Marketplace Platform</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -152,6 +154,7 @@ globalThis.tailwind.config = {
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
@@ -180,8 +183,82 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <span id="app-toast-text" data-design-text-token="label-lg" class="text-label-lg">Updated</span>
   </div>
 
+  <!-- Instagram-Style Full-Screen Login Gate (Shown when logged out) -->
+  <section id="auth-screen" hidden aria-label="Sign in to AVYRA" class="min-h-[1024px] bg-light-surface flex items-center justify-center p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="w-full max-w-md flex flex-col gap-gutter-md">
+      <!-- Main Login Card -->
+      <div class="bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+        <div class="flex flex-col items-center text-center gap-gutter-xs">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-navy to-light-primary-container text-on-navy flex items-center justify-center font-headline shadow-sm">
+            <span data-design-text-token="title-md" class="text-title-md">AV</span>
+          </div>
+          <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tracking-tight mt-gutter-xs">AVYRA</h1>
+          <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Experience is Just a Number. Your Skills Matter.</p>
+        </div>
+
+        <!-- Saved Account Quick Continue (Instagram-style) -->
+        <div id="auth-saved-card" class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <div class="w-10 h-10 rounded-full bg-navy text-on-navy flex items-center justify-center font-headline shrink-0">
+                <span id="auth-saved-initials" data-design-text-token="label-lg" class="text-label-lg">AN</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span id="auth-saved-handle" data-design-text-token="label-lg" class="text-label-lg text-light-on-surface truncate">@ananthu</span>
+                <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">Personal &amp; Company</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button type="button" onclick="continueSavedAccount()" class="px-gutter-md py-gutter-xs rounded-lg bg-light-primary-container text-light-on-primary-container text-label-sm">Log in</button>
+              <button type="button" onclick="removeSavedAccount()" aria-label="Remove saved account" class="px-gutter-sm py-gutter-xs rounded-lg bg-light-surface-bright border border-light-outline-variant text-light-on-surface-variant text-label-sm">Remove</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Standard Login Form -->
+        <form onsubmit="submitAuthLogin(event)" class="flex flex-col gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="auth-username" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Handle, Email, or Company ID</label>
+            <input id="auth-username" type="text" placeholder="e.g. @ananthu or northstar_hr" autocomplete="username" class="w-full p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="auth-password" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Password</label>
+            <div class="relative flex items-center">
+              <input id="auth-password" type="password" placeholder="Enter password" autocomplete="current-password" class="w-full p-gutter-sm pr-16 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface">
+              <button id="auth-pw-toggle" type="button" onclick="toggleAuthPassword()" class="absolute right-3 text-label-sm text-light-primary">Show</button>
+            </div>
+          </div>
+          <label class="inline-flex items-center gap-gutter-xs text-body-sm text-light-on-surface-variant cursor-pointer">
+            <input id="auth-remember-chk" type="checkbox" checked class="rounded border-light-outline-variant text-light-primary">
+            <span data-design-text-token="body-sm">Remember this device</span>
+          </label>
+          <button type="submit" class="w-full py-gutter-sm mt-gutter-xs rounded-lg bg-navy text-on-navy text-label-lg">Log In</button>
+        </form>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="flex-1 h-px bg-light-outline-variant"></div>
+          <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">OR SWITCH ACCOUNT</span>
+          <div class="flex-1 h-px bg-light-outline-variant"></div>
+        </div>
+
+        <!-- Quick Account Pills -->
+        <div class="flex flex-wrap justify-center gap-gutter-xs">
+          <button type="button" onclick="quickSignIn(&#39;@ananthu&#39;, &#39;personal&#39;)" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-primary text-label-sm">@ananthu</button>
+          <button type="button" onclick="quickSignIn(&#39;@northstar_hr&#39;, &#39;company&#39;)" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-primary text-label-sm">@northstar_hr</button>
+          <button type="button" onclick="quickSignIn(&#39;@greenvalley_coop&#39;, &#39;company&#39;)" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-primary text-label-sm">@greenvalley_coop</button>
+        </div>
+      </div>
+
+      <!-- Sign Up Card -->
+      <div class="bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-md shadow-sm flex items-center justify-center gap-gutter-xs">
+        <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Don&#39;t have a profile?</span>
+        <button type="button" onclick="openProfileSetupModal()" class="text-label-lg text-light-primary">Create New Profile</button>
+      </div>
+    </div>
+  </section>
+
   <!-- Mobile Top Header with Personal / Company Account Switcher -->
-  <header class="lg:hidden sticky top-0 z-20 bg-light-surface-bright border-b border-light-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-xs">
+  <header id="mobile-top-header" class="lg:hidden sticky top-0 z-20 bg-light-surface-bright border-b border-light-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-xs">
     <button type="button" onclick="switchView(currentAccountMode === &#39;company&#39; ? &#39;company&#39; : &#39;home&#39;)" class="flex items-center gap-gutter-xs min-w-0 flex-1 overflow-hidden">
       <div class="w-9 h-9 rounded bg-gradient-to-br from-navy to-light-primary-container text-on-navy flex items-center justify-center font-headline shrink-0">
         <span data-design-text-token="label-lg" class="text-label-lg">AV</span>
@@ -207,7 +284,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </header>
 
-  <div class="min-h-[1024px] max-w-[1440px] mx-auto p-gutter-lg lg:p-gutter-xl pb-24 lg:pb-gutter-xl grid grid-cols-1 lg:grid-cols-[250px_minmax(0,1fr)_280px] gap-gutter-xl items-start" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div id="app-shell" class="min-h-[1024px] max-w-[1440px] mx-auto p-gutter-lg lg:p-gutter-xl pb-24 lg:pb-gutter-xl grid grid-cols-1 lg:grid-cols-[250px_minmax(0,1fr)_280px] gap-gutter-xl items-start" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
     <!-- Desktop Left Navigation Sidebar -->
     <aside class="hidden lg:flex min-h-[calc(1024px-48px)] sticky top-gutter-xl bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg flex-col justify-between gap-gutter-xl shadow-sm" data-stitch-vh="min-h-[calc(1024px-48px)]===min-h-[calc(100vh-48px)]">
@@ -400,7 +477,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <article class="bg-light-surface-bright border border-light-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col justify-between">
             <div class="w-full h-48 bg-light-surface-container relative overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCt3xB2T-Utg8OT6NyECjkHRSJoBM2SjZO7J1eYqxlljR94BzjWy96yiIfEvjDaPzf9RocEHwIwKHn8KoGnYfN9Q3Z-SVqiYb64u3b0TNIQJsWycZqXdHu59340oB3sgeFFcpgJKFtwnBcickFZZBE9V0zPXgw_mMIdJBm6JxM3wxh_hRJt12Benpes1NT_4pkJ0eleMOee7HvKxvcJKyu-Z3-rzFNuFfep2RhqQ1RWW0NnRMWAzJQDOTL5VAWzrSMb" alt="Commercial Copper Manifold &amp; Solar Install" onerror="this.style.display=&#39;none&#39;" class="w-full h-full object-cover">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrClAMJRejiJT5MyZ1ffiUcyrcd2UXlO3LixGB3gOoxOPLrUP5jvqUiixUss9NvRVYlUjuOz0RHoI3lWAD0eNyx5lAm61HZdp6HfB4IL486vXPhUgoRLFKT_uAOjV1pQp5Lwhd4hySjXJMKvriXt-I7YGHdc3_eETXV6PJDs-P3yImG_NnQYvlbNo898el0KGfhwTGYUJRoomdAFivF7j9MY0ktqyauGe5Vsq8FrNM7Ogyu_693FY0waL8NGEapKOIkh" alt="Commercial Copper Manifold &amp; Solar Install" onerror="this.style.display=&#39;none&#39;" class="w-full h-full object-cover">
             </div>
             <div class="p-gutter-lg flex flex-col gap-gutter-md">
               <div class="flex items-center justify-between gap-gutter-sm">
@@ -2279,96 +2356,113 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </div>
 
-    <!-- 7. Profile Creation Setup Modal -->
-    <div id="profile-setup-modal" hidden class="fixed inset-0 z-30 bg-navy/60 flex items-center justify-center p-gutter-md">
-      <div class="w-full max-w-lg max-h-[921px] overflow-y-auto bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-lg flex flex-col gap-gutter-md" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
-        <div class="flex items-center justify-between">
-          <div>
-            <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">Profile Creation Setup</h3>
-            <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Set up your Personal, Company, or dual profile in one step</span>
-          </div>
-          <button type="button" onclick="document.getElementById(&#39;profile-setup-modal&#39;).hidden = true" aria-label="Close modal" class="p-gutter-xs rounded text-light-on-surface-variant">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
-          </button>
-        </div>
+  </div><!-- /#app-shell -->
 
-        <!-- Step 1: Profile Type -->
-        <div class="flex flex-col gap-gutter-xs">
-          <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">1. Choose Profile Type</span>
-          <div class="grid grid-cols-3 gap-gutter-xs">
-            <button id="setup-type-both" type="button" onclick="selectSetupType(&#39;both&#39;)" class="px-gutter-sm py-gutter-sm rounded-lg bg-light-primary-container text-light-on-primary-container text-label-sm">Both Profiles</button>
-            <button id="setup-type-personal" type="button" onclick="selectSetupType(&#39;personal&#39;)" class="px-gutter-sm py-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant text-light-on-surface text-label-sm">Personal</button>
-            <button id="setup-type-company" type="button" onclick="selectSetupType(&#39;company&#39;)" class="px-gutter-sm py-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant text-light-on-surface text-label-sm">Company</button>
-          </div>
+  <!-- 7. Profile Creation Setup Modal -->
+  <div id="profile-setup-modal" hidden class="fixed inset-0 z-30 bg-navy/60 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-lg max-h-[921px] overflow-y-auto bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-lg flex flex-col gap-gutter-md" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">Profile Creation Setup</h3>
+          <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Set up your Personal, Company, or dual profile in one step</span>
         </div>
-
-        <!-- Step 2: Identity & Work -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
-          <div class="flex flex-col gap-gutter-xs">
-            <label for="setup-display-name" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Full Name / Company Name</label>
-            <input id="setup-display-name" type="text" placeholder="e.g. Ananthu or Northstar" class="w-full p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm">
-          </div>
-          <div class="flex flex-col gap-gutter-xs">
-            <label for="setup-handle" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Profile Handle / ID</label>
-            <input id="setup-handle" type="text" placeholder="e.g. @ananthu" class="w-full p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm font-mono">
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
-          <div class="flex flex-col gap-gutter-xs">
-            <label for="setup-sector" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Primary Work Sector</label>
-            <select id="setup-sector" class="w-full p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface">
-              <option value="Software, Data, AI &amp; Ops">Software, Data, AI &amp; Ops</option>
-              <option value="Farming, Agriculture &amp; Forestry">Farming, Agriculture &amp; Forestry</option>
-              <option value="Construction, Plumbing &amp; Trades">Construction, Plumbing &amp; Trades</option>
-              <option value="Transport, Driving &amp; Logistics">Transport, Driving &amp; Logistics</option>
-              <option value="Healthcare, Nursing &amp; Medical">Healthcare, Nursing &amp; Medical</option>
-              <option value="Education, Teaching &amp; Coaching">Education, Teaching &amp; Coaching</option>
-              <option value="Hospitality, Culinary &amp; Tourism">Hospitality, Culinary &amp; Tourism</option>
-              <option value="Manufacturing, Mechanics &amp; Engineering">Manufacturing, Mechanics &amp; Engineering</option>
-              <option value="Retail, Tailoring &amp; Personal Care">Retail, Tailoring &amp; Personal Care</option>
-              <option value="Business, Finance &amp; Legal">Business, Finance &amp; Legal</option>
-              <option value="Media, Arts, Music &amp; Sports">Media, Arts, Music &amp; Sports</option>
-              <option value="Security, Cleaning &amp; Public Services">Security, Cleaning &amp; Public Services</option>
-            </select>
-          </div>
-          <div class="flex flex-col gap-gutter-xs">
-            <label for="setup-headline" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Role / Headline</label>
-            <input id="setup-headline" type="text" placeholder="e.g. People Operations &amp; CX Specialist" class="w-full p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm">
-          </div>
-        </div>
-
-        <div class="flex flex-col gap-gutter-xs">
-          <label for="setup-bio" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Skill-First Bio</label>
-          <textarea id="setup-bio" rows="2" placeholder="Describe what you build, lead, or specialize in..." class="w-full p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm"></textarea>
-        </div>
-
-        <!-- Step 3: Core Skills & Visibility -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
-          <div class="flex flex-col gap-gutter-xs">
-            <label for="setup-skills" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Top Skills (comma separated)</label>
-            <input id="setup-skills" type="text" placeholder="e.g. People Ops, Onboarding, Coaching" class="w-full p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm">
-          </div>
-          <div class="flex flex-col gap-gutter-xs">
-            <label for="setup-visibility" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Profile Privacy</label>
-            <select id="setup-visibility" class="w-full p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface">
-              <option value="public">Public Profile (Discoverable)</option>
-              <option value="private">Private (Invite Only)</option>
-            </select>
-          </div>
-        </div>
-
-        <button type="button" onclick="submitProfileSetup()" class="w-full py-gutter-md rounded bg-gold text-on-gold text-label-lg">Save &amp; Launch Profile</button>
+        <button type="button" onclick="document.getElementById(&#39;profile-setup-modal&#39;).hidden = true" aria-label="Close modal" class="p-gutter-xs rounded text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
       </div>
-    </div>
 
+      <!-- Step 1: Profile Type -->
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">1. Choose Profile Type</span>
+        <div class="grid grid-cols-3 gap-gutter-xs">
+          <button id="setup-type-both" type="button" onclick="selectSetupType(&#39;both&#39;)" class="px-gutter-sm py-gutter-sm rounded-lg bg-light-primary-container text-light-on-primary-container text-label-sm">Both Profiles</button>
+          <button id="setup-type-personal" type="button" onclick="selectSetupType(&#39;personal&#39;)" class="px-gutter-sm py-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant text-light-on-surface text-label-sm">Personal</button>
+          <button id="setup-type-company" type="button" onclick="selectSetupType(&#39;company&#39;)" class="px-gutter-sm py-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant text-light-on-surface text-label-sm">Company</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Identity & Work -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="setup-display-name" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Full Name / Company Name</label>
+          <input id="setup-display-name" type="text" placeholder="e.g. Ananthu or Northstar" class="w-full p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="setup-handle" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Profile Handle / ID</label>
+          <input id="setup-handle" type="text" placeholder="e.g. @ananthu" class="w-full p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm font-mono">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="setup-sector" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Primary Work Sector</label>
+          <select id="setup-sector" class="w-full p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface">
+            <option value="Software, Data, AI &amp; Ops">Software, Data, AI &amp; Ops</option>
+            <option value="Farming, Agriculture &amp; Forestry">Farming, Agriculture &amp; Forestry</option>
+            <option value="Construction, Plumbing &amp; Trades">Construction, Plumbing &amp; Trades</option>
+            <option value="Transport, Driving &amp; Logistics">Transport, Driving &amp; Logistics</option>
+            <option value="Healthcare, Nursing &amp; Medical">Healthcare, Nursing &amp; Medical</option>
+            <option value="Education, Teaching &amp; Coaching">Education, Teaching &amp; Coaching</option>
+            <option value="Hospitality, Culinary &amp; Tourism">Hospitality, Culinary &amp; Tourism</option>
+            <option value="Manufacturing, Mechanics &amp; Engineering">Manufacturing, Mechanics &amp; Engineering</option>
+            <option value="Retail, Tailoring &amp; Personal Care">Retail, Tailoring &amp; Personal Care</option>
+            <option value="Business, Finance &amp; Legal">Business, Finance &amp; Legal</option>
+            <option value="Media, Arts, Music &amp; Sports">Media, Arts, Music &amp; Sports</option>
+            <option value="Security, Cleaning &amp; Public Services">Security, Cleaning &amp; Public Services</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="setup-headline" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Role / Headline</label>
+          <input id="setup-headline" type="text" placeholder="e.g. People Operations &amp; CX Specialist" class="w-full p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm">
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="setup-bio" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Skill-First Bio</label>
+        <textarea id="setup-bio" rows="2" placeholder="Describe what you build, lead, or specialize in..." class="w-full p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm"></textarea>
+      </div>
+
+      <!-- Step 3: Core Skills & Visibility -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="setup-skills" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Top Skills (comma separated)</label>
+          <input id="setup-skills" type="text" placeholder="e.g. People Ops, Onboarding, Coaching" class="w-full p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="setup-visibility" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Profile Privacy</label>
+          <select id="setup-visibility" class="w-full p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface">
+            <option value="public">Public Profile (Discoverable)</option>
+            <option value="private">Private (Invite Only)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="setup-email" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Email (for Cloud Login)</label>
+          <input id="setup-email" type="email" placeholder="you@email.com" autocomplete="email" class="w-full p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="setup-password" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Account Password (min 6 chars)</label>
+          <input id="setup-password" type="password" placeholder="Create a password" autocomplete="new-password" class="w-full p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm">
+        </div>
+      </div>
+
+      <button type="button" onclick="submitProfileSetup()" class="w-full py-gutter-md rounded bg-gold text-on-gold text-label-lg">Save &amp; Launch Profile</button>
+    </div>
   </div>
 
   <script>
+    const SUPABASE_URL = 'https://baxfwejejqvfisgewsfj.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_7pA4CFPly4P3a5XYEiyKAQ_HC3qIMrz';
+    const supabaseClient = (typeof window !== 'undefined' && window.supabase && typeof window.supabase.createClient === 'function')
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+      : null;
+
     const DB_KEY = 'avyra_db_v1';
     function defaultDB() {
       return {
-        account: { currentAccountMode: 'personal', isCompanyOnlyLogin: false, activeHandle: '@ananthu', isLoggedIn: true },
+        account: { currentAccountMode: 'personal', isCompanyOnlyLogin: false, activeHandle: '@ananthu', isLoggedIn: false, remembered: true },
         profile: {
           isPublic: true,
           visibility: 'public',
@@ -2428,6 +2522,65 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         } catch (e2) {}
       }
       if (typeof updateStorageMeter === 'function') updateStorageMeter();
+      scheduleCloudSync();
+    }
+
+    let cloudSyncTimer = null;
+    function scheduleCloudSync() {
+      if (!supabaseClient || !isLoggedIn) return;
+      clearTimeout(cloudSyncTimer);
+      cloudSyncTimer = setTimeout(() => { syncCloudProfile(); }, 600);
+    }
+
+    async function syncCloudProfile() {
+      if (!supabaseClient || !isLoggedIn) return;
+      try {
+        const { data } = await supabaseClient.auth.getUser();
+        const user = data && data.user;
+        if (!user) return;
+        const id = (avyraDB.profile && avyraDB.profile.identity) || {};
+        await supabaseClient.from('avyra_profiles').upsert({
+          user_id: user.id,
+          handle: activeHandle || id.handle || '@ananthu',
+          name: id.name || (activeHandle || '@ananthu').replace(/^@+/, ''),
+          profile_type: id.profileType || currentAccountMode || 'personal',
+          sector: id.sector || '',
+          headline: id.headline || '',
+          bio: id.bio || '',
+          skills: (avyraDB.profile && avyraDB.profile.skills) || [],
+          is_public: !(avyraDB.profile && avyraDB.profile.isPublic === false),
+          state_json: avyraDB,
+          updated_at: new Date().toISOString()
+        }, { onConflict: 'user_id' });
+      } catch (e) {}
+    }
+
+    async function loadCloudProfile(userId) {
+      if (!supabaseClient || !userId) return false;
+      try {
+        const { data, error } = await supabaseClient
+          .from('avyra_profiles')
+          .select('state_json')
+          .eq('user_id', userId)
+          .maybeSingle();
+        if (!error && data && data.state_json) {
+          const base = defaultDB();
+          const parsed = data.state_json;
+          const profile = Object.assign(base.profile, parsed.profile || {});
+          profile.privacyPrefs = Object.assign(base.profile.privacyPrefs, (parsed.profile && parsed.profile.privacyPrefs) || {});
+          avyraDB = {
+            account: Object.assign(base.account, parsed.account || {}, { isLoggedIn: true }),
+            profile,
+            jobs: Object.assign(base.jobs, parsed.jobs || {}),
+            messages: Object.assign(base.messages, parsed.messages || {}),
+            aiHistory: Array.isArray(parsed.aiHistory) ? parsed.aiHistory : [],
+            theme: parsed.theme === 'dark' ? 'dark' : 'light'
+          };
+          saveDB();
+          return true;
+        }
+      } catch (e) {}
+      return false;
     }
 
     function resetDB() {
@@ -2487,6 +2640,133 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('login-modal').hidden = false;
     }
 
+    function syncAuthGate() {
+      const authScreen = document.getElementById('auth-screen');
+      const mobHeader = document.getElementById('mobile-top-header');
+      const appShell = document.getElementById('app-shell');
+      const savedCard = document.getElementById('auth-saved-card');
+      const savedHandleEl = document.getElementById('auth-saved-handle');
+      const savedInitEl = document.getElementById('auth-saved-initials');
+
+      const remembered = !(avyraDB.account && avyraDB.account.remembered === false);
+      const handle = activeHandle || (avyraDB.account && avyraDB.account.activeHandle) || '@ananthu';
+      if (savedCard) savedCard.hidden = !remembered;
+      if (savedHandleEl) savedHandleEl.textContent = handle;
+      if (savedInitEl) {
+        const clean = handle.replace(/^@+/, '');
+        savedInitEl.textContent = (clean.slice(0, 2) || 'AV').toUpperCase();
+      }
+
+      if (authScreen) authScreen.hidden = isLoggedIn;
+      if (mobHeader) mobHeader.hidden = !isLoggedIn;
+      if (appShell) appShell.hidden = !isLoggedIn;
+    }
+
+    function removeSavedAccount() {
+      if (!avyraDB.account) avyraDB.account = {};
+      avyraDB.account.remembered = false;
+      saveDB();
+      const savedCard = document.getElementById('auth-saved-card');
+      if (savedCard) savedCard.hidden = true;
+      showToast('Saved account removed from this device.');
+    }
+
+    function hashPasswordSync(pw) {
+      let h = 2166136261;
+      for (let i = 0; i < pw.length; i++) {
+        h ^= pw.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return 'h_' + (h >>> 0).toString(16) + '_' + pw.length;
+    }
+
+    function toggleAuthPassword() {
+      const pw = document.getElementById('auth-password');
+      const btn = document.getElementById('auth-pw-toggle');
+      if (!pw) return;
+      const show = (pw.type === 'password');
+      pw.type = show ? 'text' : 'password';
+      if (btn) btn.textContent = show ? 'Hide' : 'Show';
+    }
+
+    function promptPasswordForHandle(handle) {
+      const userEl = document.getElementById('auth-username');
+      const passEl = document.getElementById('auth-password');
+      if (userEl) userEl.value = handle;
+      if (passEl) {
+        passEl.value = '';
+        passEl.focus();
+      }
+      showToast('Enter password for ' + handle + ' to unlock your data.');
+    }
+
+    function continueSavedAccount() {
+      const handle = activeHandle || '@ananthu';
+      const creds = (avyraDB.account && avyraDB.account.credentials) || {};
+      if (creds[handle]) {
+        promptPasswordForHandle(handle);
+        return;
+      }
+      const isComp = handle !== '@ananthu' && /hr|coop|eng|log|labs|company/i.test(handle);
+      quickSignIn(handle, isComp ? 'company' : 'personal', true);
+    }
+
+    function quickSignIn(handle, mode, rememberOverride, verified) {
+      const norm = handle.startsWith('@') ? handle : ('@' + handle);
+      const creds = (avyraDB.account && avyraDB.account.credentials) || {};
+      if (!verified && creds[norm]) {
+        promptPasswordForHandle(norm);
+        return;
+      }
+      isLoggedIn = true;
+      isCompanyOnlyLogin = false;
+      activeHandle = norm;
+      const targetMode = (mode === 'company') ? 'company' : 'personal';
+      const remChk = document.getElementById('auth-remember-chk');
+      const remembered = typeof rememberOverride === 'boolean' ? rememberOverride : (remChk ? remChk.checked : true);
+      avyraDB.account = Object.assign({}, avyraDB.account || {}, {
+        currentAccountMode: targetMode,
+        isCompanyOnlyLogin: false,
+        activeHandle,
+        isLoggedIn: true,
+        remembered,
+        credentials: creds
+      });
+      saveDB();
+      syncAuthGate();
+      updateAuthUI();
+      setAccountMode(targetMode, true);
+      showToast('Logged in as ' + activeHandle);
+    }
+
+    function submitAuthLogin(e) {
+      if (e) e.preventDefault();
+      const userEl = document.getElementById('auth-username');
+      const passEl = document.getElementById('auth-password');
+      const remChk = document.getElementById('auth-remember-chk');
+      const rawUser = (userEl && userEl.value || '').trim().replace(/^@+/, '');
+      const rawPass = (passEl && passEl.value || '').trim();
+      if (!rawUser) {
+        showToast('Enter your handle, email, or company ID.');
+        return;
+      }
+      if (!rawPass) {
+        showToast('Enter your password to log in.');
+        return;
+      }
+      const normalized = '@' + rawUser.toLowerCase().replace(/\s+/g, '_');
+      const creds = (avyraDB.account && avyraDB.account.credentials) || {};
+      if (creds[normalized] && creds[normalized] !== hashPasswordSync(rawPass)) {
+        if (passEl) passEl.value = '';
+        showToast('Incorrect password for ' + normalized + '. Access denied.');
+        return;
+      }
+      const isComp = normalized !== '@ananthu' && /hr|coop|eng|log|labs|corp|inc|ltd/i.test(normalized);
+      const remember = remChk ? remChk.checked : true;
+      if (passEl) passEl.value = '';
+      quickSignIn(normalized, isComp ? 'company' : 'personal', remember, true);
+    }
+
     function updateAuthUI() {
       const mobLbl = document.getElementById('mob-auth-label');
       const deskBtn = document.getElementById('desk-auth-btn');
@@ -2505,9 +2785,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       isLoggedIn = false;
       avyraDB.account = { currentAccountMode, isCompanyOnlyLogin: false, activeHandle, isLoggedIn: false };
       saveDB();
-      updateAuthUI();
+      const passEl = document.getElementById('auth-password');
+      if (passEl) passEl.value = '';
       document.getElementById('login-modal').hidden = true;
-      showToast('Signed out. Tap Login anytime to sign back in.');
+      updateAuthUI();
+      syncAuthGate();
+      showToast('Logged out. Sign in to view your profile and data.');
     }
 
     function formatFileSize(bytes) {
@@ -3289,24 +3572,38 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     let pendingWorkFiles = [];
+    let pendingWorkPromise = null;
     async function handleWorkFileSelect(input) {
       const preview = document.getElementById('new-work-file-preview');
       preview.innerHTML = '';
       if (!input.files || !input.files.length) {
         pendingWorkFiles = [];
+        pendingWorkPromise = null;
         return;
       }
-      pendingWorkFiles = await readFilesForDB(input.files);
+      pendingWorkPromise = readFilesForDB(input.files);
+      pendingWorkFiles = await pendingWorkPromise;
+      pendingWorkPromise = null;
       pendingWorkFiles.forEach(f => {
         const pill = document.createElement('div');
         pill.className = 'px-gutter-sm py-gutter-xs rounded bg-light-surface-container border border-light-outline-variant flex items-center justify-between gap-gutter-sm text-body-sm text-light-on-surface';
+        const left = document.createElement('div');
+        left.className = 'flex items-center gap-gutter-sm min-w-0';
+        if (f.dataUrl && ((f.type && f.type.startsWith('image/')) || f.dataUrl.startsWith('data:image/'))) {
+          const thumb = document.createElement('img');
+          thumb.src = f.dataUrl;
+          thumb.alt = f.name;
+          thumb.className = 'w-10 h-10 rounded object-cover shrink-0';
+          left.appendChild(thumb);
+        }
         const nameSpan = document.createElement('span');
         nameSpan.className = 'truncate';
         nameSpan.textContent = f.name;
+        left.appendChild(nameSpan);
         const sizeSpan = document.createElement('span');
         sizeSpan.className = 'text-label-sm text-light-on-surface-variant shrink-0 tabular-nums';
         sizeSpan.textContent = formatFileSize(f.size);
-        pill.appendChild(nameSpan);
+        pill.appendChild(left);
         pill.appendChild(sizeSpan);
         preview.appendChild(pill);
       });
@@ -3341,12 +3638,43 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const icon = document.createElement('span');
         icon.className = 'material-symbols-outlined text-headline-lg text-gold';
         icon.setAttribute('aria-hidden', 'true');
-        icon.textContent = list.length ? 'attachment' : 'workspace_premium';
+        icon.textContent = list.length ? 'photo_camera' : 'workspace_premium';
         const cap = document.createElement('span');
         cap.className = 'text-label-lg';
         cap.textContent = list.length ? list.map(f => f.name).join(', ') : title;
         placeholder.appendChild(icon);
         placeholder.appendChild(cap);
+        if (list.some(f => /\.(jpe?g|png|webp|gif|bmp|heic)$/i.test(f.name || '') || (f.type && f.type.startsWith('image/')))) {
+          const reBtn = document.createElement('button');
+          reBtn.type = 'button';
+          reBtn.className = 'mt-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-gold text-on-gold text-label-sm';
+          reBtn.textContent = 'Select Photo to Display';
+          reBtn.onclick = () => {
+            const inp = document.createElement('input');
+            inp.type = 'file';
+            inp.accept = 'image/*';
+            inp.onchange = async () => {
+              if (!inp.files || !inp.files.length) return;
+              const updated = await readFilesForDB(inp.files);
+              if (updated[0] && updated[0].dataUrl) {
+                media.innerHTML = '';
+                const img = document.createElement('img');
+                img.src = updated[0].dataUrl;
+                img.alt = title;
+                img.className = 'w-full h-full object-cover';
+                media.appendChild(img);
+                const wItem = (avyraDB.profile.works || []).find(w => w.title === title);
+                if (wItem) {
+                  wItem.files = updated;
+                  saveDB();
+                }
+                showToast('Photo displayed & saved!');
+              }
+            };
+            inp.click();
+          };
+          placeholder.appendChild(reBtn);
+        }
         media.appendChild(placeholder);
       }
       card.appendChild(media);
@@ -3505,6 +3833,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const titleInput = document.getElementById('new-work-title');
       const descInput = document.getElementById('new-work-desc');
       const fileInput = document.getElementById('new-work-file');
+      if (typeof pendingWorkPromise !== 'undefined' && pendingWorkPromise) {
+        await pendingWorkPromise;
+      }
       if (!pendingWorkFiles.length && fileInput && fileInput.files && fileInput.files.length) {
         pendingWorkFiles = await readFilesForDB(fileInput.files);
       }
@@ -4350,6 +4681,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const bio = (document.getElementById('setup-bio').value || '').trim() || 'Verified through real work, live outcomes, and peer appreciation.';
       const skillsRaw = (document.getElementById('setup-skills').value || '').trim();
       const visibility = document.getElementById('setup-visibility').value;
+      const pwEl = document.getElementById('setup-password');
+      const rawPw = (pwEl && pwEl.value || '').trim();
+      const creds = Object.assign({}, (avyraDB.account && avyraDB.account.credentials) || {});
+      if (rawPw && rawPw.length < 4) {
+        showToast('Password must be at least 4 characters.');
+        return;
+      }
+      if (!creds[handle] && !rawPw) {
+        showToast('Please set an Account Password to lock your profile.');
+        return;
+      }
+      if (rawPw) {
+        creds[handle] = hashPasswordSync(rawPw);
+        if (pwEl) pwEl.value = '';
+      }
 
       isLoggedIn = true;
       activeHandle = handle;
@@ -4368,11 +4714,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       const targetMode = (setupProfileType === 'company') ? 'company' : 'personal';
-      avyraDB.account = { currentAccountMode: targetMode, isCompanyOnlyLogin: false, activeHandle: handle, isLoggedIn: true };
+      avyraDB.account = Object.assign({}, avyraDB.account || {}, {
+        currentAccountMode: targetMode,
+        isCompanyOnlyLogin: false,
+        activeHandle: handle,
+        isLoggedIn: true,
+        remembered: true,
+        credentials: creds
+      });
       saveDB();
 
       applyProfileIdentityUI();
       applyPrivacyUI();
+      syncAuthGate();
+      updateAuthUI();
       setAccountMode(targetMode, true);
       document.getElementById('profile-setup-modal').hidden = true;
       switchView(targetMode === 'company' ? 'company' : 'profile');
@@ -4381,6 +4736,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     // Hydrate saved state from localStorage database on load
     (function hydrateFromDB() {
+      syncAuthGate();
+      updateAuthUI();
       applyThemeUI();
       setMarketCurrency(avyraDB.marketCurrency || 'INR', true);
       renderWorldWorksDirectory();
