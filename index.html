@@ -181,33 +181,36 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <!-- Mobile Top Header with Personal / Company Account Switcher -->
-  <header class="lg:hidden sticky top-0 z-20 bg-light-surface-bright border-b border-light-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-xs">
-    <button type="button" onclick="switchView(currentAccountMode === &#39;company&#39; ? &#39;company&#39; : &#39;home&#39;)" class="flex items-center gap-gutter-sm min-w-0">
-      <div class="w-9 h-9 rounded bg-gradient-to-br from-navy to-light-primary-container text-on-navy flex items-center justify-center font-headline shrink-0">
-        <span data-design-text-token="label-lg" class="text-label-lg">AV</span>
-      </div>
-      <div class="flex flex-col text-left min-w-0">
-        <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface leading-tight">AVYRA</span>
-        <span id="mob-account-id" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant whitespace-nowrap">@ananthu</span>
-      </div>
-    </button>
-
-    <div class="flex items-center gap-gutter-xs shrink-0">
-      <!-- Single-ID Switcher: Personal vs Company (Hidden in Company-Only login) -->
-      <div id="mob-mode-switcher" role="group" aria-label="Switch account mode" class="inline-flex items-center p-gutter-xs rounded-full bg-light-surface-dim border border-light-outline-variant">
-        <button id="mob-mode-personal" type="button" onclick="setAccountMode(&#39;personal&#39;)" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-bright text-light-primary shadow-sm">
-          <span data-design-text-token="label-sm" class="text-label-sm">Personal</span>
-        </button>
-        <button id="mob-mode-company" type="button" onclick="setAccountMode(&#39;company&#39;)" class="px-gutter-sm py-gutter-xs rounded-full bg-transparent text-light-on-surface-variant">
-          <span data-design-text-token="label-sm" class="text-label-sm">Company</span>
-        </button>
-      </div>
-      <button id="mob-theme-btn" type="button" onclick="toggleDarkMode()" aria-label="Toggle dark mode" class="p-gutter-xs rounded-full bg-light-surface-container text-light-primary">
-        <span id="mob-theme-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+  <header class="lg:hidden sticky top-0 z-20 bg-light-surface-bright border-b border-light-outline-variant px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs">
+    <div class="flex items-center justify-between gap-gutter-sm">
+      <button type="button" onclick="switchView(currentAccountMode === &#39;company&#39; ? &#39;company&#39; : &#39;home&#39;)" class="flex items-center gap-gutter-sm min-w-0 flex-1 overflow-hidden">
+        <div class="w-9 h-9 rounded bg-gradient-to-br from-navy to-light-primary-container text-on-navy flex items-center justify-center font-headline shrink-0">
+          <span data-design-text-token="label-lg" class="text-label-lg">AV</span>
+        </div>
+        <div class="flex flex-col text-left min-w-0 overflow-hidden">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface leading-tight">AVYRA</span>
+          <span id="mob-account-id" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant truncate">@ananthu · Personal</span>
+        </div>
       </button>
-      <button id="mob-auth-btn" type="button" onclick="openAccountModal()" aria-label="Account settings and sign out" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">
-        <span class="material-symbols-outlined text-body-md" aria-hidden="true">account_circle</span>
-        <span id="mob-auth-label">Account</span>
+
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <button id="mob-theme-btn" type="button" onclick="toggleDarkMode()" aria-label="Toggle dark mode" class="p-gutter-xs rounded-full bg-light-surface-container text-light-primary">
+          <span id="mob-theme-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+        </button>
+        <button id="mob-auth-btn" type="button" onclick="openAccountModal()" aria-label="Account settings and sign out" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">account_circle</span>
+          <span id="mob-auth-label">Account</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Single-ID Switcher: Personal vs Company -->
+    <div id="mob-mode-switcher" role="group" aria-label="Switch account mode" class="grid grid-cols-2 p-gutter-xs rounded-full bg-light-surface-dim border border-light-outline-variant w-full">
+      <button id="mob-mode-personal" type="button" onclick="setAccountMode(&#39;personal&#39;)" class="w-full px-gutter-sm py-gutter-xs rounded-full bg-light-surface-bright text-light-primary shadow-sm text-center">
+        <span data-design-text-token="label-sm" class="text-label-sm">Personal</span>
+      </button>
+      <button id="mob-mode-company" type="button" onclick="setAccountMode(&#39;company&#39;)" class="w-full px-gutter-sm py-gutter-xs rounded-full bg-transparent text-light-on-surface-variant text-center">
+        <span data-design-text-token="label-sm" class="text-label-sm">Company</span>
       </button>
     </div>
   </header>
@@ -242,8 +245,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </button>
           </div>
           <div class="grid grid-cols-2 gap-gutter-xs">
-            <button type="button" onclick="document.getElementById(&#39;login-modal&#39;).hidden = false" class="py-gutter-xs rounded bg-light-surface-bright border border-light-outline-variant text-light-primary text-label-sm">
-              Switch Login
+            <button id="desk-auth-btn" type="button" onclick="openAccountModal()" class="py-gutter-xs rounded bg-light-surface-bright border border-light-outline-variant text-light-primary text-label-sm">
+              Account
             </button>
             <button id="desk-theme-btn" type="button" onclick="toggleDarkMode()" class="inline-flex items-center justify-center gap-gutter-xs py-gutter-xs rounded bg-light-surface-bright border border-light-outline-variant text-light-primary text-label-sm">
               <span id="desk-theme-icon" class="material-symbols-outlined text-body-md" aria-hidden="true">dark_mode</span>
@@ -315,17 +318,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-gutter-sm">
-            <button type="button" onclick="switchView(&#39;profile&#39;)" class="px-gutter-lg py-gutter-md rounded bg-gold text-on-gold">
-              <span data-design-text-token="label-lg" class="text-label-lg">Open my profile</span>
+            <button type="button" onclick="document.getElementById(&#39;add-work-modal&#39;).hidden = false" class="px-gutter-lg py-gutter-md rounded bg-gold text-on-gold">
+              <span data-design-text-token="label-lg" class="text-label-lg">+ Post Work</span>
             </button>
-            <button type="button" onclick="switchView(&#39;jobs&#39;)" class="px-gutter-lg py-gutter-md rounded bg-light-surface-bright text-light-primary">
-              <span data-design-text-token="label-lg" class="text-label-lg">Browse jobs</span>
+            <button type="button" onclick="switchView(&#39;profile&#39;)" class="px-gutter-lg py-gutter-md rounded bg-light-surface-bright text-light-primary">
+              <span data-design-text-token="label-lg" class="text-label-lg">Open my profile</span>
             </button>
           </div>
         </header>
 
-        <!-- Talent Feed Cards -->
-        <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+        <!-- Talent & Works Feed (Instagram-style) -->
+        <section id="home-feed-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
           <article class="bg-light-surface-bright border border-light-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col justify-between">
             <div class="w-full h-48 bg-light-surface-container relative overflow-hidden">
               <img src="https://lh3.googleusercontent.com/aida/ALJJyrBkqNShZG98yfN0zU0sHNJP6ORx348UG3dfDlzwa4XsLSaDrkD-rFf0TChBfAGf6nd130S73ooeeCKhIIwlq5GYR0lcM2W-Vg9-nwSTWI9JqJbc9ffoeACTCLbxAMg8pu_60Ki1PAd8mEomndyC5U44i74u9Gif6Hu8w-3EqRVemuAP4iQJD0-55cBQmH6_yRWAhXkMCpnVPR4ezVvNvpBh6Y5wn7Vc8vxUO9yLPHqoe2f2VTTEIaUA0kgW" alt="Fintech Checkout UI Showcase" onerror="this.style.display=&#39;none&#39;" class="w-full h-full object-cover">
@@ -349,11 +352,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant text-pretty">
                 Redesigned mobile checkout flow reducing drop-off by 31% across 40k daily transactions.
               </p>
-              <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
-                <span data-design-text-token="label-sm" class="text-label-sm text-light-primary">UI/UX · Figma</span>
-                <button type="button" onclick="openTalentChat(3)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy">
-                  <span data-design-text-token="label-sm" class="text-label-sm">Connect</span>
-                </button>
+              <div class="flex flex-wrap items-center justify-between pt-gutter-sm border-t border-light-outline-variant gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="text-label-sm text-light-primary shrink-0">UI/UX · Figma</span>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" onclick="openAppreciationModal(&#39;Maya R. · UX Designer&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-gold text-on-gold">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">volunteer_activism</span>
+                    <span data-design-text-token="label-sm" class="text-label-sm">Appreciate</span>
+                  </button>
+                  <button type="button" onclick="openTalentChat(3)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy">
+                    <span data-design-text-token="label-sm" class="text-label-sm">Connect</span>
+                  </button>
+                </div>
               </div>
             </div>
           </article>
@@ -380,11 +389,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant text-pretty">
                 34 commercial solar water &amp; high-pressure copper manifold installations completed with zero leaks.
               </p>
-              <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant gap-gutter-xs">
                 <span data-design-text-token="label-sm" class="text-label-sm text-light-primary">Plumbing · Trades</span>
-                <button type="button" onclick="openTalentChat(2)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy">
-                  <span data-design-text-token="label-sm" class="text-label-sm">Connect</span>
-                </button>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" onclick="openAppreciationModal(&#39;Rajesh V. · Master Plumber&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-gold text-on-gold">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">volunteer_activism</span>
+                    <span data-design-text-token="label-sm" class="text-label-sm">Appreciate</span>
+                  </button>
+                  <button type="button" onclick="openTalentChat(2)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy">
+                    <span data-design-text-token="label-sm" class="text-label-sm">Connect</span>
+                  </button>
+                </div>
               </div>
             </div>
           </article>
@@ -980,10 +995,58 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span data-design-text-token="label-sm" class="text-label-sm text-gold uppercase tracking-wider">Company Workspace · ID @ananthu</span>
             <h2 data-design-text-token="headline-md" class="font-headline text-headline-md">Hire Verified Talent by Skill &amp; Experience</h2>
           </div>
-          <button type="button" onclick="document.getElementById(&#39;post-job-modal&#39;).hidden = false" class="px-gutter-lg py-gutter-md rounded bg-gold text-on-gold">
-            <span data-design-text-token="label-lg" class="text-label-lg">+ Post a job</span>
-          </button>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button id="open-compare-btn" type="button" onclick="toggleComparePanel()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-md rounded bg-light-surface-bright text-light-primary">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">compare</span>
+              <span id="compare-btn-label" data-design-text-token="label-lg" class="text-label-lg">Compare Talent (5–10)</span>
+            </button>
+            <button type="button" onclick="document.getElementById(&#39;post-job-modal&#39;).hidden = false" class="px-gutter-lg py-gutter-md rounded bg-gold text-on-gold">
+              <span data-design-text-token="label-lg" class="text-label-lg">+ Post a job</span>
+            </button>
+          </div>
         </header>
+
+        <!-- Company Talent Comparison & Best-Match Panel (5–10 Individuals) -->
+        <section id="company-compare-panel" hidden class="bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Compare Individuals &amp; Find Best Match</h3>
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Compare 5–10 candidates side-by-side by verified skills, outcome proof, peer score, and average score</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <button type="button" onclick="selectComparePreset(5)" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">Compare Top 5</button>
+              <button type="button" onclick="selectComparePreset(8)" class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm">Compare All (8)</button>
+              <button type="button" onclick="clearCompareSelection()" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant text-label-sm">Clear</button>
+              <button type="button" onclick="toggleComparePanel(false)" aria-label="Close comparison" class="p-gutter-xs rounded text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <input id="compare-skill-filter" oninput="renderComparePanel()" type="text" placeholder="Filter by required skill (e.g. React, Plumbing, Logistics, UX, Healthcare)..." class="flex-1 min-w-[200px] px-gutter-md py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm">
+            <div id="compare-group-avg-badge" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm tabular-nums">Group Avg: --%</div>
+          </div>
+
+          <div id="compare-winner-card" class="p-gutter-md rounded-xl bg-gradient-to-r from-navy to-light-primary-container text-on-navy flex flex-wrap items-center justify-between gap-gutter-md"></div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant text-label-sm text-light-on-surface-variant">
+                  <th class="py-gutter-sm pr-gutter-md">Rank &amp; Individual</th>
+                  <th class="py-gutter-sm pr-gutter-md">Verified Skills</th>
+                  <th class="py-gutter-sm pr-gutter-md tabular-nums">Skill</th>
+                  <th class="py-gutter-sm pr-gutter-md tabular-nums">Outcome</th>
+                  <th class="py-gutter-sm pr-gutter-md tabular-nums">Peer</th>
+                  <th class="py-gutter-sm pr-gutter-md tabular-nums">Avg Score</th>
+                  <th class="py-gutter-sm text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="compare-table-body" class="divide-y divide-light-outline-variant text-body-sm"></tbody>
+            </table>
+          </div>
+        </section>
 
         <section class="bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
           <div class="relative">
@@ -1022,9 +1085,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">94% match</span>
             </div>
             <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">100% zero-incident safety record across heavy-vehicle logistics and cold-chain routes.</p>
-            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant gap-gutter-xs">
               <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Verified license · Full-time</span>
-              <button type="button" onclick="openTalentChat(1)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Hire talent</button>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" onclick="openAppreciationModal(&#39;Tariq H. · Commercial Fleet Driver&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-gold text-on-gold text-label-sm">Appreciate</button>
+                <button type="button" onclick="openTalentChat(1)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Hire talent</button>
+              </div>
             </div>
           </article>
 
@@ -1040,9 +1106,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">92% match</span>
             </div>
             <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">12 production apps shipped with React, TypeScript, and Python APIs. Self-taught builder.</p>
-            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant gap-gutter-xs">
               <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">12 projects · Remote</span>
-              <button type="button" onclick="openTalentChat(1)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Message</button>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" onclick="openAppreciationModal(&#39;Daniel K. · Software Developer&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-gold text-on-gold text-label-sm">Appreciate</button>
+                <button type="button" onclick="openTalentChat(1)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Message</button>
+              </div>
             </div>
           </article>
 
@@ -1058,9 +1127,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">95% match</span>
             </div>
             <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">34 commercial solar water &amp; copper manifold installs with zero-leak certification.</p>
-            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant gap-gutter-xs">
               <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">On-site / Contract</span>
-              <button type="button" onclick="openTalentChat(2)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Hire talent</button>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" onclick="openAppreciationModal(&#39;Rajesh V. · Master Plumber&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-gold text-on-gold text-label-sm">Appreciate</button>
+                <button type="button" onclick="openTalentChat(2)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Hire talent</button>
+              </div>
             </div>
           </article>
 
@@ -1076,9 +1148,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">91% match</span>
             </div>
             <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Drip irrigation, soil testing, and high-yield organic rice cultivation specialist.</p>
-            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant gap-gutter-xs">
               <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">On-site · Agri</span>
-              <button type="button" onclick="openTalentChat(1)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Hire talent</button>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" onclick="openAppreciationModal(&#39;Suresh R. · Agronomy &amp; Farm Lead&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-gold text-on-gold text-label-sm">Appreciate</button>
+                <button type="button" onclick="openTalentChat(1)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Hire talent</button>
+              </div>
             </div>
           </article>
 
@@ -1094,9 +1169,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">96% match</span>
             </div>
             <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Redesigned mobile checkout flow reducing drop-off by 31% across 40k daily transactions.</p>
-            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant gap-gutter-xs">
               <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Remote / Hybrid</span>
-              <button type="button" onclick="openTalentChat(3)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Hire talent</button>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" onclick="openAppreciationModal(&#39;Maya R. · UX Designer&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-gold text-on-gold text-label-sm">Appreciate</button>
+                <button type="button" onclick="openTalentChat(3)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Hire talent</button>
+              </div>
             </div>
           </article>
         </section>
@@ -1189,28 +1267,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="px-gutter-xl pb-gutter-xl flex flex-col gap-gutter-md">
             <div class="flex flex-wrap items-end justify-between gap-gutter-md -mt-10 relative z-10">
               <div class="w-20 h-20 rounded-xl bg-navy text-on-navy border-4 border-light-surface-bright shadow-md overflow-hidden flex items-center justify-center font-headline shrink-0">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQDeRut3GeQPoZ0N4LkMhKbYeExIRAwK3slOSlG6QvyAmnSFh4MLN2l4HgnHMKRQaWo8lNjiFnzenJR8yqYvrbbWDCYBzZIdhg5G6-ICFoOezx0-qKYYOiRUZ_SJEMQq-aAOVE3CuYxbBtUABSiM-7bkp5qaeITcKT7VYEpB8zGHs-ODulavCTqzQWfhAdkBx-qFP-JSQ_cU7L3JvXal6ISgWgLUIQ9HtFsYNAcq05fl-XyEybMJMXIw" alt="Ananthu" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;;" class="w-full h-full object-cover">
-                <span style="display:none;" data-design-text-token="headline-md" class="font-headline text-headline-md w-full h-full items-center justify-center">AN</span>
+                <img id="profile-avatar-img" src="https://lh3.googleusercontent.com/aida/ALJJyrChCcLrfGC3i7uoQM0iP1HFtjy8-iHWOyIlWI4nAXjn-RrCBEGkseDDSkXo9qQrh_U-EDPxv-8f5Kjj5OqoGBnvJdT4bLwp5ao8Ptp7v1I_5Z0KUQ1qeCfLCWBPZ9LXr-XfWXhiyRJKwrBgyx5ETXwPb_CxtKGCFC_GWA1hVEYXNF-9ST0__uVvfgwi2LqzIJcR80YNjZOLdA1F_80ABqNrRflN0W7ZBhnY-GA97g7k1YUtMJsyGOThCA" alt="Ananthu" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;;" class="w-full h-full object-cover">
+                <span id="profile-avatar-initials" style="display:none;" data-design-text-token="headline-md" class="font-headline text-headline-md w-full h-full items-center justify-center">AN</span>
               </div>
 
               <div class="flex flex-wrap items-center gap-gutter-sm">
                 <button id="work-status-btn" type="button" onclick="cycleWorkStatus()" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">Open to Work</button>
+                <button type="button" onclick="openProfileSetupModal()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-gold text-on-gold text-label-sm">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">edit_square</span>
+                  <span>Setup / Edit</span>
+                </button>
                 <button type="button" onclick="setAccountMode(&#39;company&#39;)" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm">Switch to Company ID</button>
               </div>
             </div>
 
             <div class="flex flex-col gap-gutter-xs">
               <div class="flex items-center gap-gutter-xs">
-                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Ananthu</h2>
+                <h2 id="profile-display-name" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Ananthu</h2>
                 <span class="material-symbols-outlined text-title-md text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
               </div>
               <div class="flex flex-wrap items-center gap-gutter-sm">
-                <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-primary font-mono text-mono-sm">@ananthu</span>
-                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">People Operations &amp; CX Specialist</span>
+                <span id="profile-handle-badge" data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-primary font-mono text-mono-sm">@ananthu</span>
+                <span id="profile-headline-text" data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">People Operations &amp; CX Specialist</span>
               </div>
             </div>
 
-            <p data-design-text-token="body-md" class="text-body-md text-light-on-surface text-pretty">
+            <p id="profile-bio-text" data-design-text-token="body-md" class="text-body-md text-light-on-surface text-pretty">
               Building high-trust customer experience teams and onboarding playbooks. Experience is just a number—verified through real workshops, live metrics, and peer endorsements.
             </p>
 
@@ -1312,26 +1394,43 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </section>
 
-        <!-- Peer Appreciation Wall ("Anyone who gave appreciation") -->
+        <!-- Peer Appreciation Wall (Received from other individuals & companies only) -->
         <section class="bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
           <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
             <div>
               <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Appreciation &amp; Kudos</h3>
-              <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Recognition from peers and hiring teams</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Given by other individuals &amp; companies (you can hide any item)</span>
             </div>
-            <button type="button" onclick="document.getElementById(&#39;appreciation-modal&#39;).hidden = false" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-gold text-on-gold text-label-sm">
-              <span class="material-symbols-outlined text-body-md" aria-hidden="true">volunteer_activism</span>
-              <span>Give Appreciation</span>
-            </button>
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <button id="apprec-show-hidden-btn" type="button" hidden onclick="toggleShowHiddenAppreciations()" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-primary text-label-sm">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">visibility</span>
+                <span id="apprec-show-hidden-label">Show hidden (0)</span>
+              </button>
+              <button id="apprec-section-toggle-btn" type="button" onclick="toggleHideAllAppreciations()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface text-label-sm">
+                <span id="apprec-section-toggle-icon" class="material-symbols-outlined text-body-md" aria-hidden="true">visibility_off</span>
+                <span id="apprec-section-toggle-label">Hide All</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="appreciation-hidden-banner" hidden class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Appreciation &amp; Kudos are currently hidden from your profile.</span>
+            <button type="button" onclick="toggleHideAllAppreciations()" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-primary text-label-sm">Show</button>
           </div>
 
           <div id="appreciation-list" class="flex flex-col gap-gutter-sm">
-            <article class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-start gap-gutter-md">
+            <article data-apprec-id="apprec-1" class="appreciation-card p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-start gap-gutter-md">
               <div class="w-10 h-10 rounded-lg bg-light-secondary text-light-on-primary-container flex items-center justify-center font-headline shrink-0">MR</div>
               <div class="flex flex-col gap-gutter-xs flex-1">
                 <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
                   <span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface">Maya R. · UX Designer</span>
-                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">Problem Solving</span>
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm">Problem Solving</span>
+                    <button type="button" onclick="toggleHideAppreciation(&#39;apprec-1&#39;)" class="apprec-hide-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-bright border border-light-outline-variant text-light-on-surface-variant text-label-sm" aria-label="Hide appreciation from Maya R.">
+                      <span class="material-symbols-outlined text-body-sm" aria-hidden="true">visibility_off</span>
+                      <span>Hide</span>
+                    </button>
+                  </div>
                 </div>
                 <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant text-pretty">
                   &#34;Your CX onboarding playbook helped our entire support team cut ticket resolution time in half!&#34;
@@ -1339,12 +1438,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
             </article>
 
-            <article class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-start gap-gutter-md">
+            <article data-apprec-id="apprec-2" class="appreciation-card p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-start gap-gutter-md">
               <div class="w-10 h-10 rounded-lg bg-navy text-on-navy flex items-center justify-center font-headline shrink-0">NP</div>
               <div class="flex flex-col gap-gutter-xs flex-1">
                 <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
                   <span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface">Northstar People · Hiring Team</span>
-                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">Leadership</span>
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">Leadership</span>
+                    <button type="button" onclick="toggleHideAppreciation(&#39;apprec-2&#39;)" class="apprec-hide-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-bright border border-light-outline-variant text-light-on-surface-variant text-label-sm" aria-label="Hide appreciation from Northstar People">
+                      <span class="material-symbols-outlined text-body-sm" aria-hidden="true">visibility_off</span>
+                      <span>Hide</span>
+                    </button>
+                  </div>
                 </div>
                 <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant text-pretty">
                   &#34;Best skill-verified People Ops showcase we saw this quarter—clear metrics and real coaching impact.&#34;
@@ -1352,12 +1457,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
             </article>
 
-            <article class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-start gap-gutter-md">
+            <article data-apprec-id="apprec-3" class="appreciation-card p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-start gap-gutter-md">
               <div class="w-10 h-10 rounded-lg bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-headline shrink-0">RV</div>
               <div class="flex flex-col gap-gutter-xs flex-1">
                 <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
                   <span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface">Rajesh V. · Master Plumber</span>
-                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm">Community Helper</span>
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm">Community Helper</span>
+                    <button type="button" onclick="toggleHideAppreciation(&#39;apprec-3&#39;)" class="apprec-hide-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-bright border border-light-outline-variant text-light-on-surface-variant text-label-sm" aria-label="Hide appreciation from Rajesh V.">
+                      <span class="material-symbols-outlined text-body-sm" aria-hidden="true">visibility_off</span>
+                      <span>Hide</span>
+                    </button>
+                  </div>
                 </div>
                 <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant text-pretty">
                   &#34;Always shares practical, clear advice for tradespeople building their skill portfolios.&#34;
@@ -1420,7 +1531,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </article>
             <article class="rounded-lg border border-light-outline-variant overflow-hidden bg-light-surface-container-low">
               <div class="h-36 bg-light-surface-container overflow-hidden">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDU5Jlqlr8NkGrxZOwdbqInULmrO9oQ5Fb95REJnNP_CQdNPQy9oqJgHktCpuLq9DJFqprQiUwsSRoddGQ2a7szFozIpUQ6_3YTG_9PPZb8L8CkXxm9c8nXJ57W1ZN0lqGiEKEBl2al-mFyh7CBRRJMK5jLjV3fhDV7duO4q8nBeWykzAJv7JK7prfPl8Z6C-nm4KY5MVlOV8SVHc304WkFe84QRmhOox_dZcRjYqX4lRBhuF2mqGMu56dctZ5ETk0" alt="Team Coaching Workshop Reel" onerror="this.style.display=&#39;none&#39;" class="w-full h-full object-cover">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDrO7rp_-KEezfvK79-S7U_nXfA-xRp9-KUmuGBIuQtKKKBrdbPPB5BlPlg1yu_tpZs0hmEwE3mnRnwLSJ_EjelKgFGh1DMauHP0icTDJk1VxnssD7qje6zFXRH01K2kmA2mxnazQD_1WXmvbtSEgXL0u9mPnzYZ9Iu7hHzPG0oNiJpEhrn7WlBNrN7GwjxrEUc0LeWn0lcVMKcWayY3WYn6BhWFlTPsJ1D_8oFUbOzI4ojXqbgsxlD0uRBHB2amq0" alt="Team Coaching Workshop Reel" onerror="this.style.display=&#39;none&#39;" class="w-full h-full object-cover">
               </div>
               <div class="p-gutter-md flex flex-col gap-gutter-xs">
                 <span data-design-text-token="title-md" class="text-title-md text-light-on-surface">Live Coaching Workshop</span>
@@ -1695,7 +1806,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <article class="bg-light-surface-bright border border-light-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col">
             <div class="w-full h-48 bg-light-surface-container overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC4vLQ6B2X1KwgArKj5GHE0EMNvma8qiQpT1c972uQmajOTMg9M-LxOaHGGIOZwJPbTNnrhQSJwHHHE3EazPPYAAx2vAL7FKshSY9XW0E5ss7nBZ8GoIwhpvflcgG_nj03kajSo-HswyRkSoSDY-DGKBGDQ1dl2azjJhqsScPgayMCx0i1hcXZRPc19mqbNy8oO7iP6naBExakBb4JFnMDysmPm9xtI_lG72SozSNReZv9johjzyKtTtyMXfZc4Gg" alt="500 kg Produce &amp; Spices" onerror="this.style.display=&#39;none&#39;" class="w-full h-full object-cover">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAgkIeXlyzSH6OLIZt4dPH8UcT476pwisHPg5HOg1pj1GFzMBeQo4dlvRulHbd2KY6M6tsXMwnMu2UusTdN6j96NdmhEJUCSugYB3BP5iKBKHUefal5fyVbZ55BHVOa9SFIZfOPhNcij004wHUgSslCGagzZtaM2O4RBZO6GTj3hdUgDfInM_XfDF73zDvOqSlfv6ixY09olayfuSI4zug73GleGVBl3qsTOSBqU1RKmbUdknD_hIII4mUdGAx9w" alt="500 kg Produce &amp; Spices" onerror="this.style.display=&#39;none&#39;" class="w-full h-full object-cover">
             </div>
             <div class="p-gutter-lg flex flex-col gap-gutter-md">
               <div class="flex items-start justify-between gap-gutter-sm">
@@ -1955,7 +2066,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </div>
 
-    <!-- 5. Give Appreciation Modal (Profile) -->
+    <!-- 5. Give Appreciation Modal (Other Individuals & Companies Only) -->
     <div id="appreciation-modal" hidden class="fixed inset-0 z-30 bg-navy/60 flex items-center justify-center p-gutter-md">
       <div class="w-full max-w-md bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-lg flex flex-col gap-gutter-md">
         <div class="flex items-center justify-between">
@@ -1964,7 +2075,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
           </button>
         </div>
-        <input id="apprec-giver" type="text" placeholder="Your name &amp; role (e.g. Priya K. · Product Lead)" class="w-full p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm">
+        <div class="p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">Giving appreciation to</span>
+          <span id="apprec-target-display" data-design-text-token="title-md" class="text-title-md text-light-on-surface">Maya R. · UX Designer</span>
+          <span id="apprec-from-display" data-design-text-token="body-sm" class="text-body-sm text-light-primary">From: @ananthu · Personal</span>
+        </div>
+        <input id="apprec-target" type="hidden" value>
         <select id="apprec-badge" class="w-full p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface">
           <option value="Problem Solving">Problem Solving</option>
           <option value="Leadership">Leadership</option>
@@ -1976,36 +2092,51 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </div>
 
-    <!-- 6. Account Login Modal (Individual vs Company-Only) -->
+    <!-- 6. Account & Profile Switcher Modal -->
     <div id="login-modal" hidden class="fixed inset-0 z-30 bg-navy/60 flex items-center justify-center p-gutter-md">
       <div class="w-full max-w-md bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-lg flex flex-col gap-gutter-md">
         <div class="flex items-center justify-between">
-          <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">Sign In to AVYRA</h3>
+          <h3 id="login-modal-title" data-design-text-token="title-md" class="text-title-md text-light-on-surface">Account &amp; Profiles</h3>
           <button type="button" onclick="document.getElementById(&#39;login-modal&#39;).hidden = true" aria-label="Close modal" class="p-gutter-xs rounded text-light-on-surface-variant">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
           </button>
         </div>
 
-        <!-- Option 1: Individual Account (Personal + Company Switcher) -->
+        <!-- Current Signed-In Status Banner -->
+        <div id="signed-in-banner" class="p-gutter-md rounded-lg bg-success-container text-on-success-container flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="text-label-sm uppercase">Currently Signed In</span>
+            <strong id="signed-in-handle" data-design-text-token="label-lg" class="text-label-lg">@ananthu</strong>
+          </div>
+          <button id="sign-out-btn" type="button" onclick="signOut()" class="px-gutter-md py-gutter-xs rounded bg-light-surface-bright text-light-on-surface text-label-sm">Sign Out</button>
+        </div>
+
+        <!-- Create New Profile Setup CTA -->
+        <button type="button" onclick="openProfileSetupModal()" class="w-full py-gutter-sm px-gutter-md rounded-lg bg-gold text-on-gold text-label-lg flex items-center justify-center gap-gutter-xs shadow-sm">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">person_add</span>
+          <span>Create New Profile Setup</span>
+        </button>
+
+        <!-- Option 1: Individual Account (Personal + Company Profiles) -->
         <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
           <div class="flex items-center justify-between">
             <span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface">Individual Account (@ananthu)</span>
             <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">Personal + Company</span>
           </div>
           <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">
-            Create your skill-first profile and switch to Company mode with the same ID anytime.
+            Use one ID for your Personal skill profile and switch to Company mode anytime.
           </p>
-          <button type="button" onclick="loginAs(&#39;individual&#39;)" class="w-full py-gutter-sm rounded bg-light-primary-container text-light-on-primary-container text-label-lg">Continue as @ananthu</button>
+          <button type="button" onclick="loginAs(&#39;individual&#39;)" class="w-full py-gutter-sm rounded bg-light-primary-container text-light-on-primary-container text-label-lg">Use @ananthu (Personal + Company)</button>
         </div>
 
-        <!-- Option 2: Direct Company-Only Login (No Personal Profile Needed) -->
+        <!-- Option 2: Company Account (Both Company & Personal Profiles) -->
         <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
           <div class="flex items-center justify-between">
-            <span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface">Company-Only Login</span>
-            <span class="px-gutter-sm py-gutter-xs rounded-full bg-gold text-on-gold text-label-sm">No Personal Profile</span>
+            <span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface">Company Account</span>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-gold text-on-gold text-label-sm">Company + Personal</span>
           </div>
           <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">
-            Companies do not need a personal profile. Log in directly to hire talent, message candidates, or buy in bulk.
+            Companies can create and switch between both their Company hiring workspace and a Personal profile with the same handle.
           </p>
           <div class="flex flex-wrap gap-gutter-xs">
             <button type="button" onclick="quickCompanyLogin(&#39;northstar_hr&#39;)" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-primary text-label-sm">@northstar_hr</button>
@@ -2015,12 +2146,95 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <button type="button" onclick="quickCompanyLogin(&#39;pixelforge_labs&#39;)" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-primary text-label-sm">@pixelforge_labs</button>
           </div>
           <input id="company-login-name" type="text" placeholder="Company handle (e.g. northstar_hr)" class="w-full p-gutter-sm rounded bg-light-surface-bright border border-light-outline-variant text-body-sm">
-          <button type="button" onclick="loginAs(&#39;company_only&#39;)" class="w-full py-gutter-sm rounded bg-navy text-on-navy text-label-lg">Log in as Company Only</button>
+          <button type="button" onclick="loginAs(&#39;company&#39;)" class="w-full py-gutter-sm rounded bg-navy text-on-navy text-label-lg">Continue as Company (Both Profiles)</button>
         </div>
 
         <button type="button" onclick="resetDB()" class="w-full py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface text-label-sm">
           Reset Saved Database
         </button>
+      </div>
+    </div>
+
+    <!-- 7. Profile Creation Setup Modal -->
+    <div id="profile-setup-modal" hidden class="fixed inset-0 z-30 bg-navy/60 flex items-center justify-center p-gutter-md">
+      <div class="w-full max-w-lg max-h-[921px] overflow-y-auto bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-lg flex flex-col gap-gutter-md" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">Profile Creation Setup</h3>
+            <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Set up your Personal, Company, or dual profile in one step</span>
+          </div>
+          <button type="button" onclick="document.getElementById(&#39;profile-setup-modal&#39;).hidden = true" aria-label="Close modal" class="p-gutter-xs rounded text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Step 1: Profile Type -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">1. Choose Profile Type</span>
+          <div class="grid grid-cols-3 gap-gutter-xs">
+            <button id="setup-type-both" type="button" onclick="selectSetupType(&#39;both&#39;)" class="px-gutter-sm py-gutter-sm rounded-lg bg-light-primary-container text-light-on-primary-container text-label-sm">Both Profiles</button>
+            <button id="setup-type-personal" type="button" onclick="selectSetupType(&#39;personal&#39;)" class="px-gutter-sm py-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant text-light-on-surface text-label-sm">Personal</button>
+            <button id="setup-type-company" type="button" onclick="selectSetupType(&#39;company&#39;)" class="px-gutter-sm py-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant text-light-on-surface text-label-sm">Company</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Identity & Work -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="setup-display-name" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Full Name / Company Name</label>
+            <input id="setup-display-name" type="text" placeholder="e.g. Ananthu or Northstar" class="w-full p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="setup-handle" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Profile Handle / ID</label>
+            <input id="setup-handle" type="text" placeholder="e.g. @ananthu" class="w-full p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm font-mono">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="setup-sector" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Primary Work Sector</label>
+            <select id="setup-sector" class="w-full p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface">
+              <option value="Software, Data, AI &amp; Ops">Software, Data, AI &amp; Ops</option>
+              <option value="Farming, Agriculture &amp; Forestry">Farming, Agriculture &amp; Forestry</option>
+              <option value="Construction, Plumbing &amp; Trades">Construction, Plumbing &amp; Trades</option>
+              <option value="Transport, Driving &amp; Logistics">Transport, Driving &amp; Logistics</option>
+              <option value="Healthcare, Nursing &amp; Medical">Healthcare, Nursing &amp; Medical</option>
+              <option value="Education, Teaching &amp; Coaching">Education, Teaching &amp; Coaching</option>
+              <option value="Hospitality, Culinary &amp; Tourism">Hospitality, Culinary &amp; Tourism</option>
+              <option value="Manufacturing, Mechanics &amp; Engineering">Manufacturing, Mechanics &amp; Engineering</option>
+              <option value="Retail, Tailoring &amp; Personal Care">Retail, Tailoring &amp; Personal Care</option>
+              <option value="Business, Finance &amp; Legal">Business, Finance &amp; Legal</option>
+              <option value="Media, Arts, Music &amp; Sports">Media, Arts, Music &amp; Sports</option>
+              <option value="Security, Cleaning &amp; Public Services">Security, Cleaning &amp; Public Services</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="setup-headline" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Role / Headline</label>
+            <input id="setup-headline" type="text" placeholder="e.g. People Operations &amp; CX Specialist" class="w-full p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="setup-bio" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Skill-First Bio</label>
+          <textarea id="setup-bio" rows="2" placeholder="Describe what you build, lead, or specialize in..." class="w-full p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm"></textarea>
+        </div>
+
+        <!-- Step 3: Core Skills & Visibility -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="setup-skills" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Top Skills (comma separated)</label>
+            <input id="setup-skills" type="text" placeholder="e.g. People Ops, Onboarding, Coaching" class="w-full p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="setup-visibility" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Profile Privacy</label>
+            <select id="setup-visibility" class="w-full p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface">
+              <option value="public">Public Profile (Discoverable)</option>
+              <option value="private">Private (Invite Only)</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="button" onclick="submitProfileSetup()" class="w-full py-gutter-md rounded bg-gold text-on-gold text-label-lg">Save &amp; Launch Profile</button>
       </div>
     </div>
 
@@ -2030,7 +2244,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const DB_KEY = 'avyra_db_v1';
     function defaultDB() {
       return {
-        account: { currentAccountMode: 'personal', isCompanyOnlyLogin: false, activeHandle: '@ananthu' },
+        account: { currentAccountMode: 'personal', isCompanyOnlyLogin: false, activeHandle: '@ananthu', isLoggedIn: true },
         profile: {
           isPublic: true,
           visibility: 'public',
@@ -2038,9 +2252,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           statusIdx: 0,
           skills: [],
           works: [],
-          appreciations: []
+          appreciations: [],
+          hiddenAppreciations: [],
+          hideAllAppreciations: false,
+          givenAppreciations: [],
+          identity: null
         },
-        jobs: { applied: [], posted: [] },
+        jobs: { applied: [], posted: [], saved: [] },
         messages: { activeThreadId: 1, talentReplies: { 1: [], 2: [], 3: [] }, marketMessages: [] },
         aiHistory: [],
         theme: 'light'
@@ -2070,7 +2288,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     let avyraDB = loadDB();
     function saveDB() {
-      try { localStorage.setItem(DB_KEY, JSON.stringify(avyraDB)); } catch (e) {}
+      try {
+        localStorage.setItem(DB_KEY, JSON.stringify(avyraDB));
+      } catch (e) {
+        try {
+          const slim = JSON.parse(JSON.stringify(avyraDB));
+          if (slim.profile && Array.isArray(slim.profile.works)) {
+            slim.profile.works = slim.profile.works.map(w => ({
+              title: w.title,
+              desc: w.desc,
+              files: Array.isArray(w.files) ? w.files.map(f => ({ name: f.name, size: f.size, type: f.type, dataUrl: null })) : []
+            }));
+          }
+          localStorage.setItem(DB_KEY, JSON.stringify(slim));
+        } catch (e2) {}
+      }
       if (typeof updateStorageMeter === 'function') updateStorageMeter();
     }
 
@@ -2082,8 +2314,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     const allViews = ['home', 'jobs', 'company', 'messages', 'profile', 'market'];
     let currentAccountMode = avyraDB.account.currentAccountMode;
-    let isCompanyOnlyLogin = avyraDB.account.isCompanyOnlyLogin;
+    let isCompanyOnlyLogin = false;
     let activeHandle = avyraDB.account.activeHandle;
+    let isLoggedIn = avyraDB.account.isLoggedIn !== false;
     let toastTimer = null;
 
     function showToast(msg) {
@@ -2122,7 +2355,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     function quickCompanyLogin(handle) {
       document.getElementById('company-login-name').value = handle;
-      loginAs('company_only');
+      loginAs('company');
+    }
+
+    function openAccountModal() {
+      updateAuthUI();
+      document.getElementById('login-modal').hidden = false;
+    }
+
+    function updateAuthUI() {
+      const mobLbl = document.getElementById('mob-auth-label');
+      const deskBtn = document.getElementById('desk-auth-btn');
+      const banner = document.getElementById('signed-in-banner');
+      const signedHandle = document.getElementById('signed-in-handle');
+      const modalTitle = document.getElementById('login-modal-title');
+
+      if (mobLbl) mobLbl.textContent = isLoggedIn ? 'Account' : 'Login';
+      if (deskBtn) deskBtn.textContent = isLoggedIn ? 'Account' : 'Login';
+      if (banner) banner.hidden = !isLoggedIn;
+      if (signedHandle) signedHandle.textContent = activeHandle + ' · Personal & Company Profiles';
+      if (modalTitle) modalTitle.textContent = isLoggedIn ? 'Account & Profiles' : 'Sign In to AVYRA';
+    }
+
+    function signOut() {
+      isLoggedIn = false;
+      avyraDB.account = { currentAccountMode, isCompanyOnlyLogin: false, activeHandle, isLoggedIn: false };
+      saveDB();
+      updateAuthUI();
+      document.getElementById('login-modal').hidden = true;
+      showToast('Signed out. Tap Login anytime to sign back in.');
     }
 
     function formatFileSize(bytes) {
@@ -2156,26 +2417,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function loginAs(type) {
-      if (type === 'company_only') {
-        isCompanyOnlyLogin = true;
+      isLoggedIn = true;
+      isCompanyOnlyLogin = false;
+      if (type === 'company' || type === 'company_only') {
         const raw = (document.getElementById('company-login-name').value || '').trim().replace(/^@+/, '');
         activeHandle = '@' + (raw ? raw.toLowerCase().replace(/\s+/g, '_') : 'northstar_hr');
         document.getElementById('login-modal').hidden = true;
         setAccountMode('company', true);
-        showToast('Logged in as Company Only (' + activeHandle + ')');
+        showToast('Signed in as ' + activeHandle + ' (Personal & Company profiles active)');
       } else {
-        isCompanyOnlyLogin = false;
         activeHandle = '@ananthu';
         document.getElementById('login-modal').hidden = true;
         setAccountMode('personal', true);
-        showToast('Logged in as Individual (' + activeHandle + ')');
+        showToast('Signed in as ' + activeHandle + ' (Personal & Company profiles active)');
       }
-      avyraDB.account = { currentAccountMode, isCompanyOnlyLogin, activeHandle };
+      updateAuthUI();
+      avyraDB.account = { currentAccountMode, isCompanyOnlyLogin: false, activeHandle, isLoggedIn: true };
       saveDB();
     }
 
     function setAccountMode(mode, silent) {
-      if (isCompanyOnlyLogin && mode === 'personal') return;
       currentAccountMode = mode;
       const isCompany = (mode === 'company');
 
@@ -2184,30 +2445,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('desk-mode-personal').className = isCompany ? inactivePill : activePill;
       document.getElementById('desk-mode-company').className = isCompany ? activePill : inactivePill;
 
-      const mobActive = 'px-gutter-sm py-gutter-xs rounded-full bg-light-surface-bright text-light-primary shadow-sm';
-      const mobInactive = 'px-gutter-sm py-gutter-xs rounded-full bg-transparent text-light-on-surface-variant';
+      const mobActive = 'w-full px-gutter-sm py-gutter-xs rounded-full bg-light-surface-bright text-light-primary shadow-sm text-center';
+      const mobInactive = 'w-full px-gutter-sm py-gutter-xs rounded-full bg-transparent text-light-on-surface-variant text-center';
       document.getElementById('mob-mode-personal').className = isCompany ? mobInactive : mobActive;
       document.getElementById('mob-mode-company').className = isCompany ? mobActive : mobInactive;
 
-      document.getElementById('desk-mode-switcher').hidden = isCompanyOnlyLogin;
-      document.getElementById('mob-mode-switcher').hidden = isCompanyOnlyLogin;
-      document.getElementById('rail-back-personal').hidden = isCompanyOnlyLogin;
+      document.getElementById('desk-mode-switcher').hidden = false;
+      document.getElementById('mob-mode-switcher').hidden = false;
+      document.getElementById('rail-back-personal').hidden = false;
 
       document.getElementById('desk-account-id').textContent = 'ID: ' + activeHandle;
-      document.getElementById('desk-account-sub').textContent = isCompanyOnlyLogin
-        ? 'COMPANY-ONLY ACCOUNT'
-        : (isCompany ? 'COMPANY WORKSPACE' : 'PERSONAL ACCOUNT');
-      document.getElementById('desk-mode-badge').textContent = isCompanyOnlyLogin
-        ? 'Company Only'
-        : (isCompany ? 'Company' : 'Personal');
-      document.getElementById('mob-account-id').textContent = isCompanyOnlyLogin
-        ? activeHandle + ' · Company Only'
-        : (activeHandle + (isCompany ? ' · Company' : ' · Personal'));
+      document.getElementById('desk-account-sub').textContent = isCompany ? 'COMPANY WORKSPACE' : 'PERSONAL ACCOUNT';
+      document.getElementById('desk-mode-badge').textContent = isCompany ? 'Company' : 'Personal';
+      document.getElementById('mob-account-id').textContent = activeHandle + (isCompany ? ' · Company' : ' · Personal');
 
-      document.getElementById('desk-footer-title').textContent = isCompanyOnlyLogin ? 'Company-Only Account' : 'One ID, Two Modes';
-      document.getElementById('desk-footer-desc').textContent = isCompanyOnlyLogin
-        ? 'Logged in directly as a hiring company. No personal profile required.'
-        : 'Use your Personal account to showcase skills & find work, or switch to Company anytime to hire talent.';
+      document.getElementById('desk-footer-title').textContent = 'One ID, Two Profiles';
+      document.getElementById('desk-footer-desc').textContent =
+        'Both individuals and companies can create and switch between Personal and Company profiles anytime.';
 
       document.getElementById('desk-nav-personal').hidden = isCompany;
       document.getElementById('desk-nav-company').hidden = !isCompany;
@@ -2216,11 +2470,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('rail-personal').hidden = isCompany;
       document.getElementById('rail-company').hidden = !isCompany;
 
-      avyraDB.account = { currentAccountMode, isCompanyOnlyLogin, activeHandle };
+      updateAuthUI();
+      avyraDB.account = { currentAccountMode, isCompanyOnlyLogin: false, activeHandle, isLoggedIn };
       saveDB();
 
       switchView(isCompany ? 'company' : 'home');
-      if (!silent) showToast(isCompany ? 'Switched to Company Workspace' : 'Switched to Personal Account');
+      if (!silent) showToast(isCompany ? 'Switched to Company Workspace' : 'Switched to Personal Profile');
     }
 
     // World's All Works (12 Global Sectors covering all professions & trades)
@@ -2871,6 +3126,133 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
     }
 
+    function renderHomeWorkCard(title, desc, files) {
+      const homeGrid = document.getElementById('home-feed-grid');
+      if (!homeGrid) return;
+
+      const list = Array.isArray(files) ? files : [];
+      const firstImg = list.find(f => f.type && f.type.startsWith('image/') && f.dataUrl);
+      const id = avyraDB.profile.identity || {};
+      const authorName = id.name || 'Ananthu';
+      const authorHeadline = id.headline || 'People Operations & CX Specialist';
+      const initials = authorName.split(' ').filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || 'AN';
+
+      const card = document.createElement('article');
+      card.className = 'bg-light-surface-bright border border-light-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col justify-between';
+
+      const media = document.createElement('div');
+      media.className = 'w-full h-48 bg-light-surface-container relative overflow-hidden flex items-center justify-center';
+      if (firstImg) {
+        const img = document.createElement('img');
+        img.src = firstImg.dataUrl;
+        img.alt = title;
+        img.className = 'w-full h-full object-cover';
+        media.appendChild(img);
+      } else {
+        const placeholder = document.createElement('div');
+        placeholder.className = 'w-full h-full bg-gradient-to-br from-navy to-light-primary-container text-on-navy p-gutter-lg flex flex-col items-center justify-center gap-gutter-xs text-center';
+        const icon = document.createElement('span');
+        icon.className = 'material-symbols-outlined text-headline-lg text-gold';
+        icon.setAttribute('aria-hidden', 'true');
+        icon.textContent = list.length ? 'attachment' : 'workspace_premium';
+        const cap = document.createElement('span');
+        cap.className = 'text-label-lg';
+        cap.textContent = list.length ? list.map(f => f.name).join(', ') : title;
+        placeholder.appendChild(icon);
+        placeholder.appendChild(cap);
+        media.appendChild(placeholder);
+      }
+      card.appendChild(media);
+
+      const content = document.createElement('div');
+      content.className = 'p-gutter-lg flex flex-col gap-gutter-md flex-1 justify-between';
+
+      const topBlock = document.createElement('div');
+      topBlock.className = 'flex flex-col gap-gutter-sm';
+
+      const headerRow = document.createElement('div');
+      headerRow.className = 'flex items-center justify-between gap-gutter-sm';
+
+      const authorWrap = document.createElement('div');
+      authorWrap.className = 'flex items-center gap-gutter-sm';
+      const avatar = document.createElement('div');
+      avatar.className = 'w-10 h-10 rounded-lg bg-navy text-on-navy flex items-center justify-center font-headline shrink-0';
+      avatar.textContent = initials;
+      const authorMeta = document.createElement('div');
+      authorMeta.className = 'flex flex-col';
+      const nameSpan = document.createElement('span');
+      nameSpan.className = 'text-title-md text-light-on-surface';
+      nameSpan.textContent = authorName;
+      const roleSpan = document.createElement('span');
+      roleSpan.className = 'text-body-sm text-light-on-surface-variant';
+      roleSpan.textContent = authorHeadline;
+      authorMeta.appendChild(nameSpan);
+      authorMeta.appendChild(roleSpan);
+      authorWrap.appendChild(avatar);
+      authorWrap.appendChild(authorMeta);
+
+      const badge = document.createElement('span');
+      badge.className = 'px-gutter-sm py-gutter-xs rounded-full bg-gold text-on-gold text-label-sm shrink-0';
+      badge.textContent = 'New Work';
+
+      headerRow.appendChild(authorWrap);
+      headerRow.appendChild(badge);
+      topBlock.appendChild(headerRow);
+
+      const titleEl = document.createElement('h3');
+      titleEl.className = 'text-title-md text-light-on-surface font-headline';
+      titleEl.textContent = title;
+      topBlock.appendChild(titleEl);
+
+      const descEl = document.createElement('p');
+      descEl.className = 'text-body-sm text-light-on-surface-variant text-pretty';
+      descEl.textContent = desc;
+      topBlock.appendChild(descEl);
+
+      if (list.length > 0) {
+        const filesWrap = document.createElement('div');
+        filesWrap.className = 'flex flex-wrap gap-gutter-xs';
+        list.forEach(f => {
+          const chip = document.createElement('span');
+          chip.className = 'px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface truncate max-w-full';
+          chip.textContent = '📎 ' + f.name;
+          filesWrap.appendChild(chip);
+        });
+        topBlock.appendChild(filesWrap);
+      }
+
+      content.appendChild(topBlock);
+
+      const footer = document.createElement('div');
+      footer.className = 'flex flex-wrap items-center justify-between pt-gutter-sm border-t border-light-outline-variant gap-gutter-xs';
+      const tag = document.createElement('span');
+      tag.className = 'text-label-sm text-light-primary shrink-0';
+      tag.textContent = 'Work Showcase';
+
+      const actions = document.createElement('div');
+      actions.className = 'flex items-center gap-gutter-xs';
+      const likeBtn = document.createElement('button');
+      likeBtn.type = 'button';
+      likeBtn.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-bright border border-light-outline-variant text-light-primary text-label-sm';
+      likeBtn.onclick = () => likeShowcase(likeBtn);
+      likeBtn.innerHTML = '<span class="material-symbols-outlined text-body-md" aria-hidden="true">favorite</span><span class="like-num tabular-nums">1</span>';
+
+      const profBtn = document.createElement('button');
+      profBtn.type = 'button';
+      profBtn.className = 'px-gutter-md py-gutter-xs rounded bg-navy text-on-navy text-label-sm';
+      profBtn.textContent = 'Profile';
+      profBtn.onclick = () => switchView('profile');
+
+      actions.appendChild(likeBtn);
+      actions.appendChild(profBtn);
+      footer.appendChild(tag);
+      footer.appendChild(actions);
+      content.appendChild(footer);
+
+      card.appendChild(content);
+      homeGrid.prepend(card);
+    }
+
     function renderWorkCard(title, desc, files) {
       const grid = document.getElementById('work-grid');
       const art = document.createElement('article');
@@ -2924,21 +3306,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       art.appendChild(body);
-      grid.appendChild(art);
+      if (grid) grid.prepend(art);
       const countEl = document.getElementById('showcase-count');
-      countEl.textContent = String(parseInt(countEl.textContent, 10) + 1);
+      if (countEl) countEl.textContent = String((parseInt(countEl.textContent, 10) || 0) + 1);
+      renderHomeWorkCard(title, desc, list);
     }
 
     async function submitNewWork() {
       const titleInput = document.getElementById('new-work-title');
       const descInput = document.getElementById('new-work-desc');
       const fileInput = document.getElementById('new-work-file');
+      if (!pendingWorkFiles.length && fileInput && fileInput.files && fileInput.files.length) {
+        pendingWorkFiles = await readFilesForDB(fileInput.files);
+      }
       const title = titleInput.value.trim() || (pendingWorkFiles[0] ? pendingWorkFiles[0].name : '');
       const desc = descInput.value.trim() || (pendingWorkFiles.length ? pendingWorkFiles.length + ' attached file(s)' : 'Verified project showcase');
-      if (!title) return;
+      if (!title) {
+        showToast('Please enter a project title or attach a file.');
+        return;
+      }
 
       const files = pendingWorkFiles.slice();
       renderWorkCard(title, desc, files);
+      if (!Array.isArray(avyraDB.profile.works)) avyraDB.profile.works = [];
       avyraDB.profile.works.push({ title, desc, files });
       saveDB();
 
@@ -2948,7 +3338,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       pendingWorkFiles = [];
       document.getElementById('new-work-file-preview').innerHTML = '';
       document.getElementById('add-work-modal').hidden = true;
-      showToast('Uploaded showcase: ' + title);
+      showToast('Uploaded showcase to Profile & Home feed!');
     }
 
     function likeShowcase(btn) {
@@ -2963,34 +3353,126 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         : 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-primary-container text-light-on-primary-container text-label-sm';
     }
 
-    function renderAppreciationCard(giver, badge, note) {
-      const initials = giver.split(' ').filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || 'VP';
-      const list = document.getElementById('appreciation-list');
-      const art = document.createElement('article');
-      art.className = 'p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-start gap-gutter-md';
-      art.innerHTML = `<div class="w-10 h-10 rounded-lg bg-gold text-on-gold flex items-center justify-center font-headline shrink-0"></div><div class="flex flex-col gap-gutter-xs flex-1"><div class="flex flex-wrap items-center justify-between gap-gutter-xs"><span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface"></span><span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container text-label-sm"></span></div><p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant text-pretty"></p></div>`;
-      art.querySelector('.font-headline').textContent = initials;
-      const spans = art.querySelectorAll('span');
-      spans[0].textContent = giver;
-      spans[1].textContent = badge;
-      art.querySelector('p').textContent = '"' + note + '"';
-      list.prepend(art);
-      const totalEl = document.getElementById('appreciation-total');
-      if (totalEl) totalEl.textContent = String((parseInt(totalEl.textContent, 10) || 0) + 1);
+    let showHiddenAppreciations = false;
+
+    function openAppreciationModal(targetName) {
+      if (!avyraDB.account.isLoggedIn) {
+        openLoginModal();
+        showToast('Sign in to give appreciation to others.');
+        return;
+      }
+      const handle = (avyraDB.account.activeHandle || '@ananthu').replace('@', '').toLowerCase();
+      if (targetName && targetName.toLowerCase().includes(handle)) {
+        showToast('You cannot give appreciation to yourself.');
+        return;
+      }
+      document.getElementById('apprec-target').value = targetName || '';
+      document.getElementById('apprec-target-display').textContent = targetName || 'Peer';
+      const modeLabel = avyraDB.account.currentAccountMode === 'company' ? 'Company' : 'Personal';
+      document.getElementById('apprec-from-display').textContent = `From: ${avyraDB.account.activeHandle || '@ananthu'} · ${modeLabel}`;
+      document.getElementById('apprec-note').value = '';
+      document.getElementById('appreciation-modal').hidden = false;
     }
 
     function submitAppreciation() {
-      const giver = document.getElementById('apprec-giver').value.trim() || 'Verified Peer';
+      const target = document.getElementById('apprec-target').value.trim();
       const badge = document.getElementById('apprec-badge').value;
       const note = document.getElementById('apprec-note').value.trim();
-      if (!note) return;
-      renderAppreciationCard(giver, badge, note);
-      avyraDB.profile.appreciations.push({ giver, badge, note });
+      if (!target) {
+        showToast('Select another individual or company to appreciate.');
+        return;
+      }
+      const handle = (avyraDB.account.activeHandle || '@ananthu').replace('@', '').toLowerCase();
+      if (target.toLowerCase().includes(handle)) {
+        showToast('You cannot give appreciation to yourself.');
+        return;
+      }
+      if (!note) {
+        showToast('Please write a short note before sending.');
+        return;
+      }
+      if (!Array.isArray(avyraDB.profile.givenAppreciations)) avyraDB.profile.givenAppreciations = [];
+      avyraDB.profile.givenAppreciations.push({
+        to: target,
+        from: avyraDB.account.activeHandle || '@ananthu',
+        mode: avyraDB.account.currentAccountMode || 'personal',
+        badge,
+        note,
+        at: new Date().toISOString()
+      });
       saveDB();
-      document.getElementById('apprec-giver').value = '';
       document.getElementById('apprec-note').value = '';
       document.getElementById('appreciation-modal').hidden = true;
-      showToast('Appreciation added to profile!');
+      showToast(`Appreciation sent to ${target.split(' · ')[0]}!`);
+    }
+
+    function toggleHideAppreciation(apprecId) {
+      if (!Array.isArray(avyraDB.profile.hiddenAppreciations)) avyraDB.profile.hiddenAppreciations = [];
+      const idx = avyraDB.profile.hiddenAppreciations.indexOf(apprecId);
+      if (idx >= 0) {
+        avyraDB.profile.hiddenAppreciations.splice(idx, 1);
+        showToast('Appreciation is now visible on your profile.');
+      } else {
+        avyraDB.profile.hiddenAppreciations.push(apprecId);
+        showToast('Appreciation hidden from your profile.');
+      }
+      saveDB();
+      syncAppreciationVisibility();
+    }
+
+    function toggleHideAllAppreciations() {
+      avyraDB.profile.hideAllAppreciations = !avyraDB.profile.hideAllAppreciations;
+      saveDB();
+      syncAppreciationVisibility();
+      showToast(avyraDB.profile.hideAllAppreciations ? 'Appreciation & Kudos hidden from profile.' : 'Appreciation & Kudos visible on profile.');
+    }
+
+    function toggleShowHiddenAppreciations() {
+      showHiddenAppreciations = !showHiddenAppreciations;
+      syncAppreciationVisibility();
+    }
+
+    function syncAppreciationVisibility() {
+      const hiddenIds = Array.isArray(avyraDB.profile.hiddenAppreciations) ? avyraDB.profile.hiddenAppreciations : [];
+      const hideAll = !!avyraDB.profile.hideAllAppreciations;
+      const list = document.getElementById('appreciation-list');
+      const banner = document.getElementById('appreciation-hidden-banner');
+      const secBtnIcon = document.getElementById('apprec-section-toggle-icon');
+      const secBtnLabel = document.getElementById('apprec-section-toggle-label');
+      const showHiddenBtn = document.getElementById('apprec-show-hidden-btn');
+      const showHiddenLabel = document.getElementById('apprec-show-hidden-label');
+
+      if (list) list.hidden = hideAll;
+      if (banner) banner.hidden = !hideAll;
+      if (secBtnIcon) secBtnIcon.textContent = hideAll ? 'visibility' : 'visibility_off';
+      if (secBtnLabel) secBtnLabel.textContent = hideAll ? 'Show All' : 'Hide All';
+
+      let hiddenCount = 0;
+      document.querySelectorAll('#appreciation-list .appreciation-card').forEach(card => {
+        const id = card.getAttribute('data-apprec-id');
+        const isHidden = hiddenIds.includes(id);
+        if (isHidden) hiddenCount++;
+        card.hidden = isHidden && !showHiddenAppreciations;
+        card.classList.toggle('opacity-60', isHidden && showHiddenAppreciations);
+        const btn = card.querySelector('.apprec-hide-btn');
+        if (btn) {
+          const icon = btn.querySelector('.material-symbols-outlined');
+          const lbl = btn.querySelector('span:last-child');
+          if (icon) icon.textContent = isHidden ? 'visibility' : 'visibility_off';
+          if (lbl) lbl.textContent = isHidden ? 'Unhide' : 'Hide';
+        }
+      });
+
+      if (showHiddenBtn && showHiddenLabel) {
+        showHiddenBtn.hidden = hideAll || hiddenCount === 0;
+        showHiddenLabel.textContent = showHiddenAppreciations ? `Hide hidden (${hiddenCount})` : `Show hidden (${hiddenCount})`;
+      }
+
+      const totalEl = document.getElementById('appreciation-total');
+      if (totalEl) {
+        const visibleTotal = hideAll ? 0 : Math.max(0, 42 - hiddenCount);
+        totalEl.textContent = String(visibleTotal);
+      }
     }
 
     // Marketplace Interactions
@@ -3162,16 +3644,103 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       showToast(avyraDB.theme === 'dark' ? 'Dark mode enabled' : 'Light mode enabled');
     }
 
+    let setupProfileType = 'both';
+
+    function selectSetupType(type) {
+      setupProfileType = type;
+      const activeCls = 'px-gutter-sm py-gutter-sm rounded-lg bg-light-primary-container text-light-on-primary-container text-label-sm';
+      const inactiveCls = 'px-gutter-sm py-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant text-light-on-surface text-label-sm';
+      document.getElementById('setup-type-both').className = type === 'both' ? activeCls : inactiveCls;
+      document.getElementById('setup-type-personal').className = type === 'personal' ? activeCls : inactiveCls;
+      document.getElementById('setup-type-company').className = type === 'company' ? activeCls : inactiveCls;
+    }
+
+    function openProfileSetupModal() {
+      const loginModal = document.getElementById('login-modal');
+      if (loginModal) loginModal.hidden = true;
+      const id = avyraDB.profile.identity || {};
+      document.getElementById('setup-display-name').value = id.name || 'Ananthu';
+      document.getElementById('setup-handle').value = avyraDB.account.activeHandle || '@ananthu';
+      document.getElementById('setup-headline').value = id.headline || 'People Operations & CX Specialist';
+      document.getElementById('setup-bio').value = id.bio || 'Building high-trust customer experience teams and onboarding playbooks. Experience is just a number—verified through real workshops, live metrics, and peer endorsements.';
+      if (id.sector) document.getElementById('setup-sector').value = id.sector;
+      document.getElementById('setup-visibility').value = avyraDB.profile.isPublic === false ? 'private' : 'public';
+      selectSetupType(id.profileType || 'both');
+      document.getElementById('profile-setup-modal').hidden = false;
+    }
+
+    function applyProfileIdentityUI() {
+      const id = avyraDB.profile.identity;
+      if (!id) return;
+      const nameEl = document.getElementById('profile-display-name');
+      const handleEl = document.getElementById('profile-handle-badge');
+      const headlineEl = document.getElementById('profile-headline-text');
+      const bioEl = document.getElementById('profile-bio-text');
+      const initEl = document.getElementById('profile-avatar-initials');
+      const imgEl = document.getElementById('profile-avatar-img');
+      if (nameEl && id.name) nameEl.textContent = id.name;
+      if (handleEl && id.handle) handleEl.textContent = id.handle;
+      if (headlineEl && id.headline) headlineEl.textContent = id.headline + (id.sector ? ' · ' + id.sector : '');
+      if (bioEl && id.bio) bioEl.textContent = id.bio;
+      if (initEl && id.name) {
+        const initials = id.name.split(' ').filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || 'AV';
+        initEl.textContent = initials;
+        if (imgEl && id.name.toLowerCase() !== 'ananthu') {
+          imgEl.style.display = 'none';
+          initEl.style.display = 'flex';
+        }
+      }
+    }
+
+    function submitProfileSetup() {
+      const name = (document.getElementById('setup-display-name').value || '').trim() || 'Ananthu';
+      const rawHandle = (document.getElementById('setup-handle').value || '').trim().replace(/^@+/, '');
+      const handle = '@' + (rawHandle ? rawHandle.toLowerCase().replace(/\s+/g, '_') : 'ananthu');
+      const sector = document.getElementById('setup-sector').value;
+      const headline = (document.getElementById('setup-headline').value || '').trim() || 'Skill-First Specialist';
+      const bio = (document.getElementById('setup-bio').value || '').trim() || 'Verified through real work, live outcomes, and peer appreciation.';
+      const skillsRaw = (document.getElementById('setup-skills').value || '').trim();
+      const visibility = document.getElementById('setup-visibility').value;
+
+      isLoggedIn = true;
+      activeHandle = handle;
+      isCompanyOnlyLogin = false;
+      avyraDB.profile.identity = { profileType: setupProfileType, name, handle, sector, headline, bio };
+      avyraDB.profile.isPublic = (visibility !== 'private');
+      avyraDB.profile.visibility = visibility;
+
+      if (skillsRaw) {
+        skillsRaw.split(',').map(s => s.trim()).filter(Boolean).forEach(s => {
+          if (!(avyraDB.profile.skills || []).includes(s)) {
+            avyraDB.profile.skills.push(s);
+            renderSkillCard(s);
+          }
+        });
+      }
+
+      const targetMode = (setupProfileType === 'company') ? 'company' : 'personal';
+      avyraDB.account = { currentAccountMode: targetMode, isCompanyOnlyLogin: false, activeHandle: handle, isLoggedIn: true };
+      saveDB();
+
+      applyProfileIdentityUI();
+      applyPrivacyUI();
+      setAccountMode(targetMode, true);
+      document.getElementById('profile-setup-modal').hidden = true;
+      switchView(targetMode === 'company' ? 'company' : 'profile');
+      showToast(`Profile ready for ${name} (${handle})!`);
+    }
+
     // Hydrate saved state from localStorage database on load
     (function hydrateFromDB() {
       applyThemeUI();
       setMarketCurrency(avyraDB.marketCurrency || 'INR', true);
       renderWorldWorksDirectory();
       applyPrivacyUI();
+      applyProfileIdentityUI();
       document.getElementById('work-status-btn').textContent = workStatuses[statusIdx] || 'Open to Work';
       (avyraDB.profile.skills || []).forEach(renderSkillCard);
       (avyraDB.profile.works || []).forEach(w => renderWorkCard(w.title, w.desc, w.files));
-      (avyraDB.profile.appreciations || []).forEach(a => renderAppreciationCard(a.giver, a.badge, a.note));
+      syncAppreciationVisibility();
       (avyraDB.jobs.posted || []).forEach(renderJobCard);
       const applied = avyraDB.jobs.applied || [];
       if (applied.length) {
