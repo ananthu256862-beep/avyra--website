@@ -2873,6 +2873,27 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
     }
 
+    async function uploadImageToSupabaseStorage(dataUrl, fileName) {
+      if (!supabaseClient || !dataUrl || !dataUrl.startsWith('data:')) return null;
+      try {
+        const { data } = await supabaseClient.auth.getUser();
+        const userId = data && data.user ? data.user.id : null;
+        if (!userId) return null;
+        const res = await fetch(dataUrl);
+        const blob = await res.blob();
+        const safeName = String(fileName || 'work.jpg').replace(/[^a-zA-Z0-9._-]/g, '_');
+        const path = `${userId}/${Date.now()}_${safeName}`;
+        const { error } = await supabaseClient.storage
+          .from('avyra-media')
+          .upload(path, blob, { contentType: 'image/jpeg', upsert: true });
+        if (error) return null;
+        const { data: urlData } = supabaseClient.storage.from('avyra-media').getPublicUrl(path);
+        return (urlData && urlData.publicUrl) ? urlData.publicUrl : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
     function readFilesForDB(fileList) {
       const files = Array.from(fileList || []);
       return Promise.all(files.map(file => new Promise(resolve => {
@@ -2887,7 +2908,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const reader = new FileReader();
           reader.onload = async () => {
             const raw = typeof reader.result === 'string' ? reader.result : null;
-            meta.dataUrl = raw ? await compressImageDataUrl(raw, 960, 0.78) : null;
+            const compressed = raw ? await compressImageDataUrl(raw, 960, 0.78) : null;
+            const cloudUrl = compressed ? await uploadImageToSupabaseStorage(compressed, meta.name) : null;
+            if (cloudUrl) {
+              meta.cloudUrl = cloudUrl;
+              meta.dataUrl = cloudUrl;
+            } else {
+              meta.dataUrl = compressed;
+            }
             resolve(meta);
           };
           reader.onerror = () => {
