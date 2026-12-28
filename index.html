@@ -215,14 +215,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </div>
 
-        <!-- Standard Login Form -->
+        <!-- Standard Login Form (Supabase Session Required) -->
         <form onsubmit="submitAuthLogin(event)" class="flex flex-col gap-gutter-sm">
           <div class="flex flex-col gap-gutter-xs">
-            <label for="auth-username" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Handle, Email, or Company ID</label>
-            <input id="auth-username" type="text" placeholder="e.g. @ananthu or northstar_hr" autocomplete="username" class="w-full p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface">
+            <label for="auth-username" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Email or Handle</label>
+            <input id="auth-username" type="text" placeholder="you@example.com" autocomplete="username" class="w-full p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface">
           </div>
           <div class="flex flex-col gap-gutter-xs">
-            <label for="auth-password" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Password</label>
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <label for="auth-password" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Password</label>
+              <button type="button" onclick="openResetPasswordModal()" class="text-label-sm text-light-primary">Forgot password?</button>
+            </div>
             <div class="relative flex items-center">
               <input id="auth-password" type="password" placeholder="Enter password" autocomplete="current-password" class="w-full p-gutter-sm pr-16 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface">
               <button id="auth-pw-toggle" type="button" onclick="toggleAuthPassword()" class="absolute right-3 text-label-sm text-light-primary">Show</button>
@@ -232,21 +235,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <input id="auth-remember-chk" type="checkbox" checked class="rounded border-light-outline-variant text-light-primary">
             <span data-design-text-token="body-sm">Remember this device</span>
           </label>
-          <button type="submit" class="w-full py-gutter-sm mt-gutter-xs rounded-lg bg-navy text-on-navy text-label-lg">Log In</button>
+          <button id="auth-login-submit-btn" type="submit" class="w-full py-gutter-sm mt-gutter-xs rounded-lg bg-navy text-on-navy text-label-lg">Log In</button>
         </form>
-
-        <div class="flex items-center gap-gutter-sm">
-          <div class="flex-1 h-px bg-light-outline-variant"></div>
-          <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">OR SWITCH ACCOUNT</span>
-          <div class="flex-1 h-px bg-light-outline-variant"></div>
-        </div>
-
-        <!-- Quick Account Pills -->
-        <div class="flex flex-wrap justify-center gap-gutter-xs">
-          <button type="button" onclick="quickSignIn(&#39;@ananthu&#39;, &#39;personal&#39;)" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-primary text-label-sm">@ananthu</button>
-          <button type="button" onclick="quickSignIn(&#39;@northstar_hr&#39;, &#39;company&#39;)" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-primary text-label-sm">@northstar_hr</button>
-          <button type="button" onclick="quickSignIn(&#39;@greenvalley_coop&#39;, &#39;company&#39;)" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-primary text-label-sm">@greenvalley_coop</button>
-        </div>
       </div>
 
       <!-- Sign Up Card -->
@@ -256,6 +246,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </div>
   </section>
+
+  <!-- Password Reset Request Modal -->
+  <div id="reset-password-modal" hidden class="fixed inset-0 z-40 bg-navy/60 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-md bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">Reset Password</h3>
+        <button type="button" onclick="document.getElementById(&#39;reset-password-modal&#39;).hidden = true" aria-label="Close modal" class="p-gutter-xs rounded text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Enter your account email and we will send a Supabase password recovery link.</p>
+      <input id="reset-email-input" type="email" placeholder="you@example.com" class="w-full p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface">
+      <button type="button" onclick="sendPasswordReset()" class="w-full py-gutter-md rounded bg-navy text-on-navy text-label-lg">Send Reset Link</button>
+    </div>
+  </div>
+
+  <!-- Set New Password Modal (Recovery Callback) -->
+  <div id="new-password-modal" hidden class="fixed inset-0 z-40 bg-navy/60 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-md bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">Set New Password</h3>
+        <button type="button" onclick="document.getElementById(&#39;new-password-modal&#39;).hidden = true" aria-label="Close modal" class="p-gutter-xs rounded text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <input id="new-password-input" type="password" placeholder="New password (min 6 characters)" autocomplete="new-password" class="w-full p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface">
+      <button type="button" onclick="completePasswordReset()" class="w-full py-gutter-md rounded bg-gold text-on-gold text-label-lg">Update Password</button>
+    </div>
+  </div>
 
   <!-- Mobile Top Header with Personal / Company Account Switcher -->
   <header id="mobile-top-header" class="lg:hidden sticky top-0 z-20 bg-light-surface-bright border-b border-light-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-xs">
@@ -277,9 +296,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <button id="mob-theme-btn" type="button" onclick="toggleDarkMode()" aria-label="Toggle dark mode" class="p-gutter-xs rounded-full bg-light-surface-container text-light-primary">
         <span id="mob-theme-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
       </button>
-      <button id="mob-auth-btn" type="button" onclick="openAccountModal()" aria-label="Account settings and sign out" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">
+      <button id="mob-auth-btn" type="button" onclick="openAccountModal()" aria-label="Account settings" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">
         <span class="material-symbols-outlined text-body-md" aria-hidden="true">account_circle</span>
         <span id="mob-auth-label">Account</span>
+      </button>
+      <button id="mob-logout-btn" type="button" onclick="signOut()" aria-label="Log out" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container text-label-sm">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">logout</span>
       </button>
     </div>
   </header>
@@ -318,6 +340,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span id="desk-theme-label">Dark</span>
             </button>
           </div>
+          <button id="desk-logout-btn" type="button" onclick="signOut()" class="w-full inline-flex items-center justify-center gap-gutter-xs py-gutter-xs px-gutter-sm rounded bg-light-error-container text-light-on-error-container text-label-sm">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-sm">Log Out</span>
+          </button>
         </div>
 
         <!-- Personal Navigation (Shown ONLY in Personal mode) -->
@@ -401,7 +427,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="grid grid-flow-col auto-cols-[128px] md:grid-flow-row md:grid-cols-5 gap-gutter-sm overflow-x-auto pb-gutter-xs">
             <div class="p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center text-center gap-gutter-xs">
               <div class="w-10 h-10 rounded-full bg-light-secondary text-light-on-primary-container flex items-center justify-center font-headline overflow-hidden">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAtpbwYOiI20Ks2ZysnZ-Qndp4aVxeiDXRCVQKN0qpuLnznWM9qgT2hoAqcf_ahfDltdfqGC3LMzYTdnIYBf7vJVycsOCGPmXC5NAsEYLs8FIAUGIro_HFfhzraDLZWlQpxdTiGKM_5Eci7gloa02enItyeFC64FOlQf5sldoQ_GbtU8t60JId7Y1zFSdKWqyfvTw7ChIrWXrYgHQFTRKkYlk_eRYCUTUHlO_FBvqj_iG7Ypo0" alt="Maya R." onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;;" class="w-full h-full object-cover">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA65s1WueIi2bTXoxHMhfGRDC082N3bDYnyxmtbXKzb4XdbR8UhatDtMzPkW62zDViFI4ZwFEUKi6SBeZCC1FK-ZipviOyOpRj6wuI00ulbrorUTt9vfbusGDYB22fJ_zOUckdkJp9rJncYuWg4aaKOTBGf9fPl34Ggr1sqJhSuXjOLUlmblpagF8CDfGAbhgPr0rhowps_FcJK7ZTeAGUGzB1Lod7cWunzRQmaKk9MgX1BEs4" alt="Maya R." onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;;" class="w-full h-full object-cover">
                 <span style="display:none;" class="text-label-sm w-full h-full items-center justify-center">MR</span>
               </div>
               <span class="text-label-sm text-light-on-surface truncate w-full">Maya R.</span>
@@ -439,13 +465,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <section id="home-feed-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
           <article class="bg-light-surface-bright border border-light-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col justify-between">
             <div class="w-full h-48 bg-light-surface-container relative overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBkqNShZG98yfN0zU0sHNJP6ORx348UG3dfDlzwa4XsLSaDrkD-rFf0TChBfAGf6nd130S73ooeeCKhIIwlq5GYR0lcM2W-Vg9-nwSTWI9JqJbc9ffoeACTCLbxAMg8pu_60Ki1PAd8mEomndyC5U44i74u9Gif6Hu8w-3EqRVemuAP4iQJD0-55cBQmH6_yRWAhXkMCpnVPR4ezVvNvpBh6Y5wn7Vc8vxUO9yLPHqoe2f2VTTEIaUA0kgW" alt="Fintech Checkout UI Showcase" onerror="this.style.display=&#39;none&#39;" class="w-full h-full object-cover">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA2n3HGopM9q9s2NuAC6e7Tw2WwYHV1hrKlr9PfKX9rXgP45CMbk1R6TZ98FrU7OHfmkC2nJ5TWRD-3DH64J0Cn6z0WPgtKWrBaQrdNDwKj7KYv2ABNkeIBMgKPn4gJLjr5IxbQUb_dtb9mUtcswOEdgRBfgTCnD5TK1cKacGCuyZEJknXSbKdVJnIyGJ7ZMJEigZjigHiMEf9_tuV2V35tNRB2SucMl_ByBOqoYe1KQhpwk2JO1flYAFEV" alt="Fintech Checkout UI Showcase" onerror="this.style.display=&#39;none&#39;" class="w-full h-full object-cover">
             </div>
             <div class="p-gutter-lg flex flex-col gap-gutter-md">
               <div class="flex items-center justify-between gap-gutter-sm">
                 <div class="flex items-center gap-gutter-sm">
                   <div class="w-10 h-10 rounded-lg bg-light-secondary text-light-on-primary-container flex items-center justify-center font-headline overflow-hidden shrink-0">
-                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAtpbwYOiI20Ks2ZysnZ-Qndp4aVxeiDXRCVQKN0qpuLnznWM9qgT2hoAqcf_ahfDltdfqGC3LMzYTdnIYBf7vJVycsOCGPmXC5NAsEYLs8FIAUGIro_HFfhzraDLZWlQpxdTiGKM_5Eci7gloa02enItyeFC64FOlQf5sldoQ_GbtU8t60JId7Y1zFSdKWqyfvTw7ChIrWXrYgHQFTRKkYlk_eRYCUTUHlO_FBvqj_iG7Ypo0" alt="Maya R." onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;;" class="w-full h-full object-cover">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrA65s1WueIi2bTXoxHMhfGRDC082N3bDYnyxmtbXKzb4XdbR8UhatDtMzPkW62zDViFI4ZwFEUKi6SBeZCC1FK-ZipviOyOpRj6wuI00ulbrorUTt9vfbusGDYB22fJ_zOUckdkJp9rJncYuWg4aaKOTBGf9fPl34Ggr1sqJhSuXjOLUlmblpagF8CDfGAbhgPr0rhowps_FcJK7ZTeAGUGzB1Lod7cWunzRQmaKk9MgX1BEs4" alt="Maya R." onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;;" class="w-full h-full object-cover">
                     <span style="display:none;" data-design-text-token="label-lg" class="text-label-lg w-full h-full items-center justify-center">MR</span>
                   </div>
                   <div class="flex flex-col">
@@ -477,7 +503,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <article class="bg-light-surface-bright border border-light-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col justify-between">
             <div class="w-full h-48 bg-light-surface-container relative overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrClAMJRejiJT5MyZ1ffiUcyrcd2UXlO3LixGB3gOoxOPLrUP5jvqUiixUss9NvRVYlUjuOz0RHoI3lWAD0eNyx5lAm61HZdp6HfB4IL486vXPhUgoRLFKT_uAOjV1pQp5Lwhd4hySjXJMKvriXt-I7YGHdc3_eETXV6PJDs-P3yImG_NnQYvlbNo898el0KGfhwTGYUJRoomdAFivF7j9MY0ktqyauGe5Vsq8FrNM7Ogyu_693FY0waL8NGEapKOIkh" alt="Commercial Copper Manifold &amp; Solar Install" onerror="this.style.display=&#39;none&#39;" class="w-full h-full object-cover">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAojRpexNthHmgJ0KYYXKXbGsO4Vw2S5HGdXslt0fvj-9HUTJwhf4OLgiFrn5RTqsOuWbBkEERFq1Rj74wpLCtlUbEwPlCPmL4ASMmN90fIdq3Z40EDFxHOjslllqDN9EbX_MT77pBSuM_pzbW-_2A8setVSMmPO61fdtnW7DMu_AgMqrerT4H4iDp7hk7GNGaFv3tcuhSJl9EPkS6TzLye5LhY_6hetpSDZWMxrFh3UjchXmCLdTmkHC0CuvbRzLwg" alt="Commercial Copper Manifold &amp; Solar Install" onerror="this.style.display=&#39;none&#39;" class="w-full h-full object-cover">
             </div>
             <div class="p-gutter-lg flex flex-col gap-gutter-md">
               <div class="flex items-center justify-between gap-gutter-sm">
@@ -1468,12 +1494,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="px-gutter-xl pb-gutter-xl flex flex-col gap-gutter-md">
             <div class="flex flex-wrap items-end justify-between gap-gutter-md -mt-10 relative z-10">
               <div class="w-20 h-20 rounded-xl bg-navy text-on-navy border-4 border-light-surface-bright shadow-md overflow-hidden flex items-center justify-center font-headline shrink-0">
-                <img id="profile-avatar-img" src="https://lh3.googleusercontent.com/aida/ALJJyrChCcLrfGC3i7uoQM0iP1HFtjy8-iHWOyIlWI4nAXjn-RrCBEGkseDDSkXo9qQrh_U-EDPxv-8f5Kjj5OqoGBnvJdT4bLwp5ao8Ptp7v1I_5Z0KUQ1qeCfLCWBPZ9LXr-XfWXhiyRJKwrBgyx5ETXwPb_CxtKGCFC_GWA1hVEYXNF-9ST0__uVvfgwi2LqzIJcR80YNjZOLdA1F_80ABqNrRflN0W7ZBhnY-GA97g7k1YUtMJsyGOThCA" alt="Ananthu" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;;" class="w-full h-full object-cover">
+                <img id="profile-avatar-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCX-W8kxZkF5CqqnpcUwvRGalJXdeSpw7N4W-k7pwMu54Kv603xKVoAXIClXjUxSnSOiRVRv8sUb2A7W_8lEIQTBaVnlqqydgF0kPjhHgxnos0R2m6lEx9CbKBs_Vop79sQPLCnyAz2zG8dxwvnNwE7q-81NXuTJChycondSJdVE3gKETVLTKW3iTJoskFcxomiGhuAybkNbT1SKp8dZoVD8kw6-Ui8Z2gMgDGqnyd3Y389IfxbVvbzpQ" alt="Ananthu" onerror="this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;flex&#39;;" class="w-full h-full object-cover">
                 <span id="profile-avatar-initials" style="display:none;" data-design-text-token="headline-md" class="font-headline text-headline-md w-full h-full items-center justify-center">AN</span>
               </div>
 
               <div class="flex flex-wrap items-center gap-gutter-sm">
                 <button id="work-status-btn" type="button" onclick="cycleWorkStatus()" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">Open to Work</button>
+                <label for="profile-avatar-input" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant text-light-primary text-label-sm cursor-pointer">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">photo_camera</span>
+                  <span data-design-text-token="label-sm">Upload Photo</span>
+                </label>
+                <input id="profile-avatar-input" type="file" accept="image/*" hidden onchange="uploadProfilePhoto(this)">
                 <button type="button" onclick="openProfileSetupModal()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-gold text-on-gold text-label-sm">
                   <span class="material-symbols-outlined text-body-sm" aria-hidden="true">edit_square</span>
                   <span>Setup / Edit</span>
@@ -1716,7 +1747,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div id="work-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
             <article class="rounded-lg border border-light-outline-variant overflow-hidden bg-light-surface-container-low">
               <div class="h-36 bg-light-surface-container overflow-hidden">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCa0O7k--fCD7zGk_O4pe29K12VECtAsus5zzFt3nizTvjP08N1Ul6sRevA4IUL9V45fmg-WAQm9EHe6dLBpqeoq_HyINcWYzT7MenersnlR_xUqmM_MP30wMN_rTnv8CaQjx6aqNrReOZMsJ116iRRmkCPrPhIGxhYGwT22tQ9Kp0qrAdQqJSCjX_rHTr7L5WDKDhb86xbdBOfPNgncNuWxEsrIkjpfx3AqVpa7cLmC-WqmQKZAa7f7eyuyw" alt="CX Retention Dashboard" onerror="this.style.display=&#39;none&#39;" class="w-full h-full object-cover">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDdRfXEG1SyEeK2c8nVZV-sNcneQBjnWV5sG8C4CXHRqlHYQVBaW-UoJ5VB2PAX3LFLD_tubvA9N0RgQ8aFnPU2Er2baafNF4s-4X3PWA1OLztNXE8EiZgdiZaBe66bGgqg_Dn9sNupIEXPbHDHfjpStC1xNVBsP1i336GEIl-_EDNx5uE9_qsSbLr29d7G-LXzWrDwcxKKjkXUBx--fH6_jsLW0A92SFx6iPbi17_52BC4igpxkXqxKGTaXg" alt="CX Retention Dashboard" onerror="this.style.display=&#39;none&#39;" class="w-full h-full object-cover">
               </div>
               <div class="p-gutter-md flex flex-col gap-gutter-xs">
                 <span data-design-text-token="title-md" class="text-title-md text-light-on-surface">CX Onboarding Playbook</span>
@@ -1732,7 +1763,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </article>
             <article class="rounded-lg border border-light-outline-variant overflow-hidden bg-light-surface-container-low">
               <div class="h-36 bg-light-surface-container overflow-hidden">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDrO7rp_-KEezfvK79-S7U_nXfA-xRp9-KUmuGBIuQtKKKBrdbPPB5BlPlg1yu_tpZs0hmEwE3mnRnwLSJ_EjelKgFGh1DMauHP0icTDJk1VxnssD7qje6zFXRH01K2kmA2mxnazQD_1WXmvbtSEgXL0u9mPnzYZ9Iu7hHzPG0oNiJpEhrn7WlBNrN7GwjxrEUc0LeWn0lcVMKcWayY3WYn6BhWFlTPsJ1D_8oFUbOzI4ojXqbgsxlD0uRBHB2amq0" alt="Team Coaching Workshop Reel" onerror="this.style.display=&#39;none&#39;" class="w-full h-full object-cover">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBMlVJgQsIHn7ENqFHx05HK7bv_CMBBK3Z7JUPPxD5xmX616ff-TvEBiuujTgPPxJuY-BhnKEtB6Dq7xrw8hGHl_dY92OBFprA8nNw1F5owsasTKjI9mlbXrwHk48tgz9NsXVUM6257pPoDP8d-Z--meSaIoBrhYaGN4K4PZAqIfxlYAFidmCGhVh70eNeJ2Svbm3VNnBfZP-9Co7i-aZj4nujlGqJRB-d6pEtMuzXHIp2dY4zBCeJONdenzYdtw1s" alt="Team Coaching Workshop Reel" onerror="this.style.display=&#39;none&#39;" class="w-full h-full object-cover">
               </div>
               <div class="p-gutter-md flex flex-col gap-gutter-xs">
                 <span data-design-text-token="title-md" class="text-title-md text-light-on-surface">Live Coaching Workshop</span>
@@ -1985,7 +2016,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
           <article class="bg-light-surface-bright border border-light-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col">
             <div class="w-full h-48 bg-light-surface-container overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBn1YPEWkyJ5ckcAPlUlfwo8xuqHyxHWscpV23uJRV2dQtWODKp27SdwoZiWCfcl69qP-n2aoljjvDzo-FeCWaDCZGQN5Ps9RstR3gzhp1RnOf4XcgcnyJ153XU6HarOy1Gzp6GZ3w-_OIB6dPOuJnVmygRlYvgdRXMv-1Bq-Sj7y9R2msNC994Vkh3SYPsLWxshvcUJIaexKvqIUN3DNJGoZQoGYTUPn43IHwTxBjJKbvSEVNVJDqfaLFTiMq9" alt="1 Ton Sona Masoori Rice" onerror="this.style.display=&#39;none&#39;" class="w-full h-full object-cover">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCDKe78A6YcgadcC_gw_fpFGVaB5gPt6UG8mq_97tj-hmI217QV7ou25ChhBZgH_bO6EmtzGN6NQ638F1sDSyFZqAbL6h0NgD1ciVTeQZCoaSeUUnoSA_QZHLOXU7TU2CKOnAJhJLRLfx7Om4Mik7WhTw9eGLgwjTvk1G2KPFM7-P1wS6WnLxuRwKgrj3htP1zAVbSNmawUmSqBP31ikC6L80R1jkX_XjFiWZJvqhA-xKjf80vWCubSVBUvP-l9" alt="1 Ton Sona Masoori Rice" onerror="this.style.display=&#39;none&#39;" class="w-full h-full object-cover">
             </div>
             <div class="p-gutter-lg flex flex-col gap-gutter-md">
               <div class="flex items-start justify-between gap-gutter-sm">
@@ -2007,7 +2038,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <article class="bg-light-surface-bright border border-light-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col">
             <div class="w-full h-48 bg-light-surface-container overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAgkIeXlyzSH6OLIZt4dPH8UcT476pwisHPg5HOg1pj1GFzMBeQo4dlvRulHbd2KY6M6tsXMwnMu2UusTdN6j96NdmhEJUCSugYB3BP5iKBKHUefal5fyVbZ55BHVOa9SFIZfOPhNcij004wHUgSslCGagzZtaM2O4RBZO6GTj3hdUgDfInM_XfDF73zDvOqSlfv6ixY09olayfuSI4zug73GleGVBl3qsTOSBqU1RKmbUdknD_hIII4mUdGAx9w" alt="500 kg Produce &amp; Spices" onerror="this.style.display=&#39;none&#39;" class="w-full h-full object-cover">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXxLw7_OncJqUdG23zj19DLRCcTOCSDLQf3wqZ5-XQOTpW7wAK1EZ0KquxkI2dPiXyO2_DAP_HoeQaYSKV8i5hiAHr5ElcH8nnn-H0zjZEz-bpKMtGewkuaOv5cCooPT-PGiroPGGkSlctmiQy_33bDewAaIwVp9yxj04mjzTZvNvr9Z-XgrLEAzsNhAluV3Q3T9BR6QvgC1UDHKMQ3xIx83uuXOmC2RcJlBQUZCBMkbRTjEbnwXzhu7vg-G6jsg" alt="500 kg Produce &amp; Spices" onerror="this.style.display=&#39;none&#39;" class="w-full h-full object-cover">
             </div>
             <div class="p-gutter-lg flex flex-col gap-gutter-md">
               <div class="flex items-start justify-between gap-gutter-sm">
@@ -2248,8 +2279,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div id="add-work-modal" hidden class="fixed inset-0 z-30 bg-navy/60 flex items-center justify-center p-gutter-md">
       <div class="w-full max-w-md bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-lg flex flex-col gap-gutter-md">
         <div class="flex items-center justify-between">
-          <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">Upload Work Showcase</h3>
-          <button type="button" onclick="document.getElementById(&#39;add-work-modal&#39;).hidden = true" aria-label="Close modal" class="p-gutter-xs rounded text-light-on-surface-variant">
+          <h3 id="add-work-modal-title" data-design-text-token="title-md" class="text-title-md text-light-on-surface">Upload Work Showcase</h3>
+          <button type="button" onclick="closeWorkModal()" aria-label="Close modal" class="p-gutter-xs rounded text-light-on-surface-variant">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
           </button>
         </div>
@@ -2263,7 +2294,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <input id="new-work-file" type="file" multiple hidden onchange="handleWorkFileSelect(this)">
           <div id="new-work-file-preview" class="flex flex-col gap-gutter-xs"></div>
         </div>
-        <button type="button" onclick="submitNewWork()" class="w-full py-gutter-md rounded bg-gold text-on-gold text-label-lg">Publish Showcase</button>
+        <button id="add-work-submit-btn" type="button" onclick="submitNewWork()" class="w-full py-gutter-md rounded bg-gold text-on-gold text-label-lg">Publish Showcase</button>
       </div>
     </div>
 
@@ -2293,66 +2324,45 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </div>
 
-    <!-- 6. Account & Profile Switcher Modal -->
+    <!-- 6. Instagram-Style Account Sheet Modal -->
     <div id="login-modal" hidden class="fixed inset-0 z-30 bg-navy/60 flex items-center justify-center p-gutter-md">
-      <div class="w-full max-w-md bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-lg flex flex-col gap-gutter-md">
+      <div class="w-full max-w-sm bg-light-surface-bright border border-light-outline-variant rounded-xl p-gutter-lg shadow-lg flex flex-col gap-gutter-md">
         <div class="flex items-center justify-between">
-          <h3 id="login-modal-title" data-design-text-token="title-md" class="text-title-md text-light-on-surface">Account &amp; Profiles</h3>
+          <h3 id="login-modal-title" data-design-text-token="title-md" class="text-title-md text-light-on-surface">Account</h3>
           <button type="button" onclick="document.getElementById(&#39;login-modal&#39;).hidden = true" aria-label="Close modal" class="p-gutter-xs rounded text-light-on-surface-variant">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
           </button>
         </div>
 
-        <!-- Current Signed-In Status Banner -->
-        <div id="signed-in-banner" class="p-gutter-md rounded-lg bg-success-container text-on-success-container flex items-center justify-between gap-gutter-sm">
-          <div class="flex flex-col">
-            <span data-design-text-token="label-sm" class="text-label-sm uppercase">Currently Signed In</span>
-            <strong id="signed-in-handle" data-design-text-token="label-lg" class="text-label-lg">@ananthu</strong>
+        <!-- Current Signed-In Account Row (Instagram-style) -->
+        <div id="signed-in-banner" class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <div class="w-10 h-10 rounded-full bg-navy text-on-navy flex items-center justify-center font-headline shrink-0">
+              <span id="account-modal-initials" data-design-text-token="label-lg" class="text-label-lg">AN</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <strong id="signed-in-handle" data-design-text-token="label-lg" class="text-label-lg text-light-on-surface truncate">@ananthu</strong>
+              <span id="account-modal-mode" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">Personal Profile</span>
+            </div>
           </div>
-          <button id="sign-out-btn" type="button" onclick="signOut()" class="px-gutter-md py-gutter-xs rounded bg-light-surface-bright text-light-on-surface text-label-sm">Sign Out</button>
+          <button type="button" onclick="toggleAccountMode(); document.getElementById(&#39;login-modal&#39;).hidden = true;" class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm shrink-0">Switch</button>
         </div>
 
-        <!-- Create New Profile Setup CTA -->
-        <button type="button" onclick="openProfileSetupModal()" class="w-full py-gutter-sm px-gutter-md rounded-lg bg-gold text-on-gold text-label-lg flex items-center justify-center gap-gutter-xs shadow-sm">
-          <span class="material-symbols-outlined text-body-md" aria-hidden="true">person_add</span>
-          <span>Create New Profile Setup</span>
-        </button>
-
-        <!-- Option 1: Individual Account (Personal + Company Profiles) -->
-        <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
-          <div class="flex items-center justify-between">
-            <span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface">Individual Account (@ananthu)</span>
-            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary text-label-sm">Personal + Company</span>
-          </div>
-          <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">
-            Use one ID for your Personal skill profile and switch to Company mode anytime.
-          </p>
-          <button type="button" onclick="loginAs(&#39;individual&#39;)" class="w-full py-gutter-sm rounded bg-light-primary-container text-light-on-primary-container text-label-lg">Use @ananthu (Personal + Company)</button>
+        <!-- Clean Instagram-Style Action List -->
+        <div class="flex flex-col gap-gutter-xs">
+          <button type="button" onclick="openProfileSetupModal()" class="w-full px-gutter-md py-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant text-light-on-surface text-label-lg flex items-center justify-between">
+            <span>Edit Profile &amp; Bio</span>
+            <span class="material-symbols-outlined text-body-md text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </button>
+          <button type="button" onclick="signOut()" class="w-full px-gutter-md py-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant text-light-on-surface text-label-lg flex items-center justify-between">
+            <span>Add or Switch Account</span>
+            <span class="material-symbols-outlined text-body-md text-light-on-surface-variant" aria-hidden="true">person_add</span>
+          </button>
+          <button id="sign-out-btn" type="button" onclick="signOut()" class="w-full px-gutter-md py-gutter-sm rounded-lg bg-light-error-container text-light-on-error-container text-label-lg flex items-center justify-between">
+            <span>Log Out</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">logout</span>
+          </button>
         </div>
-
-        <!-- Option 2: Company Account (Both Company & Personal Profiles) -->
-        <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
-          <div class="flex items-center justify-between">
-            <span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface">Company Account</span>
-            <span class="px-gutter-sm py-gutter-xs rounded-full bg-gold text-on-gold text-label-sm">Company + Personal</span>
-          </div>
-          <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">
-            Companies can create and switch between both their Company hiring workspace and a Personal profile with the same handle.
-          </p>
-          <div class="flex flex-wrap gap-gutter-xs">
-            <button type="button" onclick="quickCompanyLogin(&#39;northstar_hr&#39;)" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-primary text-label-sm">@northstar_hr</button>
-            <button type="button" onclick="quickCompanyLogin(&#39;greenvalley_coop&#39;)" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-primary text-label-sm">@greenvalley_coop</button>
-            <button type="button" onclick="quickCompanyLogin(&#39;buildcraft_eng&#39;)" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-primary text-label-sm">@buildcraft_eng</button>
-            <button type="button" onclick="quickCompanyLogin(&#39;gulffresh_log&#39;)" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-primary text-label-sm">@gulffresh_log</button>
-            <button type="button" onclick="quickCompanyLogin(&#39;pixelforge_labs&#39;)" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-primary text-label-sm">@pixelforge_labs</button>
-          </div>
-          <input id="company-login-name" type="text" placeholder="Company handle (e.g. northstar_hr)" class="w-full p-gutter-sm rounded bg-light-surface-bright border border-light-outline-variant text-body-sm">
-          <button type="button" onclick="loginAs(&#39;company&#39;)" class="w-full py-gutter-sm rounded bg-navy text-on-navy text-label-lg">Continue as Company (Both Profiles)</button>
-        </div>
-
-        <button type="button" onclick="resetDB()" class="w-full py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface text-label-sm">
-          Reset Saved Database
-        </button>
       </div>
     </div>
 
@@ -2525,6 +2535,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       scheduleCloudSync();
     }
 
+    function reportCloudError(context, err) {
+      const msg = (err && (err.message || err.error_description || String(err))) || 'Unknown error';
+      try { console.error('[AVYRA Cloud]', context, err); } catch (e) {}
+      if (typeof showToast === 'function') {
+        showToast(context + ' failed: ' + msg);
+      }
+    }
+
     let cloudSyncTimer = null;
     function scheduleCloudSync() {
       if (!supabaseClient || !isLoggedIn) return;
@@ -2533,13 +2551,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     async function syncCloudProfile() {
-      if (!supabaseClient || !isLoggedIn) return;
+      if (!supabaseClient || !isLoggedIn) return false;
       try {
-        const { data } = await supabaseClient.auth.getUser();
+        const { data, error: userErr } = await supabaseClient.auth.getUser();
+        if (userErr) { reportCloudError('Auth check', userErr); return false; }
         const user = data && data.user;
-        if (!user) return;
+        if (!user) return false;
         const id = (avyraDB.profile && avyraDB.profile.identity) || {};
-        await supabaseClient.from('avyra_profiles').upsert({
+        const { error } = await supabaseClient.from('avyra_profiles').upsert({
           user_id: user.id,
           handle: activeHandle || id.handle || '@ananthu',
           name: id.name || (activeHandle || '@ananthu').replace(/^@+/, ''),
@@ -2549,10 +2568,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           bio: id.bio || '',
           skills: (avyraDB.profile && avyraDB.profile.skills) || [],
           is_public: !(avyraDB.profile && avyraDB.profile.isPublic === false),
+          avatar_url: id.avatarUrl || null,
           state_json: avyraDB,
           updated_at: new Date().toISOString()
         }, { onConflict: 'user_id' });
-      } catch (e) {}
+        if (error) { reportCloudError('Profile save', error); return false; }
+        return true;
+      } catch (e) {
+        reportCloudError('Profile save', e);
+        return false;
+      }
     }
 
     async function loadCloudProfile(userId) {
@@ -2560,14 +2585,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       try {
         const { data, error } = await supabaseClient
           .from('avyra_profiles')
-          .select('state_json')
+          .select('state_json, avatar_url, is_public')
           .eq('user_id', userId)
           .maybeSingle();
-        if (!error && data && data.state_json) {
+        if (error) {
+          reportCloudError('Profile load', error);
+          return false;
+        }
+        if (data && data.state_json) {
           const base = defaultDB();
           const parsed = data.state_json;
           const profile = Object.assign(base.profile, parsed.profile || {});
           profile.privacyPrefs = Object.assign(base.profile.privacyPrefs, (parsed.profile && parsed.profile.privacyPrefs) || {});
+          if (data.avatar_url && profile.identity) profile.identity.avatarUrl = data.avatar_url;
+          if (typeof data.is_public === 'boolean') profile.isPublic = data.is_public;
           avyraDB = {
             account: Object.assign(base.account, parsed.account || {}, { isLoggedIn: true }),
             profile,
@@ -2579,8 +2610,105 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           saveDB();
           return true;
         }
-      } catch (e) {}
+      } catch (e) {
+        reportCloudError('Profile load', e);
+      }
       return false;
+    }
+
+    async function saveCloudPost(work) {
+      if (!supabaseClient || !isLoggedIn || !work) return false;
+      try {
+        const { data: uData } = await supabaseClient.auth.getUser();
+        const user = uData && uData.user;
+        if (!user) return false;
+        const { error } = await supabaseClient.from('avyra_posts').upsert({
+          id: work.id,
+          user_id: user.id,
+          title: work.title,
+          description: work.desc,
+          files: work.files || [],
+          is_public: !(avyraDB.profile && avyraDB.profile.isPublic === false),
+          updated_at: new Date().toISOString()
+        }, { onConflict: 'id' });
+        if (error) { reportCloudError('Post save', error); return false; }
+        return true;
+      } catch (e) {
+        reportCloudError('Post save', e);
+        return false;
+      }
+    }
+
+    async function deleteCloudPost(workId) {
+      if (!supabaseClient || !isLoggedIn || !workId) return false;
+      try {
+        const { data: uData } = await supabaseClient.auth.getUser();
+        const user = uData && uData.user;
+        if (!user) return false;
+        const { error } = await supabaseClient
+          .from('avyra_posts')
+          .delete()
+          .eq('id', workId)
+          .eq('user_id', user.id);
+        if (error) { reportCloudError('Post delete', error); return false; }
+        return true;
+      } catch (e) {
+        reportCloudError('Post delete', e);
+        return false;
+      }
+    }
+
+    async function saveCloudMessage(payload) {
+      if (!supabaseClient || !isLoggedIn || !payload) return false;
+      try {
+        const { data: uData } = await supabaseClient.auth.getUser();
+        const user = uData && uData.user;
+        if (!user) return false;
+        const { error } = await supabaseClient.from('avyra_messages').insert({
+          sender_id: user.id,
+          thread_id: String(payload.threadId || ''),
+          recipient_label: payload.recipientLabel || '',
+          body: payload.body || '',
+          attachments: payload.attachments || []
+        });
+        if (error) { reportCloudError('Message save', error); return false; }
+        return true;
+      } catch (e) {
+        reportCloudError('Message save', e);
+        return false;
+      }
+    }
+
+    async function loadCloudMessages(userId) {
+      if (!supabaseClient || !userId) return;
+      try {
+        const { data, error } = await supabaseClient
+          .from('avyra_messages')
+          .select('thread_id, recipient_label, body, attachments, created_at')
+          .eq('sender_id', userId)
+          .order('created_at', { ascending: true });
+        if (error) { reportCloudError('Messages load', error); return; }
+        if (Array.isArray(data) && data.length) {
+          avyraDB.messages = avyraDB.messages || { activeThreadId: 1, talentReplies: { 1: [], 2: [], 3: [] }, marketMessages: [] };
+          avyraDB.messages.talentReplies = { 1: [], 2: [], 3: [] };
+          avyraDB.messages.marketMessages = [];
+          data.forEach(m => {
+            if (m.thread_id && m.thread_id.startsWith('market:')) {
+              avyraDB.messages.marketMessages.push({ to: m.recipient_label, text: m.body, ts: new Date(m.created_at).getTime() });
+            } else {
+              const tid = parseInt(m.thread_id, 10) || 1;
+              if (!avyraDB.messages.talentReplies[tid]) avyraDB.messages.talentReplies[tid] = [];
+              if (Array.isArray(m.attachments) && m.attachments.length) {
+                avyraDB.messages.talentReplies[tid].push({ text: m.body || '', files: m.attachments });
+              } else {
+                avyraDB.messages.talentReplies[tid].push(m.body || '');
+              }
+            }
+          });
+        }
+      } catch (e) {
+        reportCloudError('Messages load', e);
+      }
     }
 
     function resetDB() {
@@ -2630,11 +2758,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function quickCompanyLogin(handle) {
-      document.getElementById('company-login-name').value = handle;
-      loginAs('company');
-    }
-
     function openAccountModal() {
       updateAuthUI();
       document.getElementById('login-modal').hidden = false;
@@ -2665,19 +2788,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     function removeSavedAccount() {
       if (!avyraDB.account) avyraDB.account = {};
       avyraDB.account.remembered = false;
+      delete avyraDB.account.savedEmail;
       saveDB();
       const savedCard = document.getElementById('auth-saved-card');
       if (savedCard) savedCard.hidden = true;
       showToast('Saved account removed from this device.');
-    }
-
-    function hashPasswordSync(pw) {
-      let h = 2166136261;
-      for (let i = 0; i < pw.length; i++) {
-        h ^= pw.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      return 'h_' + (h >>> 0).toString(16) + '_' + pw.length;
     }
 
     function toggleAuthPassword() {
@@ -2689,35 +2804,40 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (btn) btn.textContent = show ? 'Hide' : 'Show';
     }
 
-    function promptPasswordForHandle(handle) {
+    function promptPasswordForHandle(loginId) {
       const userEl = document.getElementById('auth-username');
       const passEl = document.getElementById('auth-password');
-      if (userEl) userEl.value = handle;
+      if (userEl) userEl.value = loginId;
       if (passEl) {
         passEl.value = '';
         passEl.focus();
       }
-      showToast('Enter password for ' + handle + ' to unlock your data.');
+      showToast('Enter your password to sign in.');
     }
 
-    function continueSavedAccount() {
-      const handle = activeHandle || '@ananthu';
-      const creds = (avyraDB.account && avyraDB.account.credentials) || {};
-      if (creds[handle]) {
-        promptPasswordForHandle(handle);
-        return;
+    async function continueSavedAccount() {
+      const savedEmail = (avyraDB.account && avyraDB.account.savedEmail) || (avyraDB.profile && avyraDB.profile.identity && avyraDB.profile.identity.email) || activeHandle || '@ananthu';
+      if (supabaseClient) {
+        try {
+          const { data } = await supabaseClient.auth.getSession();
+          if (data && data.session && data.session.user) {
+            const meta = data.session.user.user_metadata || {};
+            const finalHandle = meta.handle || activeHandle || '@ananthu';
+            const mode = meta.profileType === 'company' ? 'company' : 'personal';
+            await loadCloudProfile(data.session.user.id);
+            await loadCloudMessages(data.session.user.id);
+            applyAuthenticatedSession(finalHandle, mode, true);
+            return;
+          }
+        } catch (err) {
+          reportCloudError('Session check', err);
+        }
       }
-      const isComp = handle !== '@ananthu' && /hr|coop|eng|log|labs|company/i.test(handle);
-      quickSignIn(handle, isComp ? 'company' : 'personal', true);
+      promptPasswordForHandle(savedEmail);
     }
 
-    function quickSignIn(handle, mode, rememberOverride, verified) {
+    function applyAuthenticatedSession(handle, mode, rememberOverride) {
       const norm = handle.startsWith('@') ? handle : ('@' + handle);
-      const creds = (avyraDB.account && avyraDB.account.credentials) || {};
-      if (!verified && creds[norm]) {
-        promptPasswordForHandle(norm);
-        return;
-      }
       isLoggedIn = true;
       isCompanyOnlyLogin = false;
       activeHandle = norm;
@@ -2729,14 +2849,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         isCompanyOnlyLogin: false,
         activeHandle,
         isLoggedIn: true,
-        remembered,
-        credentials: creds
+        remembered
       });
+      if (avyraDB.account.credentials) delete avyraDB.account.credentials;
       saveDB();
       syncAuthGate();
       updateAuthUI();
       setAccountMode(targetMode, true);
-      showToast('Logged in as ' + activeHandle);
     }
 
     function toAuthEmail(rawInput) {
@@ -2751,58 +2870,118 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const userEl = document.getElementById('auth-username');
       const passEl = document.getElementById('auth-password');
       const remChk = document.getElementById('auth-remember-chk');
+      const submitBtn = document.getElementById('auth-login-submit-btn');
       const rawUser = (userEl && userEl.value || '').trim();
       const rawPass = (passEl && passEl.value || '').trim();
       if (!rawUser) {
-        showToast('Enter your email, handle, or company ID.');
+        showToast('Enter your account email or handle.');
         return;
       }
       if (!rawPass) {
         showToast('Enter your password to log in.');
         return;
       }
+      if (!supabaseClient) {
+        showToast('Cloud authentication is unavailable. Reload and try again.');
+        return;
+      }
 
-      const isRealEmail = rawUser.includes('@') && rawUser.includes('.') && !rawUser.startsWith('@');
+      const authEmail = toAuthEmail(rawUser);
       const cleanHandle = '@' + rawUser.replace(/^@+/, '').split('@')[0].toLowerCase().replace(/\s+/g, '_');
       const remember = remChk ? remChk.checked : true;
 
-      if (supabaseClient) {
-        try {
-          const { data, error } = await supabaseClient.auth.signInWithPassword({
-            email: toAuthEmail(rawUser),
-            password: rawPass
-          });
-          if (data && data.user) {
-            const meta = data.user.user_metadata || {};
-            const loaded = await loadCloudProfile(data.user.id);
-            const finalHandle = meta.handle || (avyraDB.account && avyraDB.account.activeHandle) || cleanHandle;
-            const targetMode = (meta.profileType === 'company' || (avyraDB.account && avyraDB.account.currentAccountMode === 'company')) ? 'company' : 'personal';
-            if (passEl) passEl.value = '';
-            quickSignIn(finalHandle, targetMode, remember, true);
-            if (loaded) {
-              applyProfileIdentityUI();
-              applyPrivacyUI();
-            }
-            showToast('Signed in to cloud as ' + finalHandle);
-            return;
-          }
-          if (error && isRealEmail) {
-            if (passEl) passEl.value = '';
-            showToast(error.message || 'Invalid email or password.');
-            return;
-          }
-        } catch (err) {}
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Signing in...';
       }
-
-      const creds = (avyraDB.account && avyraDB.account.credentials) || {};
-      if (creds[cleanHandle] && creds[cleanHandle] !== hashPasswordSync(rawPass)) {
+      try {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+          email: authEmail,
+          password: rawPass
+        });
         if (passEl) passEl.value = '';
-        showToast('Incorrect password for ' + cleanHandle + '. Access denied.');
+        if (error || !data || !data.session || !data.user) {
+          reportCloudError('Sign in', error || new Error('Valid Supabase session required.'));
+          return;
+        }
+        const meta = data.user.user_metadata || {};
+        const loaded = await loadCloudProfile(data.user.id);
+        await loadCloudMessages(data.user.id);
+        const finalHandle = meta.handle || (avyraDB.account && avyraDB.account.activeHandle) || cleanHandle;
+        const targetMode = (meta.profileType === 'company' || (avyraDB.account && avyraDB.account.currentAccountMode === 'company')) ? 'company' : 'personal';
+        if (!avyraDB.account) avyraDB.account = {};
+        avyraDB.account.savedEmail = authEmail;
+        applyAuthenticatedSession(finalHandle, targetMode, remember);
+        if (loaded) {
+          applyProfileIdentityUI();
+          applyPrivacyUI();
+        }
+        showToast('Signed in as ' + finalHandle);
+      } catch (err) {
+        if (passEl) passEl.value = '';
+        reportCloudError('Sign in', err);
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Log In';
+        }
+      }
+    }
+
+    function openResetPasswordModal() {
+      const userEl = document.getElementById('auth-username');
+      const resetEl = document.getElementById('reset-email-input');
+      if (resetEl && userEl && userEl.value.includes('@') && !userEl.value.startsWith('@')) {
+        resetEl.value = userEl.value.trim();
+      }
+      document.getElementById('reset-password-modal').hidden = false;
+    }
+
+    async function sendPasswordReset() {
+      const resetEl = document.getElementById('reset-email-input');
+      const email = (resetEl && resetEl.value || '').trim();
+      if (!email || !email.includes('@')) {
+        showToast('Enter a valid email address.');
         return;
       }
-      const isComp = cleanHandle !== '@ananthu' && /hr|coop|eng|log|labs|corp|inc|ltd/i.test(cleanHandle);
-      if (passEl) passEl.value = '';
-      quickSignIn(cleanHandle, isComp ? 'company' : 'personal', remember, true);
+      if (!supabaseClient) {
+        showToast('Cloud authentication is unavailable.');
+        return;
+      }
+      try {
+        const redirectTo = window.location.href.split('#')[0];
+        const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo });
+        if (error) {
+          reportCloudError('Password reset', error);
+          return;
+        }
+        document.getElementById('reset-password-modal').hidden = true;
+        showToast('Password reset link sent to ' + email);
+      } catch (err) {
+        reportCloudError('Password reset', err);
+      }
+    }
+
+    async function completePasswordReset() {
+      const npEl = document.getElementById('new-password-input');
+      const newPassword = (npEl && npEl.value || '').trim();
+      if (newPassword.length < 6) {
+        showToast('New password must be at least 6 characters.');
+        return;
+      }
+      if (!supabaseClient) return;
+      try {
+        const { error } = await supabaseClient.auth.updateUser({ password: newPassword });
+        if (error) {
+          reportCloudError('Password update', error);
+          return;
+        }
+        if (npEl) npEl.value = '';
+        document.getElementById('new-password-modal').hidden = true;
+        showToast('Password updated! You are signed in.');
+      } catch (err) {
+        reportCloudError('Password update', err);
+      }
     }
 
     function updateAuthUI() {
@@ -2810,33 +2989,69 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const deskBtn = document.getElementById('desk-auth-btn');
       const banner = document.getElementById('signed-in-banner');
       const signedHandle = document.getElementById('signed-in-handle');
+      const modalMode = document.getElementById('account-modal-mode');
+      const modalInit = document.getElementById('account-modal-initials');
       const modalTitle = document.getElementById('login-modal-title');
 
       if (mobLbl) mobLbl.textContent = isLoggedIn ? 'Account' : 'Login';
       if (deskBtn) deskBtn.textContent = isLoggedIn ? 'Account' : 'Login';
       if (banner) banner.hidden = !isLoggedIn;
-      if (signedHandle) signedHandle.textContent = activeHandle + ' · Personal & Company Profiles';
-      if (modalTitle) modalTitle.textContent = isLoggedIn ? 'Account & Profiles' : 'Sign In to AVYRA';
+      if (signedHandle) signedHandle.textContent = activeHandle;
+      if (modalMode) modalMode.textContent = currentAccountMode === 'company' ? 'Company Profile' : 'Personal Profile';
+      if (modalInit) {
+        const clean = (activeHandle || '@ananthu').replace(/^@+/, '');
+        modalInit.textContent = (clean.slice(0, 2) || 'AV').toUpperCase();
+      }
+      if (modalTitle) modalTitle.textContent = isLoggedIn ? 'Account' : 'Sign In';
     }
 
     async function signOut() {
+      clearTimeout(cloudSyncTimer);
       if (supabaseClient) {
-        try { await supabaseClient.auth.signOut(); } catch (e) {}
+        try {
+          const { error } = await supabaseClient.auth.signOut();
+          if (error) reportCloudError('Sign out', error);
+        } catch (e) {
+          reportCloudError('Sign out', e);
+        }
       }
+      const prevRemembered = !(avyraDB.account && avyraDB.account.remembered === false);
+      const prevEmail = (avyraDB.account && avyraDB.account.savedEmail) || null;
+      const prevHandle = activeHandle || '@ananthu';
+
       isLoggedIn = false;
-      avyraDB.account = Object.assign({}, avyraDB.account || {}, {
-        currentAccountMode,
-        isCompanyOnlyLogin: false,
-        activeHandle,
-        isLoggedIn: false
+      isCompanyOnlyLogin = false;
+      currentAccountMode = 'personal';
+      avyraDB = defaultDB();
+      avyraDB.account.isLoggedIn = false;
+      avyraDB.account.remembered = prevRemembered;
+      if (prevRemembered) {
+        avyraDB.account.activeHandle = prevHandle;
+        if (prevEmail) avyraDB.account.savedEmail = prevEmail;
+      }
+
+      try {
+        if (prevRemembered) {
+          localStorage.setItem(DB_KEY, JSON.stringify(avyraDB));
+        } else {
+          localStorage.removeItem(DB_KEY);
+        }
+      } catch (e) {}
+
+      ['work-grid', 'home-user-works', 'skills-list', 'chat-messages', 'ai-chat-body'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = '';
       });
-      saveDB();
+      const countEl = document.getElementById('showcase-count');
+      if (countEl) countEl.textContent = '0';
+
       const passEl = document.getElementById('auth-password');
       if (passEl) passEl.value = '';
-      document.getElementById('login-modal').hidden = true;
+      const loginModal = document.getElementById('login-modal');
+      if (loginModal) loginModal.hidden = true;
       updateAuthUI();
       syncAuthGate();
-      showToast('Logged out. Sign in to view your profile and data.');
+      showToast('Logged out. All session data cleared.');
     }
 
     function formatFileSize(bytes) {
@@ -2876,22 +3091,63 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     async function uploadImageToSupabaseStorage(dataUrl, fileName) {
       if (!supabaseClient || !dataUrl || !dataUrl.startsWith('data:')) return null;
       try {
-        const { data } = await supabaseClient.auth.getUser();
+        const { data, error: uErr } = await supabaseClient.auth.getUser();
+        if (uErr) { reportCloudError('Media auth', uErr); return null; }
         const userId = data && data.user ? data.user.id : null;
-        if (!userId) return null;
+        if (!userId) { reportCloudError('Media upload', new Error('Sign in required.')); return null; }
         const res = await fetch(dataUrl);
         const blob = await res.blob();
         const safeName = String(fileName || 'work.jpg').replace(/[^a-zA-Z0-9._-]/g, '_');
         const path = `${userId}/${Date.now()}_${safeName}`;
         const { error } = await supabaseClient.storage
-          .from('avyra-media')
+          .from('avyra-works')
           .upload(path, blob, { contentType: 'image/jpeg', upsert: true });
-        if (error) return null;
-        const { data: urlData } = supabaseClient.storage.from('avyra-media').getPublicUrl(path);
-        return (urlData && urlData.publicUrl) ? urlData.publicUrl : null;
+        if (error) { reportCloudError('Media upload', error); return null; }
+        const { data: signedData } = await supabaseClient.storage.from('avyra-works').createSignedUrl(path, 604800);
+        if (signedData && signedData.signedUrl) return { path, url: signedData.signedUrl };
+        const { data: urlData } = supabaseClient.storage.from('avyra-works').getPublicUrl(path);
+        return (urlData && urlData.publicUrl) ? { path, url: urlData.publicUrl } : { path, url: null };
       } catch (e) {
+        reportCloudError('Media upload', e);
         return null;
       }
+    }
+
+    async function deleteStoragePaths(paths) {
+      const clean = (paths || []).filter(Boolean);
+      if (!supabaseClient || !clean.length) return;
+      try {
+        const { error } = await supabaseClient.storage.from('avyra-works').remove(clean);
+        if (error) reportCloudError('Media delete', error);
+      } catch (e) {
+        reportCloudError('Media delete', e);
+      }
+    }
+
+    async function uploadProfilePhoto(input) {
+      if (!input || !input.files || !input.files[0]) return;
+      const file = input.files[0];
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const raw = typeof reader.result === 'string' ? reader.result : null;
+        if (!raw) return;
+        const compressed = await compressImageDataUrl(raw, 512, 0.82);
+        const uploaded = await uploadImageToSupabaseStorage(compressed, 'avatar_' + (file.name || 'photo.jpg'));
+        const finalUrl = (uploaded && uploaded.url) ? uploaded.url : compressed;
+        if (!avyraDB.profile) avyraDB.profile = {};
+        if (!avyraDB.profile.identity) avyraDB.profile.identity = { profileType: currentAccountMode || 'personal', name: activeHandle.replace(/^@+/, ''), handle: activeHandle };
+        if (avyraDB.profile.identity.avatarPath && uploaded && uploaded.path) {
+          await deleteStoragePaths([avyraDB.profile.identity.avatarPath]);
+        }
+        avyraDB.profile.identity.avatarUrl = finalUrl;
+        if (uploaded && uploaded.path) avyraDB.profile.identity.avatarPath = uploaded.path;
+        saveDB();
+        applyProfileIdentityUI();
+        await syncCloudProfile();
+        showToast(uploaded && uploaded.url ? 'Profile photo uploaded & synced!' : 'Profile photo saved locally (cloud upload failed).');
+      };
+      reader.readAsDataURL(file);
+      input.value = '';
     }
 
     function readFilesForDB(fileList) {
@@ -2909,10 +3165,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           reader.onload = async () => {
             const raw = typeof reader.result === 'string' ? reader.result : null;
             const compressed = raw ? await compressImageDataUrl(raw, 960, 0.78) : null;
-            const cloudUrl = compressed ? await uploadImageToSupabaseStorage(compressed, meta.name) : null;
-            if (cloudUrl) {
-              meta.cloudUrl = cloudUrl;
-              meta.dataUrl = cloudUrl;
+            const uploaded = compressed ? await uploadImageToSupabaseStorage(compressed, meta.name) : null;
+            if (uploaded && uploaded.url) {
+              meta.storagePath = uploaded.path;
+              meta.cloudUrl = uploaded.url;
+              meta.dataUrl = uploaded.url;
             } else {
               meta.dataUrl = compressed;
             }
@@ -2950,26 +3207,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     function toggleAccountMode() {
       setAccountMode(currentAccountMode === 'company' ? 'personal' : 'company');
-    }
-
-    function loginAs(type) {
-      isLoggedIn = true;
-      isCompanyOnlyLogin = false;
-      if (type === 'company' || type === 'company_only') {
-        const raw = (document.getElementById('company-login-name').value || '').trim().replace(/^@+/, '');
-        activeHandle = '@' + (raw ? raw.toLowerCase().replace(/\s+/g, '_') : 'northstar_hr');
-        document.getElementById('login-modal').hidden = true;
-        setAccountMode('company', true);
-        showToast('Signed in as ' + activeHandle + ' (Personal & Company profiles active)');
-      } else {
-        activeHandle = '@ananthu';
-        document.getElementById('login-modal').hidden = true;
-        setAccountMode('personal', true);
-        showToast('Signed in as ' + activeHandle + ' (Personal & Company profiles active)');
-      }
-      updateAuthUI();
-      avyraDB.account = { currentAccountMode, isCompanyOnlyLogin: false, activeHandle, isLoggedIn: true };
-      saveDB();
     }
 
     function setAccountMode(mode, silent) {
@@ -3474,7 +3711,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
     }
 
-    function sendTalentMessage() {
+    async function sendTalentMessage() {
       const input = document.getElementById('chat-compose-input');
       const txt = input.value.trim();
       if (!txt) return;
@@ -3483,6 +3720,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       avyraDB.messages.talentReplies[activeThreadId].push(txt);
       saveDB();
       input.value = '';
+      await saveCloudMessage({ threadId: String(activeThreadId), recipientLabel: 'Thread ' + activeThreadId, body: txt, attachments: [] });
     }
 
     async function sendTalentFile(input) {
@@ -3494,6 +3732,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       avyraDB.messages.talentReplies[activeThreadId].push(entry);
       saveDB();
       input.value = '';
+      await saveCloudMessage({ threadId: String(activeThreadId), recipientLabel: 'Thread ' + activeThreadId, body: '', attachments: files });
       showToast('Attached ' + files.length + ' file(s) to chat');
     }
 
@@ -3843,9 +4082,54 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       homeGrid.prepend(card);
     }
 
-    function renderWorkCard(title, desc, files) {
+    let editingWorkId = null;
+
+    function closeWorkModal() {
+      editingWorkId = null;
+      const modal = document.getElementById('add-work-modal');
+      if (modal) modal.hidden = true;
+      const titleLbl = document.getElementById('add-work-modal-title');
+      const submitBtn = document.getElementById('add-work-submit-btn');
+      if (titleLbl) titleLbl.textContent = 'Upload Work Showcase';
+      if (submitBtn) submitBtn.textContent = 'Publish Showcase';
+    }
+
+    function openEditWorkModal(workId) {
+      const works = (avyraDB.profile && avyraDB.profile.works) || [];
+      const item = works.find(w => w.id === workId);
+      if (!item) return;
+      editingWorkId = workId;
+      document.getElementById('new-work-title').value = item.title || '';
+      document.getElementById('new-work-desc').value = item.desc || '';
+      const titleLbl = document.getElementById('add-work-modal-title');
+      const submitBtn = document.getElementById('add-work-submit-btn');
+      if (titleLbl) titleLbl.textContent = 'Edit Work Showcase';
+      if (submitBtn) submitBtn.textContent = 'Save Changes';
+      document.getElementById('add-work-modal').hidden = false;
+    }
+
+    async function deleteWork(workId) {
+      if (!avyraDB.profile || !Array.isArray(avyraDB.profile.works)) return;
+      const idx = avyraDB.profile.works.findIndex(w => w.id === workId);
+      if (idx < 0) return;
+      const removed = avyraDB.profile.works.splice(idx, 1)[0];
+      const storagePaths = (removed && Array.isArray(removed.files))
+        ? removed.files.map(f => f.storagePath).filter(Boolean)
+        : [];
+      saveDB();
+      document.querySelectorAll(`[data-work-id="${workId}"]`).forEach(el => el.remove());
+      const countEl = document.getElementById('showcase-count');
+      if (countEl) countEl.textContent = String(Math.max(0, (parseInt(countEl.textContent, 10) || 1) - 1));
+      if (storagePaths.length) await deleteStoragePaths(storagePaths);
+      await deleteCloudPost(workId);
+      showToast('Post deleted.');
+    }
+
+    function renderWorkCard(title, desc, files, workId) {
+      const id = workId || ('work_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6));
       const grid = document.getElementById('work-grid');
       const art = document.createElement('article');
+      art.dataset.workId = id;
       art.className = 'rounded-lg border border-light-outline-variant overflow-hidden bg-light-surface-container-low flex flex-col';
 
       const list = Array.isArray(files) ? files : [];
@@ -3865,10 +4149,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const body = document.createElement('div');
       body.className = 'p-gutter-md flex flex-col gap-gutter-xs';
       const tSpan = document.createElement('span');
-      tSpan.className = 'text-title-md text-light-on-surface';
+      tSpan.className = 'work-card-title text-title-md text-light-on-surface';
       tSpan.textContent = title;
       const dSpan = document.createElement('span');
-      dSpan.className = 'text-body-sm text-light-on-surface-variant';
+      dSpan.className = 'work-card-desc text-body-sm text-light-on-surface-variant';
       dSpan.textContent = desc;
       body.appendChild(tSpan);
       body.appendChild(dSpan);
@@ -3896,6 +4180,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         body.appendChild(filesWrap);
       }
 
+      const ctrlRow = document.createElement('div');
+      ctrlRow.className = 'flex items-center justify-end gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant mt-gutter-xs';
+      const editBtn = document.createElement('button');
+      editBtn.type = 'button';
+      editBtn.className = 'px-gutter-sm py-gutter-xs rounded bg-light-surface-bright border border-light-outline-variant text-light-primary text-label-sm';
+      editBtn.textContent = 'Edit';
+      editBtn.onclick = () => openEditWorkModal(id);
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'px-gutter-sm py-gutter-xs rounded bg-light-surface-bright border border-light-outline-variant text-light-on-surface-variant text-label-sm';
+      delBtn.textContent = 'Delete';
+      delBtn.onclick = () => deleteWork(id);
+      ctrlRow.appendChild(editBtn);
+      ctrlRow.appendChild(delBtn);
+      body.appendChild(ctrlRow);
+
       art.appendChild(body);
       if (grid) grid.prepend(art);
       const countEl = document.getElementById('showcase-count');
@@ -3920,19 +4220,41 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return;
       }
 
-      const files = pendingWorkFiles.slice();
-      renderWorkCard(title, desc, files);
-      if (!Array.isArray(avyraDB.profile.works)) avyraDB.profile.works = [];
-      avyraDB.profile.works.push({ title, desc, files });
-      saveDB();
+      if (editingWorkId) {
+        const works = (avyraDB.profile && avyraDB.profile.works) || [];
+        const existing = works.find(w => w.id === editingWorkId);
+        if (existing) {
+          existing.title = title;
+          existing.desc = desc;
+          if (pendingWorkFiles.length) existing.files = pendingWorkFiles.slice();
+          saveDB();
+          document.querySelectorAll(`[data-work-id="${editingWorkId}"]`).forEach(card => {
+            const tEl = card.querySelector('.work-card-title');
+            const dEl = card.querySelector('.work-card-desc');
+            if (tEl) tEl.textContent = title;
+            if (dEl) dEl.textContent = desc;
+          });
+          await saveCloudPost(existing);
+          showToast('Post updated!');
+        }
+      } else {
+        const workId = 'work_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+        const files = pendingWorkFiles.slice();
+        const workObj = { id: workId, title, desc, files };
+        renderWorkCard(title, desc, files, workId);
+        if (!Array.isArray(avyraDB.profile.works)) avyraDB.profile.works = [];
+        avyraDB.profile.works.push(workObj);
+        saveDB();
+        await saveCloudPost(workObj);
+        showToast('Uploaded showcase to Profile & Home feed!');
+      }
 
       titleInput.value = '';
       descInput.value = '';
       if (fileInput) fileInput.value = '';
       pendingWorkFiles = [];
       document.getElementById('new-work-file-preview').innerHTML = '';
-      document.getElementById('add-work-modal').hidden = true;
-      showToast('Uploaded showcase to Profile & Home feed!');
+      closeWorkModal();
     }
 
     function likeShowcase(btn) {
@@ -4076,17 +4398,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('market-msg-modal').hidden = false;
     }
 
-    function sendMarketMessage() {
+    async function sendMarketMessage() {
       const val = document.getElementById('market-msg-input').value.trim();
+      const target = document.getElementById('market-msg-title').textContent;
       document.getElementById('market-msg-input').value = '';
       document.getElementById('market-msg-modal').hidden = true;
       if (val) {
         avyraDB.messages.marketMessages.push({
-          to: document.getElementById('market-msg-title').textContent,
+          to: target,
           text: val,
           ts: Date.now()
         });
         saveDB();
+        await saveCloudMessage({ threadId: 'market:' + target, recipientLabel: target, body: val, attachments: [] });
         showToast('Direct marketplace message saved & sent!');
       }
     }
@@ -4739,10 +5063,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (initEl && id.name) {
         const initials = id.name.split(' ').filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || 'AV';
         initEl.textContent = initials;
-        if (imgEl && id.name.toLowerCase() !== 'ananthu') {
-          imgEl.style.display = 'none';
-          initEl.style.display = 'flex';
-        }
+      }
+      if (imgEl && id.avatarUrl) {
+        imgEl.src = id.avatarUrl;
+        imgEl.style.display = '';
+        if (initEl) initEl.style.display = 'none';
+      } else if (imgEl && initEl && id.name && id.name.toLowerCase() !== 'ananthu') {
+        imgEl.style.display = 'none';
+        initEl.style.display = 'flex';
       }
     }
 
@@ -4759,24 +5087,64 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const rawEmail = (emailEl && emailEl.value || '').trim();
       const pwEl = document.getElementById('setup-password');
       const rawPw = (pwEl && pwEl.value || '').trim();
-      const creds = Object.assign({}, (avyraDB.account && avyraDB.account.credentials) || {});
-      if (rawPw && rawPw.length < 6) {
-        showToast('Password must be at least 6 characters.');
+
+      if (!supabaseClient) {
+        showToast('Cloud authentication is unavailable. Reload and try again.');
         return;
       }
-      if (!creds[handle] && !rawPw) {
-        showToast('Please set an Account Password (min 6 chars) to lock your profile.');
-        return;
-      }
-      if (rawPw) {
-        creds[handle] = hashPasswordSync(rawPw);
-        if (pwEl) pwEl.value = '';
+
+      let hasSession = isLoggedIn;
+      const authEmail = rawEmail || toAuthEmail(handle);
+
+      if (!hasSession) {
+        if (!rawEmail || !rawEmail.includes('@')) {
+          showToast('Please enter a valid account email.');
+          return;
+        }
+        if (rawPw.length < 6) {
+          showToast('Password must be at least 6 characters.');
+          return;
+        }
+        try {
+          const { data, error } = await supabaseClient.auth.signUp({
+            email: authEmail,
+            password: rawPw,
+            options: { data: { handle, name, profileType: setupProfileType, sector, headline } }
+          });
+          if (pwEl) pwEl.value = '';
+          if (error) {
+            reportCloudError('Sign up', error);
+            return;
+          }
+          if (!data || !data.session) {
+            document.getElementById('profile-setup-modal').hidden = true;
+            showToast('Account created! Check your email to confirm, then sign in.');
+            return;
+          }
+          hasSession = true;
+        } catch (err) {
+          if (pwEl) pwEl.value = '';
+          reportCloudError('Sign up', err);
+          return;
+        }
       }
 
       isLoggedIn = true;
       activeHandle = handle;
       isCompanyOnlyLogin = false;
-      avyraDB.profile.identity = { profileType: setupProfileType, name, handle, sector, headline, bio, email: rawEmail || toAuthEmail(handle) };
+      const existingAvatar = avyraDB.profile && avyraDB.profile.identity && avyraDB.profile.identity.avatarUrl;
+      const existingAvatarPath = avyraDB.profile && avyraDB.profile.identity && avyraDB.profile.identity.avatarPath;
+      avyraDB.profile.identity = {
+        profileType: setupProfileType,
+        name,
+        handle,
+        sector,
+        headline,
+        bio,
+        email: authEmail,
+        avatarUrl: existingAvatar || null,
+        avatarPath: existingAvatarPath || null
+      };
       avyraDB.profile.isPublic = (visibility !== 'private');
       avyraDB.profile.visibility = visibility;
 
@@ -4794,28 +5162,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         currentAccountMode: targetMode,
         isCompanyOnlyLogin: false,
         activeHandle: handle,
+        savedEmail: authEmail,
         isLoggedIn: true,
-        remembered: true,
-        credentials: creds
+        remembered: true
       });
+      if (avyraDB.account.credentials) delete avyraDB.account.credentials;
       saveDB();
 
-      let cloudNote = '';
-      if (supabaseClient && rawPw) {
-        try {
-          const authEmail = rawEmail || toAuthEmail(handle);
-          const { data, error } = await supabaseClient.auth.signUp({
-            email: authEmail,
-            password: rawPw,
-            options: { data: { handle, name, profileType: setupProfileType, sector, headline } }
-          });
-          if (!error && data && data.user) {
-            await syncCloudProfile();
-            cloudNote = ' (Cloud synced)';
-          }
-        } catch (err) {}
-      }
-
+      const synced = await syncCloudProfile();
       applyProfileIdentityUI();
       applyPrivacyUI();
       syncAuthGate();
@@ -4823,28 +5177,43 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       setAccountMode(targetMode, true);
       document.getElementById('profile-setup-modal').hidden = true;
       switchView(targetMode === 'company' ? 'company' : 'profile');
-      showToast(`Profile ready for ${name} (${handle})${cloudNote}!`);
+      showToast(synced ? `Profile saved & synced for ${name} (${handle})!` : `Profile saved locally for ${name} (${handle}).`);
     }
 
-    // Hydrate saved state from localStorage & Supabase session on load
+    // Hydrate saved state from Supabase session on load
     (async function hydrateFromDB() {
+      isLoggedIn = false;
       syncAuthGate();
       updateAuthUI();
       applyThemeUI();
       if (supabaseClient) {
+        supabaseClient.auth.onAuthStateChange((event, session) => {
+          if (event === 'PASSWORD_RECOVERY') {
+            const npModal = document.getElementById('new-password-modal');
+            if (npModal) npModal.hidden = false;
+          } else if (event === 'SIGNED_OUT' || !session) {
+            isLoggedIn = false;
+            syncAuthGate();
+            updateAuthUI();
+          }
+        });
         try {
-          const { data } = await supabaseClient.auth.getSession();
+          const { data, error } = await supabaseClient.auth.getSession();
+          if (error) reportCloudError('Session check', error);
           const session = data && data.session;
           if (session && session.user) {
             isLoggedIn = true;
             await loadCloudProfile(session.user.id);
+            await loadCloudMessages(session.user.id);
             const meta = session.user.user_metadata || {};
             if (meta.handle) activeHandle = meta.handle;
             avyraDB.account = Object.assign({}, avyraDB.account || {}, { activeHandle, isLoggedIn: true });
             syncAuthGate();
             updateAuthUI();
           }
-        } catch (err) {}
+        } catch (err) {
+          reportCloudError('Session check', err);
+        }
       }
       setMarketCurrency(avyraDB.marketCurrency || 'INR', true);
       renderWorldWorksDirectory();
@@ -4852,7 +5221,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       applyProfileIdentityUI();
       document.getElementById('work-status-btn').textContent = workStatuses[statusIdx] || 'Open to Work';
       (avyraDB.profile.skills || []).forEach(renderSkillCard);
-      (avyraDB.profile.works || []).forEach(w => renderWorkCard(w.title, w.desc, w.files));
+      (avyraDB.profile.works || []).forEach(w => renderWorkCard(w.title, w.desc, w.files, w.id));
       syncAppreciationVisibility();
       (avyraDB.jobs.posted || []).forEach(renderJobCard);
       const applied = avyraDB.jobs.applied || [];
