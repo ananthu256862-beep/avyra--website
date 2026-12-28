@@ -2876,21 +2876,47 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     async function uploadImageToSupabaseStorage(dataUrl, fileName) {
       if (!supabaseClient || !dataUrl || !dataUrl.startsWith('data:')) return null;
       try {
-        const { data } = await supabaseClient.auth.getUser();
-        const userId = data && data.user ? data.user.id : null;
-        if (!userId) return null;
+        const { data: authData, error: authError } = await supabaseClient.auth.getUser();
+        const userId = authData && authData.user ? authData.user.id : null;
+        if (authError || !userId) return null;
         const res = await fetch(dataUrl);
         const blob = await res.blob();
         const safeName = String(fileName || 'work.jpg').replace(/[^a-zA-Z0-9._-]/g, '_');
         const path = `${userId}/${Date.now()}_${safeName}`;
         const { error } = await supabaseClient.storage
           .from('avyra-media')
-          .upload(path, blob, { contentType: 'image/jpeg', upsert: true });
-        if (error) return null;
-        const { data: urlData } = supabaseClient.storage.from('avyra-media').getPublicUrl(path);
-        return (urlData && urlData.publicUrl) ? urlData.publicUrl : null;
+          .upload(path, blob, { contentType: blob.type || 'image/jpeg', upsert: false });
+        if (error) throw error;
+        return path;
       } catch (e) {
+        console.error('AVYRA image upload failed:', e);
         return null;
+      }
+    }
+
+    async function getPrivateMediaUrl(path) {
+      if (!supabaseClient || !path) return null;
+      try {
+        const { data, error } = await supabaseClient.storage
+          .from('avyra-media')
+          .createSignedUrl(path, 60 * 60);
+        if (error) throw error;
+        return data && data.signedUrl ? data.signedUrl : null;
+      } catch (e) {
+        console.error('AVYRA image URL creation failed:', e);
+        return null;
+      }
+    }
+
+    async function refreshPrivateWorkUrls() {
+      const works = (avyraDB.profile && Array.isArray(avyraDB.profile.works)) ? avyraDB.profile.works : [];
+      for (const work of works) {
+        for (const file of (Array.isArray(work.files) ? work.files : [])) {
+          if (file && file.storagePath) {
+            const signedUrl = await getPrivateMediaUrl(file.storagePath);
+            if (signedUrl) file.dataUrl = signedUrl;
+          }
+        }
       }
     }
 
@@ -2909,11 +2935,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           reader.onload = async () => {
             const raw = typeof reader.result === 'string' ? reader.result : null;
             const compressed = raw ? await compressImageDataUrl(raw, 960, 0.78) : null;
-            const cloudUrl = compressed ? await uploadImageToSupabaseStorage(compressed, meta.name) : null;
-            if (cloudUrl) {
-              meta.cloudUrl = cloudUrl;
-              meta.dataUrl = cloudUrl;
+            const storagePath = compressed ? await uploadImageToSupabaseStorage(compressed, meta.name) : null;
+            if (storagePath) {
+              meta.storagePath = storagePath;
+              meta.dataUrl = await getPrivateMediaUrl(storagePath);
             } else {
+              // Keep a local preview if cloud upload is unavailable; it will not sync across devices.
               meta.dataUrl = compressed;
             }
             resolve(meta);
@@ -4852,6 +4879,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       applyProfileIdentityUI();
       document.getElementById('work-status-btn').textContent = workStatuses[statusIdx] || 'Open to Work';
       (avyraDB.profile.skills || []).forEach(renderSkillCard);
+      await refreshPrivateWorkUrls();
       (avyraDB.profile.works || []).forEach(w => renderWorkCard(w.title, w.desc, w.files));
       syncAppreciationVisibility();
       (avyraDB.jobs.posted || []).forEach(renderJobCard);
